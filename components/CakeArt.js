@@ -95,7 +95,7 @@ function LayerCake({ sponge, cream, drip, top, tiers, message, board }) {
         {drip && <ellipse cx="100" cy={y} rx={w / 2} ry="7" fill={drip} />}
         <Beads x={x} w={w} y={y + H + 3} color={shade(cream, -10)} r={n === 1 ? 3.6 : 3} />
         {isTop && message && (
-          <text x="100" y={y + H * 0.3 + 4} textAnchor="middle" className="cake-msg" fill="#8B2E4F" fontSize={Math.min(13, (w * 1.6) / Math.max(message.length, 6))}>{message}</text>
+          <text x="100" y={drip ? y + H * 0.86 : y + H * 0.3 + 4} textAnchor="middle" className="cake-msg" fill="#8B2E4F" fontSize={Math.min(13, (w * 1.6) / Math.max(message.length, 6))}>{message}</text>
         )}
       </g>
     );
