@@ -8,9 +8,10 @@ import { useCart } from '@/lib/cart';
 const NAV = [
   { href: '/', label: 'Home' },
   { href: '/menu/', label: 'Menu' },
+  { href: '/custom-cake/', label: 'Design a cake' },
   { href: '/gallery/', label: 'Gallery' },
   { href: '/contact/', label: 'Contact' },
-];
+].filter((n) => n.href !== '/custom-cake/' || site.builder?.enabled);
 
 export function Logo() {
   const b = site.business;
@@ -27,7 +28,7 @@ export function DemoBar() {
   if (!d?.enabled) return null;
   return (
     <div className="demo-bar">
-      {d.text} <a href={d.linkUrl} target="_blank" rel="noopener">{d.linkText} →</a>
+      {d.text} <a href={d.linkUrl} target="_blank" rel="noopener">{d.linkText}</a>
     </div>
   );
 }

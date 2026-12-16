@@ -15,7 +15,7 @@ export const metadata = {
 };
 export const viewport = { width: 'device-width', initialScale: 1, themeColor: t.primary };
 
-const vars = `:root{--primary:${t.primary};--primary-ink:${t.primaryInk};--accent:${t.accent};--ink:${t.ink};--paper:${t.paper};--soft:${t.soft};--hfont:'${t.headingFont}',Georgia,serif;--bfont:'${t.bodyFont}',system-ui,sans-serif}`;
+const vars = `:root{--primary:${t.primary};--primary-ink:${t.primaryInk};--accent:${t.accent};--second:${t.second || t.soft};--ink:${t.ink};--paper:${t.paper};--soft:${t.soft};--hfont:'${t.headingFont}',Georgia,serif;--bfont:'${t.bodyFont}',system-ui,sans-serif}`;
 
 export default function RootLayout({ children }) {
   const c = site.contact;

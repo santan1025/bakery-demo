@@ -32,15 +32,16 @@ const siteConfig = {
   // ---------- Colours & fonts ----------
   // Any CSS colour works. Keep "ink" dark and "paper" light so text stays readable.
   theme: {
-    primary: '#E58A00',   // main brand colour: buttons, big colour bands
-    primaryInk: '#2B1408', // text colour placed ON the primary colour
+    primary: '#F4A300',   // main brand colour: hero band, buttons
+    primaryInk: '#3A1A10', // text colour placed ON the primary colour
+    second: '#F9C9D4',    // second colour band (cake builder, highlights)
     accent: '#C2185B',    // small highlights: prices, badges
-    ink: '#2B1408',       // main text colour
-    paper: '#FFFBF5',     // page background
-    soft: '#FFF0DA',      // light panels
+    ink: '#3A1A10',       // main text colour (also the dark bands)
+    paper: '#FFFDF8',     // page background
+    soft: '#FFF1D6',      // light panels
     // Google Fonts names (https://fonts.google.com). Headings + body text.
-    headingFont: 'Young Serif',
-    bodyFont: 'Figtree',
+    headingFont: 'Shrikhand',
+    bodyFont: 'Mukta',
   },
 
   // ---------- Contact ----------
@@ -72,9 +73,12 @@ const siteConfig = {
   // ---------- Home page text ----------
   home: {
     heroTitle: 'Baked this morning, a few lanes from you',
+    heroKicker: 'Kesar & Crumb, Vashi',
     heroText:
       'Celebration cakes, tea-time pastries and eggless bakes from our Vashi kitchen. Pick your cake, send the order on WhatsApp, collect it fresh.',
-    heroImage: 'birthday', // a photo path like '/photos/hero.jpg' OR the id of a menu item to draw
+    heroImage: '', // a photo like '/photos/hero.jpg'. Leave '' to draw the cake below.
+    heroArt: { sponge: '#F6D58E', cream: '#FFF6E5', drip: '#E89B1E', top: 'gold', tiers: 2 },
+    stampText: 'Baked fresh every morning · Vashi · ',
     highlights: [
       { title: '100% eggless options', text: 'Every cake on our menu can be made eggless.' },
       { title: 'Same-day orders', text: 'Order before 2 PM for regular cakes the same evening.' },
@@ -86,6 +90,60 @@ const siteConfig = {
       'We use real butter, Belgian chocolate and fresh fruit, and we will happily change a recipe for your family’s taste.',
     ],
     featuredIds: ['truffle', 'rasmalai', 'red-velvet'], // menu item ids shown on the home page
+  },
+
+  // ---------- How ordering works (shown as numbered steps) ----------
+  steps: [
+    { title: 'Pick or design your cake', text: 'Choose from the menu, or build your own below with flavour, frosting and message.' },
+    { title: 'Send it on WhatsApp', text: 'Your order is typed out for you. One tap sends it to the shop.' },
+    { title: 'We confirm and bake', text: 'We reply with the final price and pickup or delivery time, usually within 15 minutes.' },
+  ],
+
+  // ---------- Occasions ----------
+  occasions: [
+    { name: 'Birthdays', text: 'Name cakes, kids’ themes, number candles', art: { sponge: '#FFE08A', cream: '#BFE3FF', top: 'candles' } },
+    { name: 'Anniversaries', text: 'Two-tier cakes with fresh flowers', art: { sponge: '#FFF3D6', cream: '#FFFFFF', top: 'flowers', tiers: 2 } },
+    { name: 'Festivals', text: 'Rasmalai, gulkand and kesar specials', art: { sponge: '#F6D58E', cream: '#FFE9B8', top: 'gold' } },
+    { name: 'Office orders', text: 'Cupcake boxes and brownie trays for 20+', art: { sponge: '#F4C77B', cream: '#FFD1DC', top: 'cupcake' } },
+  ],
+
+  // ---------- Custom cake builder ----------
+  // Price = flavour price per kg × weight + frosting extra + topping extra + tier extra (+ eggless extra).
+  builder: {
+    enabled: true,
+    flavours: [
+      { name: 'Vanilla', sponge: '#FBE3A6', perKg: 900 },
+      { name: 'Chocolate', sponge: '#5B3423', perKg: 1050 },
+      { name: 'Red velvet', sponge: '#B3192E', perKg: 1150 },
+      { name: 'Rasmalai', sponge: '#F6D58E', perKg: 1250 },
+      { name: 'Butterscotch', sponge: '#E0A458', perKg: 950 },
+    ],
+    frostings: [
+      { name: 'Fresh cream', cream: '#FFFFFF', extra: 0 },
+      { name: 'Rose pink', cream: '#F9C9D4', extra: 0 },
+      { name: 'Sky blue', cream: '#CDE7FA', extra: 0 },
+      { name: 'Kesar yellow', cream: '#FFE3A0', extra: 0 },
+      { name: 'Chocolate ganache', cream: '#4A2717', extra: 150 },
+    ],
+    toppings: [
+      { name: 'Sprinkles', top: 'sprinkles', extra: 0 },
+      { name: 'Fresh fruit', top: 'fruit', extra: 120 },
+      { name: 'Pistachio', top: 'nuts', extra: 150 },
+      { name: 'Flowers', top: 'flowers', extra: 200 },
+      { name: 'Gold leaf', top: 'gold', extra: 250 },
+      { name: 'Candles', top: 'candles', extra: 40 },
+    ],
+    drips: [
+      { name: 'No drip', color: '' },
+      { name: 'Chocolate', color: '#4A2717' },
+      { name: 'Caramel', color: '#C77A2B' },
+      { name: 'Strawberry', color: '#E05578' },
+    ],
+    weights: [0.5, 1, 1.5, 2, 3],
+    tierExtra: { 1: 0, 2: 400, 3: 900 },
+    minWeightForTiers: { 2: 2, 3: 3 },
+    egglessExtra: 50, // per kg
+    messageMax: 24,
   },
 
   // ---------- Menu ----------
