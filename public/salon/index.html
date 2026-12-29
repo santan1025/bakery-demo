@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Mogra Salon one-page demo</title>
+<meta name="claude:search" content="A sample one-page website for a small salon. Visitors tap services in a price list, see the total, and open WhatsApp with the booking message already typed. It also shows opening hours, a map spot and short answers. Deep leaf green and jasmine white with a drawing of a hair bun and a flower garland. Beauty parlour landing page, salon price list.">
+<meta name="description" content="Hair, skin and mehendi with clear prices. Pick your services and book on WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;500;600;700&display=swap">
+<style>
+:root{--leaf:#0F3D2E;--deep:#0A2C21;--petal:#FFFDF6;--mint:#DCEBDD;--coral:#F2694B;--ink:#12281F}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;color-scheme:light;background:var(--petal);color:var(--ink);font:17px/1.55 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.04;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.7rem,6.4vw,4.9rem)}h2{font-size:clamp(2rem,4vw,3rem)}
+h3{font-size:1.25rem;margin:0 0 6px}p{margin:0 0 1em}a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.w{max-width:1160px;margin:auto;padding:0 20px}
+.demo{background:var(--deep);color:#fff;text-align:center;font-size:15px;padding:8px 16px}.demo a{font-weight:700}
+header{background:var(--leaf);color:var(--petal);position:sticky;top:0;z-index:5}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:14px;height:68px}
+.logo{font:1.6rem/1 "Rozha One",serif;text-decoration:none}
+nav{display:flex;gap:26px;align-items:center}nav a{text-decoration:none;font-weight:600;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:10px 24px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--coral);color:#24100A;border:0;font-size:1.06rem}
+.b:hover{background:#FF8064}.b svg{width:22px;height:22px;flex:none}
+.b.o{background:none;color:var(--petal);box-shadow:inset 0 0 0 2px var(--petal)}.b.o:hover{background:var(--petal);color:var(--leaf)}
+.hero{background:var(--leaf);color:var(--petal);overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:end;min-height:min(620px,82vh)}
+.hero .w>div{padding:56px 0 64px}.hero p{font-size:1.25rem;max-width:30em;margin:20px 0 28px}
+.hero svg.art{display:block;width:100%;max-width:520px;justify-self:end}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+section{padding:72px 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 40px;margin-bottom:30px}.head p{margin:0;max-width:30em}
+.lists{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+fieldset{border:0;margin:0;padding:0}legend{font:1.55rem/1.2 "Rozha One",serif;padding:0 0 10px;border-bottom:3px solid var(--leaf);width:100%}
+label{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;min-height:60px;padding:8px;border-bottom:1px solid #C5D4C8;cursor:pointer}
+label:hover{background:#F1F6EC}label:has(:checked){background:var(--mint)}
+label input{width:24px;height:24px;margin:0;accent-color:var(--leaf)}label b{font-size:1.1rem;font-variant-numeric:tabular-nums}label small{display:block;font-size:.9rem;color:#4A6156;line-height:1.3}label span{font-weight:600;line-height:1.3}label small{font-weight:400}
+.sum{margin-top:34px;background:var(--leaf);color:var(--petal);border-radius:18px;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;position:sticky;bottom:12px;z-index:4}
+.sum p{margin:0;flex:1 1 260px;line-height:1.35}.sum strong{display:block;font:1.7rem/1.2 "Rozha One",serif}
+.visit{background:var(--mint)}.visit .w{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:stretch}
+table{border-collapse:collapse;width:100%;margin:24px 0}td{padding:11px 0;border-bottom:1px solid #A9C2AE}td+td{text-align:right;font-weight:600}
+.map{position:relative;background:#CFE2D0;border-radius:18px;overflow:hidden;min-height:380px}.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map p{position:absolute;left:18px;right:18px;bottom:18px;margin:0;background:var(--petal);border-radius:12px;padding:12px 16px;font-weight:600}
+.faq{display:grid;grid-template-columns:1fr 1.7fr;gap:48px}
+details{border-bottom:1px solid #C5D4C8}summary{cursor:pointer;font-weight:700;font-size:1.12rem;padding:16px 0}details p{max-width:38em}
+footer{background:var(--deep);color:var(--petal);padding:46px 0}footer .w{display:flex;flex-wrap:wrap;gap:18px 48px;justify-content:space-between;align-items:center}footer p{margin:0}
+@media(max-width:900px){.lists{grid-template-columns:1fr;gap:34px}nav a:not(.b){display:none}
+.hero .w,.visit .w,.faq{grid-template-columns:1fr}.hero .w{gap:0}.hero .w>div{padding:44px 0 0}.hero svg.art{max-width:370px;justify-self:center;margin-top:18px}.visit .w{gap:32px}.faq{gap:16px}section{padding:52px 0}}
+@media(max-width:520px){.sum{padding:14px 16px;gap:10px;border-radius:14px}.sum p{font-size:.94rem;flex-basis:100%}.sum strong{font-size:1.35rem}.sum .b{width:100%}.hero .btns .b{flex:1 1 100%}header .b{padding:8px 16px;min-height:44px}.map{min-height:320px}}
+@media(min-width:2400px){body{zoom:1.5}}@media(min-width:3400px){body{zoom:2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<aside class="demo" aria-label="About this sample">Example website. Mogra Salon is not a real shop. <a href="https://wa.me/918454886933?text=Hi!%20I%20saw%20the%20one-page%20salon%20demo.%20I%20want%20one%20for%20my%20shop." target="_blank" rel="noopener">Get one for your shop</a></aside>
+<header><div class="w"><a class="logo" href="#top">Mogra Salon</a><nav aria-label="Main"><a href="#prices">Prices</a><a href="#visit">Timings and address</a><a href="#questions">Questions</a><a class="b" href="tel:+918454886933">Call</a></nav></div></header>
+<main id="top">
+<div class="hero"><div class="w"><div><h1>Hair, skin and mehendi, with prices you can see</h1><p>Tick what you want, send it on WhatsApp, and we reply with a free time. For women and men.</p><div class="btns"><a class="b" href="#prices">See prices and book</a><a class="b o" href="tel:+918454886933">Call +91 84548 86933</a></div></div>
+<svg class="art" viewBox="0 0 440 470" role="img" aria-label="Drawing of a hair bun with a jasmine garland"><circle cx="225" cy="250" r="205" fill="#F2694B"/><path d="M20 470c8-74 66-104 130-116l70-14 70 14c64 12 122 42 130 116z" fill="#FFD36B"/><path d="M118 366c30 44 60 62 102 62s72-18 102-62l-46-14H164z" fill="#9A5A3C"/><path d="M176 290h88v84c-12 30-76 30-88 0z" fill="#9A5A3C"/><path d="M176 330c26 22 62 22 88 0v18c-26 20-62 20-88 0z" fill="#7E4630"/><ellipse cx="113" cy="246" rx="14" ry="25" fill="#9A5A3C"/><ellipse cx="327" cy="246" rx="14" ry="25" fill="#9A5A3C"/><path d="M220 96c-74 0-112 58-108 128 3 58 42 104 108 104s105-46 108-104c4-70-34-128-108-128z" fill="#1D1412"/><g fill="none" stroke="#4B342D" stroke-width="3" stroke-linecap="round"><path d="M130 190c14-44 44-70 74-78M140 262c-6-30 4-60 20-82M310 190c-14-44-44-70-74-78M300 262c6-30-4-60-20-82M178 306c-16-10-28-26-32-40M262 306c16-10 28-26 32-40"/></g><circle cx="113" cy="280" r="8" fill="#FFD36B"/><circle cx="327" cy="280" r="8" fill="#FFD36B"/><path d="M107 290h12l5 20h-22zM321 290h12l5 20h-22z" fill="#FFD36B"/><circle cx="220" cy="212" r="66" fill="#2A1D1A"/><g fill="none" stroke="#5A4037" stroke-width="3.5" stroke-linecap="round"><path d="M220 212c0-14 20-14 20 4 0 24-42 24-42-6 0-36 64-38 64 6 0 40-60 48-80 14M178 180c24-26 68-26 88 4"/></g><g id="g"></g></svg></div></div>
+<section id="prices"><div class="w"><div class="head"><h2>Tick your services</h2><p>Sample prices. Your real list goes here, and we can change it whenever your prices change.</p></div><form id="f"><div class="lists" id="l"></div></form>
+<div class="sum"><p aria-live="polite" id="s"></p><a class="b" id="go" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3zm4.9 12.3c-.2.6-1.2 1.1-1.7 1.2-.9.1-2-.1-4.6-1.8-2.5-1.8-3.6-4-3.6-5 0-1 .6-1.8 1.1-2 .4-.2.9-.1 1.1.3l.8 1.8c.1.3 0 .6-.6 1.2.5 1.2 1.7 2.4 3.2 3 .5-.8.8-1.1 1.2-.9l1.9.9c.3.2.4.7.2 1.3z"/></svg>Book on WhatsApp</a></div></div></section>
+<section class="visit" id="visit"><div class="w"><div><h2>Timings and address</h2><table><tr><td>Monday</td><td>Closed</td></tr><tr><td>Tuesday to Friday</td><td>10 AM to 8 PM</td></tr><tr><td>Saturday and Sunday</td><td>9 AM to 9 PM</td></tr></table><h3>Mogra Salon</h3><p>Shop 2, Sample Building, your road, your area</p><div class="btns"><a class="b" href="tel:+918454886933">Call the shop</a></div></div>
+<div class="map"><svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#BCD6BE"><rect x="24" y="22" width="150" height="110" rx="8"/><rect x="230" y="-10" width="170" height="142" rx="8"/><rect x="456" y="30" width="190" height="102" rx="8"/><rect x="-20" y="190" width="194" height="96" rx="8"/><rect x="230" y="190" width="170" height="96" rx="8"/><rect x="456" y="190" width="170" height="250" rx="8"/></g><g stroke="#FFFDF6" stroke-width="26" fill="none"><path d="M-10 161h620M202-10v440M428-10v440M-10 316h438"/></g><path d="M315 66c-30 0-50 22-50 48 0 34 50 78 50 78s50-44 50-78c0-26-20-48-50-48z" fill="#F2694B" stroke="#0F3D2E" stroke-width="5"/><circle cx="315" cy="114" r="17" fill="#FFFDF6"/></svg><p>Your Google map goes here, with a directions button.</p></div></div></section>
+<section id="questions"><div class="w faq"><h2>Questions people ask</h2><div><details open><summary>Do I need to book?</summary><p>Booking is best on weekends. On other days you can walk in, and we fit you in if a chair is free.</p></details><details><summary>Do you do bridal mehendi at home?</summary><p>Yes. Send your date on WhatsApp and we will tell you the price and if we are free.</p></details><details><summary>How can I pay?</summary><p>UPI, card or cash at the salon.</p></details></div></div></section>
+</main>
+<footer><div class="w"><p class="logo">Mogra Salon</p><p>Example website by <a href="https://yatharthayaenterprise.com" target="_blank" rel="noopener">Yatharthaya Enterprises</a></p></div></footer>
+<script>{
+const D={Hair:[['Haircut, women','Wash and blow-dry included',450],['Haircut, men','',200],['Hair spa','45 minutes',900],['Root touch-up','',1100]],Skin:[['Threading, eyebrows','',60],['Clean-up','30 minutes',500],['Fruit facial','60 minutes',900],['Full arms waxing','',350]],'Mehendi and party':[['Mehendi, one hand','Simple design',300],['Party make-up','',2500],['Hairstyle','For functions',800],['Saree draping','',500]]};
+const $=i=>document.getElementById(i),rs=n=>'₹'+n.toLocaleString('en-IN');let k=0;
+$('l').innerHTML=Object.entries(D).map(([g,v])=>`<fieldset><legend>${g}</legend>${v.map(([n,d,p])=>`<label for="s${++k}"><input type="checkbox" id="s${k}" value="${n}" data-p="${p}"><span>${n}${d?`<small>${d}</small>`:''}</span><b>${rs(p)}</b></label>`).join('')}</fieldset>`).join('');
+const up=()=>{const c=[...document.querySelectorAll('#l input:checked')],t=c.reduce((a,e)=>a+ +e.dataset.p,0);
+$('s').innerHTML=c.length?`<strong>${c.length} ${c.length>1?'services':'service'}, ${rs(t)}</strong>${c.map(e=>e.value).join(' + ')}`:'<strong>Nothing ticked yet</strong>You can also just ask us for a free time.';
+const m='[Test booking from the sample salon website]\nHi Mogra Salon! '+(c.length?'I want to book:\n'+c.map(e=>`• ${e.value} (${rs(+e.dataset.p)})`).join('\n')+`\nTotal: ${rs(t)}\n\nWhich time is free?`:'Which time is free for a visit?');
+$('go').href='https://wa.me/918454886933?text='+encodeURIComponent(m)};
+$('f').addEventListener('change',up);$('f').addEventListener('submit',e=>e.preventDefault());$('s1').checked=$('s5').checked=true;up();
+let h='';for(let i=0;i<19;i++){const a=(150+i*240/18)*Math.PI/180,x=220+Math.cos(a+Math.PI)*0+Math.cos(a)*76,y=212+Math.sin(a)*76;h+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${i*37})">`+[0,72,144,216,288].map(r=>`<ellipse cx="0" cy="-8" rx="5.500" ry="8.500" fill="#FFFDF6" stroke="#CFE0CF" transform="rotate(${r})"/>`).join('')+'<circle r="3.500" fill="#FFD36B"/></g>'}
+$('g').innerHTML=h}
+</script></body></html>
