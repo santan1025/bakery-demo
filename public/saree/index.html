@@ -1,0 +1,3325 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Padar Sarees — Sample Saree Shop Website</title>
+  <meta name="claude:search" content="Sample saree shop website. Browse twelve sarees by occasion, fabric, colour and budget, zoom in, feel the fabric in 3D, shortlist and ask the shop on WhatsApp. White page with deep pink and gold.">
+  <meta name="description" content="Sample one-page website for a local Indian saree shop. Browse sarees by occasion, fabric, colour and budget, shortlist favourites, and ask on WhatsApp.">
+  <meta property="og:url" content="https://santan1025.github.io/bakery-demo/saree/">
+  <meta property="og:image" content="https://santan1025.github.io/bakery-demo/saree/share.jpg">
+  <meta property="og:title" content="Padar Sarees — Sample Saree Shop Website">
+  <meta property="og:description" content="See the saree properly before you come to the shop. Shortlist sarees and ask on WhatsApp for photos, a video call, or a shop visit.">
+  <meta property="og:type" content="website">
+
+  <!--
+    IMAGE SOURCES & LICENCE NOTE:
+    All 34 sample saree and fabric photographs in /images/*.webp are original,
+    royalty-free sample visuals generated specifically for this demonstration site.
+    No photos were copied from any other business, and no AI models/people are shown.
+    On a real client's site, replace every image with real photographs of the shop's actual sarees.
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&amp;family=Tiro+Devanagari+Marathi:ital@0;1&amp;display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --bg-alt: #F4EEF6;
+      --ink: #2A1530;
+      --ink-muted: #573E5E;
+      --accent: #A3134E;
+      --accent-hover: #870E40;
+      --accent-text: #FFFFFF;
+      --zari: #B8862B;
+      --line: #E3D7E8;
+      --line-strong: #C9B7D1;
+      --danger: #9B1C1C;
+      --danger-bg: #FEF2F2;
+      --font-heading: 'Tiro Devanagari Marathi', Georgia, serif;
+      --font-body: 'Mukta', system-ui, -apple-system, sans-serif;
+      --container: 1160px;
+      --section-gap: clamp(3rem, 6vw, 4.75rem);
+      --header-h: 64px;
+      --focus-ring: 3px solid #A3134E;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    body.has-bottom-bar {
+      padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 900px) {
+      body.has-bottom-bar {
+        padding-bottom: 0;
+      }
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: var(--ink);
+    }
+
+    button {
+      font-family: inherit;
+      font-size: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 12px 18px;
+      font-weight: 600;
+      z-index: 200;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-inline: 16px;
+    }
+    @media (min-width: 768px) {
+      .container { padding-inline: 28px; }
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-heading);
+      font-weight: 400;
+      line-height: 1.22;
+      margin: 0 0 0.65rem;
+      color: var(--ink);
+    }
+    h1 { font-size: clamp(1.75rem, 4.2vw, 2.85rem); }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+    h3 { font-size: clamp(1.2rem, 2vw, 1.4rem); }
+
+    p { margin: 0 0 0.85rem; }
+
+    /* Top honesty bar */
+    .demo-bar {
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 14px;
+      line-height: 1.35;
+      padding: 8px 0;
+    }
+    .demo-bar__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 16px;
+    }
+    .demo-bar a {
+      color: #FFFFFF;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      min-height: 28px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+      height: var(--header-h);
+    }
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 100%;
+    }
+    .brand {
+      font-family: var(--font-heading);
+      font-size: 1.18rem;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 8px 0;
+    }
+    @media (min-width: 375px) {
+      .brand { font-size: 1.35rem; }
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      padding: 8px 2px;
+      border-bottom: 2px solid transparent;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .nav-links a[aria-current="true"],
+    .nav-links a.is-active {
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .shortlist-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 14px;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .shortlist-btn:hover { background: var(--accent-hover); }
+    .shortlist-count-wrap {
+      display: inline-block;
+      overflow: hidden;
+      height: 1.3em;
+      line-height: 1.3em;
+      vertical-align: bottom;
+    }
+    .shortlist-count {
+      display: inline-block;
+      transition: transform 200ms ease, opacity 200ms ease;
+    }
+    .shortlist-count.is-bumping {
+      transform: translateY(-4px);
+    }
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+    }
+    @media (min-width: 960px) {
+      .nav-links { display: flex; }
+      .menu-btn { display: none; }
+    }
+
+    /* Mobile Full-Width Menu Panel */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+      padding: 16px 20px 32px;
+      overflow-y: auto;
+    }
+    .mobile-menu.is-open { display: flex; }
+    .mobile-menu__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .mobile-menu__close {
+      min-width: 44px;
+      min-height: 44px;
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mobile-menu__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .mobile-menu__list a {
+      display: flex;
+      align-items: center;
+      min-height: 56px;
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .mobile-menu__list a.is-active {
+      color: var(--accent);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 20px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 16px;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-alt);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 8px 14px;
+      font-size: 15px;
+    }
+
+    /* Example pill */
+    .example-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line-strong);
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+
+    /* Sections */
+    .section {
+      padding-block: var(--section-gap);
+      background: var(--bg);
+    }
+    .section--alt {
+      background: var(--bg-alt);
+    }
+    .section-head {
+      margin-bottom: 1.5rem;
+      max-width: 720px;
+    }
+    .section-note {
+      color: var(--ink-muted);
+      font-size: 16px;
+      margin-top: 0.25rem;
+    }
+
+    /* 1. First Screen (Hero) + Woven Border */
+    .hero {
+      position: relative;
+      padding-block: 1.5rem 2.5rem;
+      background: var(--bg);
+    }
+    @media (min-width: 900px) {
+      .hero {
+        padding-block: 3rem 3.5rem;
+      }
+    }
+    .hero__frame {
+      position: relative;
+      padding-left: 18px;
+    }
+    @media (min-width: 768px) {
+      .hero__frame { padding-left: 26px; }
+    }
+    .woven-border-side {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      pointer-events: none;
+    }
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .hero__grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 2.75rem;
+      }
+    }
+    .hero__lead {
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      color: var(--ink-muted);
+      margin-bottom: 1.25rem;
+      max-width: 52ch;
+    }
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 12px;
+    }
+    .hero__media {
+      position: relative;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+    }
+    .hero__media img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .hero__media .example-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+    }
+
+    /* 2. Quick Facts Strip */
+    .facts-strip {
+      border-top: 1px solid var(--zari);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-alt);
+      padding-block: 1rem;
+    }
+    .facts-strip__list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    @media (min-width: 640px) {
+      .facts-strip__list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 960px) {
+      .facts-strip__list {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .facts-strip__item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 500;
+      padding-block: 4px;
+    }
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: #1B7A43;
+    }
+    .status-dot.is-closed {
+      background: #8B2635;
+    }
+
+    /* 3. By Occasion - Five wide picture rows */
+    .occasion-list {
+      border-top: 1px solid var(--line);
+    }
+    .occasion-row {
+      display: grid;
+      grid-template-columns: 88px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 4px;
+      color: var(--ink);
+      min-height: 76px;
+    }
+    @media (min-width: 420px) {
+      .occasion-row {
+        grid-template-columns: 120px 1fr auto;
+        gap: 14px;
+      }
+    }
+    @media (min-width: 768px) {
+      .occasion-row {
+        grid-template-columns: 220px 1fr auto;
+        gap: 24px;
+        padding: 14px 8px;
+      }
+    }
+    .occasion-row:hover {
+      background: var(--bg-alt);
+    }
+    .occasion-row__thumb {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .occasion-row__thumb img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .occasion-row__thumb .example-tag {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      font-size: 10px;
+      padding: 1px 5px;
+    }
+    .occasion-row__title {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .occasion-row__sub {
+      font-size: 15px;
+      color: var(--ink-muted);
+      display: block;
+    }
+    .occasion-row__cta {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* 4. Collection & Filters */
+    .honesty-callout {
+      border-left: 3px solid var(--zari);
+      padding: 8px 0 8px 14px;
+      margin-bottom: 1.25rem;
+      font-size: 16px;
+    }
+    .honesty-callout p { margin: 0 0 4px; }
+    .honesty-callout p:last-child { margin-bottom: 0; }
+
+    .collection-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 1.25rem;
+    }
+    .match-count {
+      font-weight: 600;
+      font-size: 16px;
+    }
+    .mobile-filter-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .desktop-filters {
+      display: none;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+      margin-bottom: 1.5rem;
+    }
+    @media (min-width: 900px) {
+      .mobile-filter-trigger { display: none; }
+      .desktop-filters { display: block; }
+    }
+    .filter-group {
+      margin-bottom: 12px;
+    }
+    .filter-group:last-child { margin-bottom: 0; }
+    .filter-group__label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 6px 13px;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .filter-btn:hover {
+      border-color: var(--ink);
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      border: 1px solid rgba(42, 21, 48, 0.35);
+      flex-shrink: 0;
+    }
+    .filter-btn[aria-pressed="true"] .swatch {
+      border-color: #FFFFFF;
+    }
+    .clear-filters-btn {
+      background: transparent;
+      border: 0;
+      color: var(--accent);
+      text-decoration: underline;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 6px 8px;
+    }
+
+    /* Saree Grid */
+    .saree-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px 14px;
+    }
+    @media (min-width: 370px) {
+      .saree-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px 14px;
+      }
+    }
+    @media (min-width: 768px) {
+      .saree-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px 20px;
+      }
+    }
+    @media (min-width: 1100px) {
+      .saree-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .saree-item {
+      display: flex;
+      flex-direction: column;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      min-width: 0;
+    }
+    .saree-photo-wrap {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      margin-bottom: 10px;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .saree-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .saree-photo-wrap img.img-pallu {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+    @media (hover: hover) {
+      .saree-photo-wrap:hover img.img-pallu {
+        opacity: 1;
+      }
+    }
+    .saree-photo-wrap.show-pallu img.img-pallu {
+      opacity: 1;
+    }
+    .saree-photo-wrap .example-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 2;
+    }
+    .sold-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      z-index: 2;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 3px;
+    }
+    .photo-toggle-btn {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      min-height: 30px;
+    }
+    @media (hover: hover) {
+      .photo-toggle-btn { display: none; }
+    }
+    .saree-open-btn {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      color: inherit;
+      width: 100%;
+      display: block;
+    }
+    .saree-code {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }
+    .saree-title {
+      font-family: var(--font-heading);
+      font-size: 1.08rem;
+      line-height: 1.3;
+      margin: 2px 0 4px;
+      color: var(--ink);
+    }
+    .saree-meta {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+    .saree-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 4px;
+    }
+    .saree-price {
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--ink);
+    }
+    .heart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 6px 10px;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .heart-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .heart-icon path {
+      transition: fill 150ms ease, stroke 150ms ease;
+    }
+    .heart-btn[aria-pressed="true"] .heart-icon path {
+      fill: #FFFFFF;
+      stroke: #FFFFFF;
+    }
+    .heart-btn[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .empty-state {
+      border: 1px solid var(--line);
+      padding: 20px;
+      margin-bottom: 20px;
+      background: var(--bg-alt);
+    }
+
+    /* 5. Feel the fabric (3D + fallback) */
+    .fabric-stage {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      padding: 16px;
+    }
+    @media (min-width: 768px) {
+      .fabric-stage {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 24px;
+        align-items: center;
+        padding: 24px;
+      }
+    }
+    .fabric-viewport {
+      position: relative;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 768px) {
+      .fabric-viewport { margin-bottom: 0; }
+    }
+    .fabric-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .fabric-viewport .example-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 3;
+    }
+    .fabric-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+    .fabric-canvas:active { cursor: grabbing; }
+    .fabric-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .fabric-fallback-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .fabric-fallback-card {
+      border: 1px solid var(--line);
+      padding: 8px;
+      background: var(--bg);
+    }
+    .fabric-fallback-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      margin-bottom: 6px;
+    }
+
+    /* 6. Video call shopping */
+    .steps-rows {
+      border-top: 1px solid var(--line);
+      margin-bottom: 1.5rem;
+    }
+    .step-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+    .step-num {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    .ready-box {
+      border-left: 3px solid var(--zari);
+      padding: 8px 0 8px 14px;
+      margin-bottom: 1.25rem;
+    }
+
+    /* 7. Our Services & 9. Visit Us - Clean lined rows */
+    .lined-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid var(--line);
+    }
+    .lined-table th,
+    .lined-table td {
+      text-align: left;
+      padding: 13px 8px 13px 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .lined-table th {
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* 8. Know your saree */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+    @media (min-width: 768px) {
+      .notes-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0 32px;
+      }
+    }
+    .note-row {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* 9. Visit us */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 860px) {
+      .visit-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+        align-items: start;
+      }
+    }
+    .map-box {
+      position: relative;
+      border: 1px solid var(--line-strong);
+      background: #FFFFFF;
+    }
+    .map-box .example-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+    }
+
+    /* 10. Questions (Accordion) */
+    .faq-list {
+      border-top: 1px solid var(--line);
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+    }
+    .faq-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      padding: 16px 0;
+      min-height: 54px;
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--ink);
+    }
+    .faq-panel {
+      padding-bottom: 16px;
+      color: var(--ink-muted);
+      max-width: 68ch;
+    }
+
+    /* 11. Footer + Top Woven Border */
+    .site-footer {
+      background: var(--bg-alt);
+      padding-bottom: 2.5rem;
+    }
+    .woven-border-top {
+      width: 100%;
+      height: 12px;
+      display: block;
+      margin-bottom: 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.2fr 1fr 1fr;
+        gap: 28px;
+      }
+    }
+    .footer-credit {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    /* Dialogs / Panels (Detail, Shortlist, Mobile Filter) */
+    .panel-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(42, 21, 48, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    @media (min-width: 768px) {
+      .panel-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+    .panel-backdrop.is-open {
+      display: flex;
+    }
+    .panel-sheet {
+      background: var(--bg);
+      color: var(--ink);
+      width: 100%;
+      max-width: 860px;
+      max-height: 813px;
+      overflow-y: auto;
+      border-top: 2px solid var(--zari);
+      padding: 18px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+      animation: panelUp 250ms ease;
+    }
+    @media (min-width: 768px) {
+      .panel-sheet {
+        border: 1px solid var(--line-strong);
+        border-top: 3px solid var(--zari);
+        padding: 24px 28px;
+        border-radius: 4px;
+      }
+    }
+    @keyframes panelUp {
+      from { transform: translateY(18px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .panel-close {
+      min-width: 44px;
+      min-height: 44px;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Detail Panel Gallery + Zoom */
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 768px) {
+      .detail-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+    }
+    .zoom-stage {
+      position: relative;
+      border: 1px solid var(--line);
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: #FFFFFF;
+      touch-action: none;
+      cursor: zoom-in;
+    }
+    .zoom-stage.is-zoomed {
+      cursor: grab;
+    }
+    .zoom-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform-origin: center center;
+      transition: transform 150ms ease;
+    }
+    .zoom-stage .example-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+    }
+    .zoom-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line-strong);
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 3px;
+    }
+    .detail-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .thumb-btn {
+      padding: 0;
+      border: 2px solid var(--line);
+      background: #FFFFFF;
+      text-align: center;
+      min-height: 44px;
+    }
+    .thumb-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+    }
+    .thumb-btn img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+    .thumb-btn span {
+      display: block;
+      font-size: 12px;
+      padding: 3px 2px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Shortlist Table & Form */
+    .compare-wrap {
+      overflow-x: auto;
+      margin-bottom: 18px;
+    }
+    .compare-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      border-top: 1px solid var(--line);
+    }
+    .compare-table th, .compare-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      font-size: 15px;
+      vertical-align: middle;
+    }
+    .compare-saree {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .compare-saree img {
+      width: 44px;
+      height: 58px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .form-field {
+      margin-bottom: 14px;
+    }
+    .form-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 16px;
+    }
+    .form-input, .form-select {
+      width: 100%;
+      min-height: 46px;
+      padding: 8px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--ink);
+      background: #FFFFFF;
+    }
+    .choice-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .choice-radio {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 8px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .choice-radio input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+    }
+    .inline-error {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-left: 3px solid var(--danger);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .toast-banner {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      z-index: 150;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 600;
+      max-width: calc(100vw - 32px);
+      display: none;
+    }
+    .toast-banner.is-visible { display: block; }
+
+    /* Phone Sticky Bottom Bar */
+    .phone-bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      background: #FFFFFF;
+      border-top: 2px solid var(--accent);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .phone-bottom-bar.is-visible {
+      display: flex;
+    }
+    @media (min-width: 900px) {
+      .phone-bottom-bar.is-visible { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Honesty Bar -->
+  <div class="demo-bar" role="region" aria-label="Sample site notice">
+    <div class="container demo-bar__inner">
+      <span>Example website. Padar Sarees is not a real shop.</span>
+      <a id="top-cta-link" href="https://wa.me/918454886933?text=Hi%2C%20I%20saw%20the%20Padar%20Sarees%20sample%20website%20and%20want%20one%20for%20my%20shop." target="_blank" rel="noopener noreferrer">Get one for your shop</a>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand" id="header-brand">Padar Sarees</a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="desktop-nav">
+          <li><a href="#collection" data-nav="collection">Collection</a></li>
+          <li><a href="#by-occasion" data-nav="by-occasion">By occasion</a></li>
+          <li><a href="#video-call" data-nav="video-call">Video call</a></li>
+          <li><a href="#services" data-nav="services">Our services</a></li>
+          <li><a href="#visit-us" data-nav="visit-us">Visit us</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="shortlist-btn" id="open-shortlist-btn" aria-haspopup="dialog">
+          <span>Shortlist (<span class="shortlist-count-wrap"><span class="shortlist-count" id="header-shortlist-count">0</span></span>)</span>
+        </button>
+        <button type="button" class="menu-btn" id="open-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Width Menu Panel -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div class="mobile-menu__top">
+      <span class="brand">Padar Sarees</span>
+      <button type="button" class="mobile-menu__close" id="close-menu-btn" aria-label="Close menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <line x1="5" y1="5" x2="19" y2="19"></line>
+          <line x1="19" y1="5" x2="5" y2="19"></line>
+        </svg>
+      </button>
+    </div>
+    <ul class="mobile-menu__list">
+      <li><a href="#collection" data-mobile-nav="collection">Collection</a></li>
+      <li><a href="#by-occasion" data-mobile-nav="by-occasion">By occasion</a></li>
+      <li><a href="#video-call" data-mobile-nav="video-call">Video call</a></li>
+      <li><a href="#services" data-mobile-nav="services">Our services</a></li>
+      <li><a href="#visit-us" data-mobile-nav="visit-us">Visit us</a></li>
+    </ul>
+  </div>
+
+  <main id="main-content">
+    <!-- 1. First Screen (Hero) -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero__frame">
+          <!-- Woven zari-style SVG border (down one side of first screen only) -->
+          <svg class="woven-border-side" viewBox="0 0 10 200" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <pattern id="zari-side-pat" width="10" height="16" patternUnits="userSpaceOnUse">
+                <rect width="10" height="16" fill="none"></rect>
+                <line x1="1" y1="0" x2="1" y2="16" stroke="#B8862B" stroke-width="1.2"></line>
+                <line x1="9" y1="0" x2="9" y2="16" stroke="#B8862B" stroke-width="1.2"></line>
+                <polygon points="5,2 8,8 5,14 2,8" fill="none" stroke="#B8862B" stroke-width="1"></polygon>
+                <circle cx="5" cy="8" r="1" fill="#B8862B"></circle>
+              </pattern>
+            </defs>
+            <rect width="10" height="200" fill="url(#zari-side-pat)"></rect>
+          </svg>
+
+          <div class="hero__grid">
+            <div class="hero__copy">
+              <h1>See the saree properly before you come to the shop</h1>
+              <p class="hero__lead">Shortlist the ones you like. We will show them to you on a video call or keep them ready.</p>
+              <div class="hero__actions">
+                <a href="#collection" class="btn btn-primary">See the collection</a>
+                <a id="hero-video-btn" href="https://wa.me/918454886933?text=Hi%20Padar%20Sarees!%20I%20would%20like%20to%20book%20a%20video%20call%20to%20see%20some%20sarees." target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Book a video call</a>
+              </div>
+            </div>
+
+            <div class="hero__media">
+              <span class="example-tag">Example</span>
+              <img src="images/hero_saree.webp" width="1000" height="750" alt="Open rani pink silk-blend saree laid out on a white cotton mattress showing its gold zari border and woven pallu" fetchpriority="high">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Quick Facts Strip -->
+    <section class="facts-strip" aria-label="Shop quick facts">
+      <div class="container">
+        <ul class="facts-strip__list">
+          <li class="facts-strip__item">
+            <span class="status-dot" id="open-status-dot" aria-hidden="true"></span>
+            <span id="open-status-text">Checking shop hours...</span>
+          </li>
+          <li class="facts-strip__item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="2" y="6" width="14" height="12" rx="2"></rect>
+              <polygon points="16,10 22,7 22,17 16,14"></polygon>
+            </svg>
+            <span>Video call shopping</span>
+          </li>
+          <li class="facts-strip__item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="6" cy="6" r="2.5"></circle>
+              <circle cx="6" cy="18" r="2.5"></circle>
+              <line x1="8" y1="7.5" x2="20" y2="16"></line>
+              <line x1="8" y1="16.5" x2="20" y2="8"></line>
+            </svg>
+            <span>Fall and pico done here</span>
+          </li>
+          <li class="facts-strip__item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M4 18h16v-3a5 5 0 0 0-5-5H9a5 5 0 0 0-5 5v3Z"></path>
+              <line x1="12" y1="10" x2="12" y2="5"></line>
+            </svg>
+            <span>Blouse stitching</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. By Occasion -->
+    <section class="section" id="by-occasion">
+      <div class="container">
+        <div class="section-head">
+          <h2>By occasion</h2>
+          <p class="section-note">Tap an occasion to filter the sarees below.</p>
+        </div>
+
+        <div class="occasion-list">
+          <button type="button" class="occasion-row" data-occasion-pick="Wedding">
+            <span class="occasion-row__thumb">
+              <img src="images/occasion_wedding.webp" width="960" height="540" loading="lazy" alt="Folded crimson and wine silk-blend sarees for weddings">
+              <span class="example-tag">Example</span>
+            </span>
+            <span>
+              <span class="occasion-row__title">Wedding</span>
+              <span class="occasion-row__sub">Rich zari borders and full pallus</span>
+            </span>
+            <span class="occasion-row__cta">See sarees →</span>
+          </button>
+
+          <button type="button" class="occasion-row" data-occasion-pick="Festival">
+            <span class="occasion-row__thumb">
+              <img src="images/occasion_festival.webp" width="960" height="540" loading="lazy" alt="Bright yellow and green sarees for festivals">
+              <span class="example-tag">Example</span>
+            </span>
+            <span>
+              <span class="occasion-row__title">Festival</span>
+              <span class="occasion-row__sub">Bright colours and temple borders</span>
+            </span>
+            <span class="occasion-row__cta">See sarees →</span>
+          </button>
+
+          <button type="button" class="occasion-row" data-occasion-pick="Office">
+            <span class="occasion-row__thumb">
+              <img src="images/occasion_office.webp" width="960" height="540" loading="lazy" alt="Crisp ivory and slate linen sarees for office wear">
+              <span class="example-tag">Example</span>
+            </span>
+            <span>
+              <span class="occasion-row__title">Office</span>
+              <span class="occasion-row__sub">Breathable cotton and linen</span>
+            </span>
+            <span class="occasion-row__cta">See sarees →</span>
+          </button>
+
+          <button type="button" class="occasion-row" data-occasion-pick="Daily wear">
+            <span class="occasion-row__thumb">
+              <img src="images/occasion_daily.webp" width="960" height="540" loading="lazy" alt="Light indigo cotton and chiffon sarees for daily wear">
+              <span class="example-tag">Example</span>
+            </span>
+            <span>
+              <span class="occasion-row__title">Daily wear</span>
+              <span class="occasion-row__sub">Easy to wash and light to carry</span>
+            </span>
+            <span class="occasion-row__cta">See sarees →</span>
+          </button>
+
+          <button type="button" class="occasion-row" data-occasion-pick="Gift">
+            <span class="occasion-row__thumb">
+              <img src="images/occasion_gift.webp" width="960" height="540" loading="lazy" alt="Neatly folded rose georgette and ivory linen sarees for gifting">
+              <span class="example-tag">Example</span>
+            </span>
+            <span>
+              <span class="occasion-row__title">Gift</span>
+              <span class="occasion-row__sub">Simple, graceful sarees across budgets</span>
+            </span>
+            <span class="occasion-row__cta">See sarees →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Collection -->
+    <section class="section section--alt" id="collection">
+      <div class="container">
+        <div class="section-head">
+          <h2>Collection</h2>
+          <div class="honesty-callout">
+            <p><strong>Sample sarees and prices. Your real stock goes here.</strong></p>
+            <p>Certificates go here, only if the saree has one.</p>
+          </div>
+        </div>
+
+        <div class="collection-toolbar">
+          <div class="match-count" id="match-count" role="status" aria-live="polite">12 sarees</div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button type="button" class="clear-filters-btn" id="clear-filters-btn" hidden>Clear filters</button>
+            <button type="button" class="mobile-filter-trigger" id="open-mobile-filters-btn" aria-haspopup="dialog">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <line x1="4" y1="6" x2="20" y2="6"></line>
+                <line x1="7" y1="12" x2="17" y2="12"></line>
+                <line x1="10" y1="18" x2="14" y2="18"></line>
+              </svg>
+              <span>Filters</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Desktop Filters -->
+        <div class="desktop-filters" id="desktop-filters" aria-label="Filter sarees"></div>
+
+        <!-- Empty state -->
+        <div class="empty-state" id="empty-state" hidden>
+          <h3>No saree matches all of those filters</h3>
+          <p>Here are the closest sarees we have, or you can tell us what you are looking for on WhatsApp.</p>
+          <a id="empty-wa-link" href="https://wa.me/918454886933?text=Hi%20Padar%20Sarees!%20I%20am%20looking%20for%20a%20saree%20and%20could%20not%20find%20an%20exact%20match%20on%20the%20page." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Tell us what you want on WhatsApp</a>
+        </div>
+
+        <!-- Saree Grid -->
+        <div class="saree-grid" id="saree-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. Feel the fabric -->
+    <section class="section" id="feel-fabric">
+      <div class="container">
+        <div class="section-head">
+          <h2>Feel the fabric</h2>
+          <p class="section-note">See how each cloth hangs and catches light before you choose.</p>
+        </div>
+
+        <div class="fabric-stage">
+          <div class="fabric-viewport" id="fabric-viewport">
+            <span class="example-tag">3D example, not a real saree</span>
+            <img id="fabric-still-img" src="images/fabric_silk_blend.webp" width="640" height="480" loading="lazy" alt="Close-up of silk-blend saree fabric and gold zari thread">
+          </div>
+
+          <div>
+            <div class="fabric-choices" role="group" aria-label="Fabric type">
+              <button type="button" class="filter-btn" data-fabric-3d="Cotton" aria-pressed="false">Cotton</button>
+              <button type="button" class="filter-btn" data-fabric-3d="Silk blend" aria-pressed="true">Silk blend</button>
+              <button type="button" class="filter-btn" data-fabric-3d="Georgette" aria-pressed="false">Georgette</button>
+              <button type="button" class="filter-btn" data-fabric-3d="Linen" aria-pressed="false">Linen</button>
+            </div>
+            <p id="fabric-3d-desc">Smooth sheen that catches daylight along the woven zari border.</p>
+            <button type="button" class="btn btn-primary" id="open-3d-btn">Open the fabric view</button>
+            <p class="section-note" id="fabric-3d-hint" style="margin-top:8px;">Drag sideways to move the cloth and see the zari catch the light.</p>
+
+            <!-- Fallback 4 close-up photos if 3D cannot run -->
+            <div class="fabric-fallback-grid" id="fabric-fallback-grid" hidden>
+              <div class="fabric-fallback-card">
+                <img src="images/fabric_cotton.webp" width="640" height="480" loading="lazy" alt="Cotton saree weave close-up">
+                <strong>Cotton</strong>: Stiff, matte, breathable.
+              </div>
+              <div class="fabric-fallback-card">
+                <img src="images/fabric_silk_blend.webp" width="640" height="480" loading="lazy" alt="Silk blend saree weave close-up">
+                <strong>Silk blend</strong>: Smooth shine, zari border.
+              </div>
+              <div class="fabric-fallback-card">
+                <img src="images/fabric_georgette.webp" width="640" height="480" loading="lazy" alt="Georgette saree weave close-up">
+                <strong>Georgette</strong>: Light, flowing crepe.
+              </div>
+              <div class="fabric-fallback-card">
+                <img src="images/fabric_linen.webp" width="640" height="480" loading="lazy" alt="Linen saree weave close-up">
+                <strong>Linen</strong>: Dry, textured weave.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Video call shopping -->
+    <section class="section section--alt" id="video-call">
+      <div class="container">
+        <div class="section-head">
+          <h2>Video call shopping</h2>
+          <p class="section-note">If you cannot visit right away, we open the sarees on a white gaddi in daylight on a WhatsApp video call.</p>
+        </div>
+
+        <div class="steps-rows">
+          <div class="step-row">
+            <span class="step-num">1</span>
+            <div>
+              <strong>Shortlist 2 to 6 sarees</strong>
+              <p class="section-note">Tap the heart on any saree you want to see up close, or tell us your budget.</p>
+            </div>
+          </div>
+          <div class="step-row">
+            <span class="step-num">2</span>
+            <div>
+              <strong>Pick a day and time</strong>
+              <p class="section-note">Send your shortlist on WhatsApp during shop hours. We reply to confirm the call time.</p>
+            </div>
+          </div>
+          <div class="step-row">
+            <span class="step-num">3</span>
+            <div>
+              <strong>See the drape and border live</strong>
+              <p class="section-note">We unfold the saree, show the pallu and blouse piece, and answer your questions.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ready-box">
+          <strong>What to keep ready:</strong>
+          <span>your occasion, your budget, and your blouse colour preference.</span>
+        </div>
+
+        <a id="section-video-btn" href="https://wa.me/918454886933?text=Hi%20Padar%20Sarees!%20I%20would%20like%20to%20ask%20for%20a%20video%20call%20to%20see%20sarees." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Ask for a video call</a>
+      </div>
+    </section>
+
+    <!-- 7. Our services -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Our services <span class="example-tag" style="vertical-align:middle;margin-left:8px;">Example</span></h2>
+          <p class="section-note">Sample service rates. Your shop&#39;s actual rates and turnaround days go here.</p>
+        </div>
+
+        <table class="lined-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Sample price</th>
+              <th>Days needed</th>
+            </tr>
+          </thead>
+          <tbody id="services-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. Know your saree -->
+    <section class="section section--alt" id="know-your-saree">
+      <div class="container">
+        <div class="section-head">
+          <h2>Know your saree</h2>
+          <p class="section-note">Four plain notes to help you compare fabrics honestly.</p>
+        </div>
+
+        <div class="notes-grid">
+          <div class="note-row">
+            <h3>Silk and art silk</h3>
+            <p>Silk blends mix natural silk with other fibres for lower weight and easier care. Art silk is man-made viscose or polyester with a silk-like shine. Both look festive, at very different prices.</p>
+          </div>
+          <div class="note-row">
+            <h3>Cotton</h3>
+            <p>Cotton sarees breathe well in warm weather. Crisp cotton holds pleats neatly after a light starch, while softer mulmul cotton drapes gently for daily wear.</p>
+          </div>
+          <div class="note-row">
+            <h3>What zari is</h3>
+            <p>Zari is metallic thread woven into the border and pallu. Most everyday and mid-range sarees use tested metallic zari, which stays bright longer when kept dry.</p>
+          </div>
+          <div class="note-row">
+            <h3>How to store a saree</h3>
+            <p>Wrap silk-blend and zari sarees individually in clean white cotton cloth, away from direct sunlight and dampness. Refold every three months so creases do not weaken the zari.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Visit us -->
+    <section class="section" id="visit-us">
+      <div class="container">
+        <div class="section-head">
+          <h2>Visit us</h2>
+        </div>
+
+        <div class="visit-grid">
+          <div>
+            <table class="lined-table" style="margin-bottom:1.25rem;">
+              <tbody>
+                <tr>
+                  <th scope="row" style="width:34%;">Address</th>
+                  <td id="visit-address">Shop 2, Sample Building, your road, your area</td>
+                </tr>
+                <tr>
+                  <th scope="row">Monday to Saturday</th>
+                  <td>10:30 AM to 9:00 PM</td>
+                </tr>
+                <tr>
+                  <th scope="row">Sunday</th>
+                  <td>11:00 AM to 6:00 PM</td>
+                </tr>
+                <tr>
+                  <th scope="row">Payment</th>
+                  <td id="visit-payment">UPI, card or cash</td>
+                </tr>
+                <tr>
+                  <th scope="row">Exchange rules</th>
+                  <td>The shop&#39;s own exchange rule goes here.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a id="visit-call-btn" href="tel:+918454886933" class="btn btn-primary">Call</a>
+              <a id="visit-directions-btn" href="https://maps.google.com/?q=Shop+2+Sample+Building" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Get directions</a>
+            </div>
+          </div>
+
+          <div class="map-box">
+            <span class="example-tag">Example</span>
+            <svg viewBox="0 0 480 300" width="480" height="300" role="img" aria-label="Example street map showing Padar Sarees at Shop 2, Sample Building" style="width:100%;height:auto;display:block;">
+              <rect width="480" height="300" fill="#F4EEF6"></rect>
+              <line x1="0" y1="95" x2="480" y2="95" stroke="#FFFFFF" stroke-width="18"></line>
+              <line x1="0" y1="215" x2="480" y2="215" stroke="#FFFFFF" stroke-width="14"></line>
+              <line x1="150" y1="0" x2="150" y2="300" stroke="#FFFFFF" stroke-width="16"></line>
+              <line x1="350" y1="0" x2="350" y2="300" stroke="#FFFFFF" stroke-width="12"></line>
+              <text x="200" y="99" fill="#573E5E" font-family="Mukta, sans-serif" font-size="13">Your road</text>
+              <text x="158" y="260" fill="#573E5E" font-family="Mukta, sans-serif" font-size="13">Cross lane</text>
+              <rect x="180" y="122" width="120" height="62" fill="#FFFFFF" stroke="#B8862B" stroke-width="1.5"></rect>
+              <circle cx="240" cy="145" r="9" fill="#A3134E"></circle>
+              <circle cx="240" cy="145" r="3" fill="#FFFFFF"></circle>
+              <text x="240" y="173" text-anchor="middle" fill="#2A1530" font-family="Mukta, sans-serif" font-size="13" font-weight="700">Padar Sarees</text>
+              <text x="240" y="286" text-anchor="middle" fill="#573E5E" font-family="Mukta, sans-serif" font-size="12">Sample map — your shop location goes here</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Questions -->
+    <section class="section section--alt" id="questions">
+      <div class="container">
+        <div class="section-head">
+          <h2>Questions</h2>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-1" id="faq-btn-1">
+              <span>Will the colour match the photo?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-1" hidden>
+              Colours can look a little different on each phone screen. Ask us for a daylight video on WhatsApp before you decide.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">
+              <span>Is a blouse piece included?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-2" hidden>
+              Yes, every saree in this collection includes an unstitched 0.8 m blouse piece, as listed on each saree&#39;s details.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">
+              <span>Can you hold a saree?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-3" hidden>
+              Send your shortlist on WhatsApp. A saree is only held once the shop confirms it is available for your visit time.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-4" id="faq-btn-4">
+              <span>Do you deliver?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-4" hidden>
+              Choose &#34;Tell me if you can deliver&#34; in the shortlist panel and send your request on WhatsApp to confirm delivery options.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-5" id="faq-btn-5">
+              <span>Can I exchange?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-5" hidden>
+              The shop&#39;s own exchange rule goes here.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. Footer with Woven Border along the top -->
+  <footer class="site-footer">
+    <svg class="woven-border-top" viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id="zari-top-pat" width="16" height="12" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="1.5" x2="16" y2="1.5" stroke="#B8862B" stroke-width="1.2"></line>
+          <line x1="0" y1="10.5" x2="16" y2="10.5" stroke="#B8862B" stroke-width="1.2"></line>
+          <polygon points="2,6 8,2.5 14,6 8,9.5" fill="none" stroke="#B8862B" stroke-width="1"></polygon>
+          <circle cx="8" cy="6" r="1" fill="#B8862B"></circle>
+        </pattern>
+      </defs>
+      <rect width="600" height="12" fill="url(#zari-top-pat)"></rect>
+    </svg>
+
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 style="font-size:1.45rem;">Padar Sarees</h2>
+          <p id="footer-address">Shop 2, Sample Building, your road, your area</p>
+        </div>
+        <div>
+          <strong>Timings</strong>
+          <p>Monday to Saturday 10:30 AM to 9 PM.<br>Sunday 11 AM to 6 PM.</p>
+        </div>
+        <div>
+          <strong>Phone &amp; WhatsApp</strong>
+          <p><a href="tel:+918454886933">+91 84548 86933</a><br>
+          <a href="https://wa.me/918454886933" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></p>
+        </div>
+      </div>
+
+      <div class="footer-credit">
+        Example website by <a href="https://yatharthayaenterprise.com" target="_blank" rel="noopener noreferrer">Yatharthaya Enterprises</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Phone Sticky Bottom Bar -->
+  <div class="phone-bottom-bar" id="phone-bottom-bar" role="region" aria-label="Shortlist summary">
+    <span id="phone-bar-text" style="font-weight:600;font-size:15px;">1 saree shortlisted</span>
+    <button type="button" class="btn btn-primary btn-sm" id="phone-bar-continue">Continue</button>
+  </div>
+
+  <!-- Toast Banner for feedback -->
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- Saree Detail Panel -->
+  <div class="panel-backdrop" id="detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="panel-sheet" id="detail-sheet">
+      <div class="panel-header">
+        <div>
+          <span class="saree-code" id="detail-code"></span>
+          <h2 id="detail-title" style="margin:0;font-size:1.4rem;"></h2>
+        </div>
+        <button type="button" class="panel-close" id="detail-close-btn" aria-label="Close saree details">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <line x1="5" y1="5" x2="19" y2="19"></line>
+            <line x1="19" y1="5" x2="5" y2="19"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="detail-layout">
+        <div>
+          <div class="zoom-stage" id="zoom-stage">
+            <span class="example-tag">Example</span>
+            <img id="detail-main-img" src width="540" height="720" alt>
+            <span class="zoom-hint" id="zoom-hint">Tap to zoom</span>
+          </div>
+          <div class="detail-thumbs" id="detail-thumbs" role="group" aria-label="Saree photo views"></div>
+        </div>
+
+        <div>
+          <p id="detail-price-line" style="font-size:1.35rem;font-weight:700;margin-bottom:10px;"></p>
+          <div id="detail-sold-notice" class="inline-error" hidden>This saree is sold and kept here for reference. It cannot be shortlisted.</div>
+
+          <table class="lined-table" style="margin-bottom:12px;">
+            <tbody id="detail-facts-tbody"></tbody>
+          </table>
+
+          <p class="section-note" style="margin-bottom:14px;">Colours can look a little different on each screen. Ask us for a daylight video.</p>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+            <button type="button" class="btn btn-primary" id="detail-shortlist-btn">Add to shortlist</button>
+            <a id="detail-ask-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Ask about this saree</a>
+          </div>
+
+          <div id="detail-similar-wrap" hidden>
+            <h3 style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);">Similar sarees available</h3>
+            <div id="detail-similar-list" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shortlist Panel -->
+  <div class="panel-backdrop" id="shortlist-backdrop" role="dialog" aria-modal="true" aria-labelledby="shortlist-title">
+    <div class="panel-sheet" id="shortlist-sheet">
+      <div class="panel-header">
+        <h2 id="shortlist-title" style="margin:0;font-size:1.45rem;">Your shortlist</h2>
+        <button type="button" class="panel-close" id="shortlist-close-btn" aria-label="Close shortlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <line x1="5" y1="5" x2="19" y2="19"></line>
+            <line x1="19" y1="5" x2="5" y2="19"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="shortlist-empty" hidden>
+        <p>You have not shortlisted any sarees yet. Tap the heart on up to 6 sarees to compare them and ask on WhatsApp.</p>
+      </div>
+
+      <div id="shortlist-filled">
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Saree</th>
+                <th>Fabric</th>
+                <th>Price</th>
+                <th>Weight</th>
+                <th>Blouse piece</th>
+                <th><span class="sr-only">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody id="shortlist-tbody"></tbody>
+          </table>
+        </div>
+
+        <form id="shortlist-form" novalidate>
+          <fieldset style="border:0;padding:0;margin:0 0 14px;">
+            <legend class="form-label">What would you like next?</legend>
+            <div class="choice-group">
+              <label class="choice-radio">
+                <input type="radio" name="intent" value="a video call" checked>
+                <span>Show me on a video call</span>
+              </label>
+              <label class="choice-radio">
+                <input type="radio" name="intent" value="to visit the shop and see these">
+                <span>Keep these ready, I will visit</span>
+              </label>
+              <label class="choice-radio">
+                <input type="radio" name="intent" value="to know if you can deliver">
+                <span>Tell me if you can deliver</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div id="schedule-fields" style="display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:14px;">
+            <div class="form-field" style="margin:0;">
+              <label class="form-label" for="visit-day">Day</label>
+              <select class="form-select" id="visit-day" name="day"></select>
+            </div>
+            <div class="form-field" style="margin:0;">
+              <label class="form-label" for="visit-time">Time (shop hours only)</label>
+              <select class="form-select" id="visit-time" name="time"></select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="visitor-name">Your name</label>
+            <input class="form-input" id="visitor-name" name="name" type="text" autocomplete="name" placeholder="Enter your name" required>
+          </div>
+
+          <div class="inline-error" id="shortlist-error" role="alert" hidden></div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">Send on WhatsApp</button>
+          <p class="section-note" style="margin-top:8px;text-align:center;">This is a request. We will confirm on WhatsApp.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Filter Bottom Panel -->
+  <div class="panel-backdrop" id="mobile-filter-backdrop" role="dialog" aria-modal="true" aria-labelledby="mobile-filter-title">
+    <div class="panel-sheet" id="mobile-filter-sheet">
+      <div class="panel-header">
+        <h2 id="mobile-filter-title" style="margin:0;font-size:1.35rem;">Filter sarees</h2>
+        <button type="button" class="panel-close" id="mobile-filter-close-btn" aria-label="Close filters">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <line x1="5" y1="5" x2="19" y2="19"></line>
+            <line x1="19" y1="5" x2="5" y2="19"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="mobile-filters-container"></div>
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <button type="button" class="btn btn-secondary" id="mobile-clear-filters-btn" style="flex:1;">Clear</button>
+        <button type="button" class="btn btn-primary" id="mobile-apply-filters-btn" style="flex:2;">Show sarees</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       CLIENT SETUP BLOCK — Edit only this block to configure a new saree shop.
+       IMPORTANT PHOTO RULE:
+       On a real client's site every photo must show the actual saree.
+       Do not use AI-made models or AI-changed colours for stock on sale.
+       ========================================================================= */
+    const SHOP_CONFIG = {
+      name: "Padar Sarees",
+      phoneDisplay: "+91 84548 86933",
+      phoneRaw: "918454886933",
+      address: "Shop 2, Sample Building, your road, your area",
+      payment: "UPI, card or cash",
+      madeByName: "Yatharthaya Enterprises",
+      madeByUrl: "https://yatharthayaenterprise.com",
+      realPhotoRule: "On a real client's site every photo must show the actual saree. Do not use AI-made models or AI-changed colours for stock on sale.",
+      timings: {
+        // 0 = Sunday, 1..6 = Monday..Saturday (Indian Standard Time)
+        monSat: { openMin: 10 * 60 + 30, closeMin: 21 * 60, label: "Monday to Saturday 10:30 AM to 9 PM" },
+        sunday: { openMin: 11 * 60, closeMin: 18 * 60, label: "Sunday 11 AM to 6 PM" }
+      },
+      services: [
+        { name: "Fall and pico", price: "₹120", days: "1 day" },
+        { name: "Blouse stitching", price: "From ₹600", days: "4 to 6 days" },
+        { name: "Saree polishing", price: "₹250", days: "2 days" },
+        { name: "Tassels", price: "From ₹150", days: "1 to 2 days" }
+      ],
+      filters: {
+        occasions: ["Wedding", "Festival", "Office", "Daily wear", "Gift"],
+        fabrics: ["Cotton", "Silk blend", "Georgette", "Linen", "Chiffon"],
+        colours: [
+          { name: "Red", hex: "#9E1B32" },
+          { name: "Pink", hex: "#A3134E" },
+          { name: "Purple", hex: "#5B1E3D" },
+          { name: "Green", hex: "#1F6A4A" },
+          { name: "Blue", hex: "#165B7D" },
+          { name: "Yellow", hex: "#D49B27" },
+          { name: "White", hex: "#EFECE4" },
+          { name: "Grey", hex: "#5E646E" }
+        ],
+        budgets: [
+          { id: "under-1000", label: "Under ₹1,000", min: 0, max: 999 },
+          { id: "1000-2500", label: "₹1,000 to ₹2,500", min: 1000, max: 2500 },
+          { id: "2500-5000", label: "₹2,500 to ₹5,000", min: 2501, max: 5000 },
+          { id: "above-5000", label: "Above ₹5,000", min: 5001, max: Infinity }
+        ]
+      },
+      sarees: [
+        {
+          code: "PS-101",
+          name: "Crimson silk blend with zari border",
+          fabric: "Silk blend",
+          occasions: ["Wedding", "Festival"],
+          colour: "Red",
+          price: 4200,
+          weight: "Medium",
+          length: "5.5 m",
+          blouse: "Yes, 0.8 m, not stitched",
+          work: "Woven zari border and pallu",
+          care: "Dry clean recommended",
+          sold: false,
+          photos: {
+            full: "images/ps101_main.webp",
+            border: "images/fabric_silk_blend.webp",
+            pallu: "images/ps101_pallu.webp",
+            cloth: "images/fabric_silk_blend.webp"
+          }
+        },
+        {
+          code: "PS-102",
+          name: "Mustard cotton with woven check",
+          fabric: "Cotton",
+          occasions: ["Daily wear", "Office"],
+          colour: "Yellow",
+          price: 950,
+          weight: "Light",
+          length: "5.5 m",
+          blouse: "Yes, 0.8 m, not stitched",
+          work: "Woven check and thin contrast edge",
+          care: "Gentle hand wash in cold water",
+          sold: false,
+          photos: {
+            full: "images/ps102_main.webp",
+            border: "images/fabric_cotton.webp",
+            pallu: "images/ps102_pallu.webp",
+            cloth: "images/fabric_cotton.webp"
+          }
+        },
+        {
+          code: "PS-103",
+          name: "Ivory linen with zari edge",
+          fabric: "Linen",
+          occasions: ["Office", "Gift"],
+          colour: "White",
+          price: 2200,
+          weight: "Light",
+          length: "5.5 m",
+          blouse: "Yes, 0.8 m, not stitched",
+          work: "Thin zari selvedge and striped pallu",
+          care: "Gentle hand wash, dry in shade",
+          sold: false,
+          photos: {
+            full: "images/ps103_main.webp",
+            border: "images/fabric_linen.webp",
+            pallu: "images/ps103_pallu.webp",
+            cloth: "images/fabric_linen.webp"
+          }
+        },
+        {
+          code: "PS-104",
+          name: "Green cotton with temple border",
+          fabric: "Cotton",
+          occasions: ["Festival", "Office"],
+          colour: "Green",
+          price: 1450,
+          weight: "Light",
+          length: "5.5 m",
+          blouse: "Yes, 0.8 m, not stitched",
+          work: "Traditional woven temple border",
+          care: "Gentle hand wash in cold water",
+          sold: false,
+          photos: {
+            full: "images/ps104_main.webp",
+            border: "images/fabric_cotton.webp",
+            pallu: "images/ps104_pallu.webp",
+            cloth: "images/fabric_cotton.webp"
+          }
+        },
+        {
+          code: "PS-105",
+          name: "Peacock blue silk blend with gold pallu",
+          fabric: "Silk blend",
+          occasions: ["Wedding", "Festival"],
+          colour: "Blue",
+          price: 4800,
+          weight: "Heavy",
+          length: "5.5 m",
+          blouse: "Yes, 0.8 m, not stitched",
+          work: "Broad gold zari border and rich pallu",
+          care: "Dry clean recommended",
+          sold: false,
+          photos: {
+            full: "images/ps105_main.webp",
+            border: "images/fabric_silk_blend.webp",
+            pallu: "images/ps105_pallu.webp",
+            cloth: "images/fabric_silk_blend.webp"
+          }
+        },
+        {
+          code: "PS-106",
+          name: "Dusty rose georgette with thread border",
+          fabric: "Georgette",
+          occasions: ["Festival", "Gift"],
+          colour: "Pink",
+          price: 1850,
+          weight: "Light",
+          length: "5.5 m",
+          blouse: "Yes, 0.8 m, not stitched",
+          work: "Fine thread-work border",
+          care: "Mild hand wash, do not wring",
+          sold: false,
+          photos: {
+            full: "images/ps106_main.webp",
+            border: "images/fabric_georgette.webp",
+            pallu: "images/ps106_pallu.webp",
+            cloth: "images/fabric_georgette.webp"
+          }
+        },
+        {
+          code: "PS-107",
+          name: "Slate grey linen with contrast border",
+          fabric: "Linen",
+          occasions: ["Office", "Daily wear"],
+          colour: "Grey",
+          price: 2100,
+          weight: "Light",
+          length: "5.5 m",
+          blouse: "Yes, 0.8 m, not stitched",
+          work: "Muted rust woven contrast border",
+          care: "Gentle hand wash, dry in shade",
+          sold: false,
+          photos: {
+            full: "images/ps107_main.webp",
+            border: "images/fabric_linen.webp",
+            pallu: "images/ps107_pallu.webp",
+            cloth: "images/fabric_linen.webp"
+          }
+        },
+        {
+          code: "PS-108",
+          name: "Lavender chiffon with tonal border",
+          fabric: "Chiffon",
+          occasions: ["Daily wear", "Gift"],
+          colour: "Purple",
+          price: 890,
+          weight: "Light",
+          length: "5.5 m",
+          blouse: "Yes, 0.8 m, not stitched",
+          work: "Subtle tonal woven edge",
+          care: "Gentle hand wash",
+          sold: false,
+          photos: {
+            full: "images/ps108_main.webp",
+            border: "images/fabric_georgette.webp",
+            pallu: "images/ps108_pallu.webp",
+            cloth: "images/fabric_georgette.webp"
+          }
+        },
+        {
+          code: "PS-109",
+          name: "Wine silk blend with zari pallu",
+          fabric: "Silk blend",
+          occasions: ["Wedding", "Gift"],
+          colour: "Purple",
+          price: 3900,
+          weight: "Medium",
+          length: "5.5 m",
+          blouse: "Yes, 0.8 m, not stitched",
+          work: "Zari border and woven zari pallu",
+          care: "Dry clean recommended",
+          sold: false,
+          photos: {
+            full: "images/ps109_main.webp",
+            border: "images/fabric_silk_blend.webp",
+            pallu: "images/ps109_pallu.webp",
+            cloth: "images/fabric_silk_blend.webp"
+          }
+        },
+        {
+          code: "PS-110",
+          name: "Rani pink silk blend with rich pallu",
+          fabric: "Silk blend",
+          occasions: ["Wedding", "Festival"],
+          colour: "Pink",
+          price: 5600,
+          weight: "Heavy",
+          length: "5.5 m",
+          blouse: "Yes, 0.8 m, not stitched",
+          work: "Broad gold zari border and heavy pallu",
+          care: "Dry clean recommended",
+          sold: false,
+          photos: {
+            full: "images/ps110_main.webp",
+            border: "images/fabric_silk_blend.webp",
+            pallu: "images/ps110_pallu.webp",
+            cloth: "images/fabric_silk_blend.webp"
+          }
+        },
+        {
+          code: "PS-111",
+          name: "Indigo cotton with block print",
+          fabric: "Cotton",
+          occasions: ["Daily wear", "Office"],
+          colour: "Blue",
+          price: 1150,
+          weight: "Light",
+          length: "5.5 m",
+          blouse: "Yes, 0.8 m, not stitched",
+          work: "Geometric block print",
+          care: "Wash separately in cold water",
+          sold: false,
+          photos: {
+            full: "images/ps111_main.webp",
+            border: "images/fabric_cotton.webp",
+            pallu: "images/ps111_pallu.webp",
+            cloth: "images/fabric_cotton.webp"
+          }
+        },
+        {
+          code: "PS-112",
+          name: "Emerald silk blend with broad zari border",
+          fabric: "Silk blend",
+          occasions: ["Wedding", "Festival"],
+          colour: "Green",
+          price: 4500,
+          weight: "Heavy",
+          length: "5.5 m",
+          blouse: "Yes, 0.8 m, not stitched",
+          work: "Broad zari border and full woven pallu",
+          care: "Dry clean recommended",
+          sold: true,
+          photos: {
+            full: "images/ps112_main.webp",
+            border: "images/fabric_silk_blend.webp",
+            pallu: "images/ps112_pallu.webp",
+            cloth: "images/fabric_silk_blend.webp"
+          }
+        }
+      ]
+    };
+
+    /* =========================================================================
+       APPLICATION LOGIC
+       ========================================================================= */
+    (function () {
+      const MAX_SHORTLIST = 6;
+      const state = {
+        occasion: null,
+        fabric: null,
+        colour: null,
+        budget: null,
+        shortlist: [],
+        activeSareeCode: null,
+        lastFocus: null
+      };
+
+      function openWhatsApp(url) {
+      // A real link click also works inside Instagram, Facebook and other in-app browsers
+      const a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+      const formatINR = (num) => "₹" + Number(num).toLocaleString("en-IN");
+
+      // Indian Standard Time (UTC+05:30) helpers
+      function getISTNow() {
+        const now = new Date();
+        const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+        return new Date(utcMs + 330 * 60000);
+      }
+
+      function getHoursForDay(dayIndex) {
+        return dayIndex === 0 ? SHOP_CONFIG.timings.sunday : SHOP_CONFIG.timings.monSat;
+      }
+
+      function updateOpenNow() {
+        const ist = getISTNow();
+        const day = ist.getDay();
+        const mins = ist.getHours() * 60 + ist.getMinutes();
+        const hrs = getHoursForDay(day);
+        const isOpen = mins >= hrs.openMin && mins < hrs.closeMin;
+        const dot = document.getElementById("open-status-dot");
+        const txt = document.getElementById("open-status-text");
+        if (isOpen) {
+          dot.classList.remove("is-closed");
+          txt.textContent = day === 0 ? "Open now (until 6 PM today)" : "Open now (until 9 PM today)";
+        } else {
+          dot.classList.add("is-closed");
+          txt.textContent = day === 6 && mins >= hrs.closeMin
+            ? "Closed now (opens 11 AM Sun)"
+            : "Closed now (opens 10:30 AM)";
+        }
+      }
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast-banner");
+        el.textContent = msg;
+        el.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("is-visible"), 3200);
+      }
+
+      // Render Services table
+      function renderServices() {
+        const tbody = document.getElementById("services-tbody");
+        tbody.innerHTML = SHOP_CONFIG.services.map(s => `
+          <tr>
+            <td><strong>${s.name}</strong></td>
+            <td>${s.price}</td>
+            <td>${s.days}</td>
+          </tr>
+        `).join("");
+      }
+
+      // Filter UI builder (shared between desktop and mobile bottom panel)
+      function buildFilterMarkup(prefix) {
+        const occBtns = SHOP_CONFIG.filters.occasions.map(o => `
+          <button type="button" class="filter-btn" data-filter-type="occasion" data-filter-val="${o}" aria-pressed="${state.occasion === o}">${o}</button>
+        `).join("");
+
+        const fabBtns = SHOP_CONFIG.filters.fabrics.map(f => `
+          <button type="button" class="filter-btn" data-filter-type="fabric" data-filter-val="${f}" aria-pressed="${state.fabric === f}">${f}</button>
+        `).join("");
+
+        const colBtns = SHOP_CONFIG.filters.colours.map(c => `
+          <button type="button" class="filter-btn" data-filter-type="colour" data-filter-val="${c.name}" aria-pressed="${state.colour === c.name}">
+            <span class="swatch" style="background:${c.hex};" aria-hidden="true"></span>
+            <span>${c.name}</span>
+          </button>
+        `).join("");
+
+        const budBtns = SHOP_CONFIG.filters.budgets.map(b => `
+          <button type="button" class="filter-btn" data-filter-type="budget" data-filter-val="${b.id}" aria-pressed="${state.budget === b.id}">${b.label}</button>
+        `).join("");
+
+        return `
+          <div class="filter-group" data-filter-container="${prefix}">
+            <span class="filter-group__label">Occasion</span>
+            <div class="filter-pills">${occBtns}</div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-group__label">Fabric</span>
+            <div class="filter-pills">${fabBtns}</div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-group__label">Colour</span>
+            <div class="filter-pills">${colBtns}</div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-group__label">Budget</span>
+            <div class="filter-pills">${budBtns}</div>
+          </div>
+        `;
+      }
+
+      function renderFilters() {
+        document.getElementById("desktop-filters").innerHTML = buildFilterMarkup("desktop");
+        document.getElementById("mobile-filters-container").innerHTML = buildFilterMarkup("mobile");
+        const hasAny = Boolean(state.occasion || state.fabric || state.colour || state.budget);
+        document.getElementById("clear-filters-btn").hidden = !hasAny;
+      }
+
+      function getFilteredSarees() {
+        const budgetObj = SHOP_CONFIG.filters.budgets.find(b => b.id === state.budget);
+        return SHOP_CONFIG.sarees.filter(s => {
+          if (state.occasion && !s.occasions.includes(state.occasion)) return false;
+          if (state.fabric && s.fabric !== state.fabric) return false;
+          if (state.colour && s.colour !== state.colour) return false;
+          if (budgetObj && (s.price < budgetObj.min || s.price > budgetObj.max)) return false;
+          return true;
+        });
+      }
+
+      function getClosestSarees() {
+        const budgetObj = SHOP_CONFIG.filters.budgets.find(b => b.id === state.budget);
+        // Most matching choices first. Colour and occasion count a little more than fabric and budget.
+        const score = (s) =>
+          (state.colour && s.colour === state.colour ? 3 : 0) +
+          (state.occasion && s.occasions.includes(state.occasion) ? 3 : 0) +
+          (state.fabric && s.fabric === state.fabric ? 2 : 0) +
+          (budgetObj && s.price >= budgetObj.min && s.price <= budgetObj.max ? 2 : 0);
+        return SHOP_CONFIG.sarees.filter(s => !s.sold).sort((a, b) => score(b) - score(a)).slice(0, 4);
+      }
+
+      function renderCollection() {
+        const matches = getFilteredSarees();
+        const isEmpty = matches.length === 0;
+        const list = isEmpty ? getClosestSarees() : matches;
+
+        document.getElementById("match-count").textContent =
+          isEmpty ? "0 sarees match" : `${matches.length} ${matches.length === 1 ? "saree" : "sarees"}`;
+        document.getElementById("empty-state").hidden = !isEmpty;
+
+        const grid = document.getElementById("saree-grid");
+        grid.innerHTML = list.map(s => {
+          const isShortlisted = state.shortlist.includes(s.code);
+          return `
+            <article class="saree-item" data-code="${s.code}">
+              <div class="saree-photo-wrap" data-swipe-code="${s.code}">
+                <span class="example-tag">Example</span>
+                ${s.sold ? '<span class="sold-badge">Sold</span>' : ''}
+                <button type="button" class="saree-open-btn" data-open-code="${s.code}" aria-label="View details for ${s.code} ${s.name}">
+                  <img src="${s.photos.full}" width="540" height="720" loading="lazy" alt="${s.name}, ${s.fabric}" />
+                  <img class="img-pallu" src="${s.photos.pallu}" width="540" height="720" loading="lazy" alt="Pallu view of ${s.name}" />
+                </button>
+                <button type="button" class="photo-toggle-btn" data-toggle-pallu="${s.code}" aria-label="Show pallu photo for ${s.code}">Pallu</button>
+              </div>
+              <button type="button" class="saree-open-btn" data-open-code="${s.code}">
+                <span class="saree-code">${s.code}</span>
+                <h3 class="saree-title">${s.name}</h3>
+                <div class="saree-meta">${s.fabric}</div>
+              </button>
+              <div class="saree-footer">
+                <span class="saree-price">${formatINR(s.price)}</span>
+                <button type="button" class="heart-btn" data-heart-code="${s.code}" aria-pressed="${isShortlisted}" ${s.sold ? "disabled" : ""} aria-label="${s.sold ? s.code + ' is sold' : (isShortlisted ? 'Remove ' + s.code + ' from shortlist' : 'Shortlist ' + s.code)}">
+                  <svg class="heart-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12 21s-7-4.35-9.33-8.36C.77 9.42 2.4 5.5 6.3 5.5c2.12 0 3.7 1.15 4.7 2.55 1-1.4 2.58-2.55 4.7-2.55 3.9 0 5.53 3.92 3.63 7.14C19 16.65 12 21 12 21z" />
+                  </svg>
+                  <span>${s.sold ? "Sold" : "Shortlist"}</span>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function toggleShortlist(code) {
+        const saree = SHOP_CONFIG.sarees.find(s => s.code === code);
+        if (!saree || saree.sold) {
+          showToast("This saree is sold and cannot be shortlisted.");
+          return;
+        }
+        const idx = state.shortlist.indexOf(code);
+        if (idx >= 0) {
+          state.shortlist.splice(idx, 1);
+          showToast(`${code} removed from shortlist.`);
+        } else {
+          if (state.shortlist.length >= MAX_SHORTLIST) {
+            showToast("You can shortlist up to 6 sarees at a time. Remove one to add another.");
+            return;
+          }
+          state.shortlist.push(code);
+          showToast(`${code} added to shortlist.`);
+        }
+        updateShortlistUI();
+        renderCollection();
+        if (state.activeSareeCode === code) {
+          updateDetailShortlistButton(saree);
+        }
+      }
+
+      function updateShortlistUI() {
+        const count = state.shortlist.length;
+        const countEl = document.getElementById("header-shortlist-count");
+        countEl.classList.add("is-bumping");
+        setTimeout(() => {
+          countEl.textContent = String(count);
+          countEl.classList.remove("is-bumping");
+        }, 100);
+
+        const bar = document.getElementById("phone-bottom-bar");
+        const barText = document.getElementById("phone-bar-text");
+        if (count > 0) {
+          bar.classList.add("is-visible");
+          document.body.classList.add("has-bottom-bar");
+          barText.textContent = `${count} ${count === 1 ? "saree" : "sarees"} shortlisted`;
+        } else {
+          bar.classList.remove("is-visible");
+          document.body.classList.remove("has-bottom-bar");
+        }
+      }
+
+      // Focus trap helper
+      let activeModal = null;
+      function openModal(backdropEl, focusEl) {
+        state.lastFocus = document.activeElement;
+        backdropEl.classList.add("is-open");
+        activeModal = backdropEl;
+        document.body.style.overflow = "hidden";
+        setTimeout(() => focusEl && focusEl.focus(), 20);
+      }
+
+      function closeModal(backdropEl) {
+        if (!backdropEl) return;
+        backdropEl.classList.remove("is-open");
+        if (activeModal === backdropEl) activeModal = null;
+        document.body.style.overflow = "";
+        if (state.lastFocus && typeof state.lastFocus.focus === "function") {
+          state.lastFocus.focus();
+        }
+      }
+
+      // Trap Tab inside open dialog
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          const mobileMenu = document.getElementById("mobile-menu");
+          if (mobileMenu.classList.contains("is-open")) {
+            closeMobileMenu();
+            return;
+          }
+          if (activeModal) {
+            closeModal(activeModal);
+            return;
+          }
+        }
+        if (e.key === "Tab" && activeModal) {
+          const focusables = activeModal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])');
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      // Saree Detail Panel + Tap/Pinch/Drag Zoom
+      let zoomScale = 1, panX = 0, panY = 0;
+      const zoomStage = document.getElementById("zoom-stage");
+      const detailMainImg = document.getElementById("detail-main-img");
+      const zoomHint = document.getElementById("zoom-hint");
+
+      function resetZoom() {
+        zoomScale = 1; panX = 0; panY = 0;
+        detailMainImg.style.transform = "translate(0px, 0px) scale(1)";
+        zoomStage.classList.remove("is-zoomed");
+        zoomHint.textContent = "Tap to zoom";
+      }
+
+      function applyZoomTransform() {
+        detailMainImg.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomScale})`;
+        zoomStage.classList.toggle("is-zoomed", zoomScale > 1);
+        zoomHint.textContent = zoomScale > 1 ? "Drag to move · Tap to reset" : "Tap to zoom";
+      }
+
+      let dragStart = null, moved = false;
+      zoomStage.addEventListener("pointerdown", (e) => {
+        dragStart = { x: e.clientX - panX, y: e.clientY - panY, rawX: e.clientX, rawY: e.clientY };
+        moved = false;
+      });
+      zoomStage.addEventListener("pointermove", (e) => {
+        if (!dragStart || zoomScale <= 1) return;
+        if (Math.abs(e.clientX - dragStart.rawX) > 4 || Math.abs(e.clientY - dragStart.rawY) > 4) {
+          moved = true;
+        }
+        panX = Math.max(-140, Math.min(140, e.clientX - dragStart.x));
+        panY = Math.max(-180, Math.min(180, e.clientY - dragStart.y));
+        applyZoomTransform();
+      });
+      zoomStage.addEventListener("pointerup", () => {
+        if (!moved) {
+          if (zoomScale === 1) {
+            zoomScale = 2.1;
+          } else {
+            resetZoom();
+            dragStart = null;
+            return;
+          }
+          applyZoomTransform();
+        }
+        dragStart = null;
+      });
+
+      function updateDetailShortlistButton(saree) {
+        const btn = document.getElementById("detail-shortlist-btn");
+        if (saree.sold) {
+          btn.disabled = true;
+          btn.textContent = "Sold";
+          return;
+        }
+        btn.disabled = false;
+        const inList = state.shortlist.includes(saree.code);
+        btn.textContent = inList ? "In shortlist (Remove)" : "Add to shortlist";
+      }
+
+      function openSareeDetail(code) {
+        const saree = SHOP_CONFIG.sarees.find(s => s.code === code);
+        if (!saree) return;
+        state.activeSareeCode = code;
+        resetZoom();
+
+        document.getElementById("detail-code").textContent = saree.code;
+        document.getElementById("detail-title").textContent = saree.name;
+        document.getElementById("detail-price-line").textContent = formatINR(saree.price);
+        document.getElementById("detail-sold-notice").hidden = !saree.sold;
+
+        const views = [
+          { key: "full", label: "Full saree", src: saree.photos.full },
+          { key: "border", label: "Border", src: saree.photos.border },
+          { key: "pallu", label: "Pallu", src: saree.photos.pallu },
+          { key: "cloth", label: "Cloth close up", src: saree.photos.cloth }
+        ];
+
+        detailMainImg.src = views[0].src;
+        detailMainImg.alt = `${saree.name} — ${views[0].label}`;
+
+        const thumbsEl = document.getElementById("detail-thumbs");
+        thumbsEl.innerHTML = views.map((v, i) => `
+          <button type="button" class="thumb-btn" data-detail-view="${i}" aria-pressed="${i === 0}">
+            <img src="${v.src}" width="120" height="160" alt="${v.label}" />
+            <span>${v.label}</span>
+          </button>
+        `).join("");
+
+        thumbsEl.querySelectorAll(".thumb-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.detailView);
+            resetZoom();
+            detailMainImg.src = views[idx].src;
+            detailMainImg.alt = `${saree.name} — ${views[idx].label}`;
+            thumbsEl.querySelectorAll(".thumb-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+            btn.setAttribute("aria-pressed", "true");
+          });
+        });
+
+        document.getElementById("detail-facts-tbody").innerHTML = `
+          <tr><th scope="row" style="width:40%;">Fabric</th><td>${saree.fabric}</td></tr>
+          <tr><th scope="row">Length</th><td>${saree.length}</td></tr>
+          <tr><th scope="row">Blouse piece</th><td>${saree.blouse}</td></tr>
+          <tr><th scope="row">Weight</th><td>${saree.weight}</td></tr>
+          <tr><th scope="row">Work</th><td>${saree.work}</td></tr>
+          <tr><th scope="row">Wash care</th><td>${saree.care}</td></tr>
+        `;
+
+        updateDetailShortlistButton(saree);
+
+        const waText = encodeURIComponent(`[Test request from the sample saree website]\nHi ${SHOP_CONFIG.name}! Please share more details about ${saree.code} ${saree.name} (${formatINR(saree.price)}).`);
+        document.getElementById("detail-ask-wa").href = `https://wa.me/${SHOP_CONFIG.phoneRaw}?text=${waText}`;
+
+        const simWrap = document.getElementById("detail-similar-wrap");
+        const simList = document.getElementById("detail-similar-list");
+        if (saree.sold) {
+          const similar = SHOP_CONFIG.sarees
+            .filter(other => !other.sold && other.code !== saree.code && (other.fabric === saree.fabric || other.occasions.some(o => saree.occasions.includes(o))))
+            .slice(0, 3);
+          simWrap.hidden = false;
+          simList.innerHTML = similar.map(sim => `
+            <button type="button" class="saree-open-btn" data-open-code="${sim.code}" style="border:1px solid var(--line);padding:6px;">
+              <img src="${sim.photos.full}" width="180" height="240" alt="${sim.name}" style="width:100%;aspect-ratio:3/4;object-fit:cover;margin-bottom:4px;" />
+              <span class="saree-code">${sim.code}</span>
+              <span style="display:block;font-size:13px;font-weight:600;line-height:1.25;">${formatINR(sim.price)}</span>
+            </button>
+          `).join("");
+        } else {
+          simWrap.hidden = true;
+          simList.innerHTML = "";
+        }
+
+        openModal(document.getElementById("detail-backdrop"), document.getElementById("detail-close-btn"));
+      }
+
+      document.getElementById("detail-shortlist-btn").addEventListener("click", () => {
+        if (state.activeSareeCode) toggleShortlist(state.activeSareeCode);
+      });
+
+      // Shortlist Panel & Schedule Validation (IST)
+      const TIME_SLOTS = [
+        { label: "Morning (10:30 AM – 12:30 PM)", startMin: 10 * 60 + 30, endMin: 12 * 60 + 30, short: "Morning" },
+        { label: "Afternoon (12:30 PM – 4:30 PM)", startMin: 12 * 60 + 30, endMin: 16 * 60 + 30, short: "Afternoon" },
+        { label: "Evening (4:30 PM – 9:00 PM)", startMin: 16 * 60 + 30, endMin: 21 * 60, short: "Evening" }
+      ];
+
+      function populateDayOptions() {
+        const daySelect = document.getElementById("visit-day");
+        const ist = getISTNow();
+        const opts = [];
+        for (let i = 0; i < 10; i++) {
+          const d = new Date(ist.getTime() + i * 86400000);
+          const dayIdx = d.getDay();
+          const hrs = getHoursForDay(dayIdx);
+          const currentMin = ist.getHours() * 60 + ist.getMinutes();
+          if (i === 0 && currentMin >= hrs.closeMin - 30) continue;
+          const label = d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+          opts.push(`<option value="${label}" data-day-index="${dayIdx}" data-is-today="${i === 0}">${i === 0 ? "Today (" + label + ")" : label}</option>`);
+        }
+        daySelect.innerHTML = opts.join("");
+        populateTimeOptions();
+      }
+
+      function populateTimeOptions() {
+        const daySelect = document.getElementById("visit-day");
+        const timeSelect = document.getElementById("visit-time");
+        const selOpt = daySelect.options[daySelect.selectedIndex];
+        if (!selOpt) return;
+        const dayIdx = Number(selOpt.dataset.dayIndex);
+        const isToday = selOpt.dataset.isToday === "true";
+        const hrs = getHoursForDay(dayIdx);
+        const ist = getISTNow();
+        const currentMin = ist.getHours() * 60 + ist.getMinutes();
+
+        const validSlots = TIME_SLOTS.filter(slot => {
+          const slotStart = Math.max(slot.startMin, hrs.openMin);
+          const slotEnd = Math.min(slot.endMin, hrs.closeMin);
+          if (slotStart >= slotEnd) return false;
+          if (isToday && currentMin >= slotEnd - 15) return false;
+          return true;
+        });
+
+        if (validSlots.length === 0) {
+          timeSelect.innerHTML = `<option value="" data-closed="true">Shop closed for remaining hours today</option>`;
+        } else {
+          timeSelect.innerHTML = validSlots.map(slot => {
+            const adjLabel = dayIdx === 0 && slot.short === "Evening"
+              ? "Evening (4:30 PM – 6:00 PM)"
+              : (dayIdx === 0 && slot.short === "Morning" ? "Morning (11:00 AM – 12:30 PM)" : slot.label);
+            return `<option value="${slot.short}">${adjLabel}</option>`;
+          }).join("");
+        }
+      }
+
+      document.getElementById("visit-day").addEventListener("change", populateTimeOptions);
+
+      function openShortlistPanel() {
+        const emptyEl = document.getElementById("shortlist-empty");
+        const filledEl = document.getElementById("shortlist-filled");
+        const errEl = document.getElementById("shortlist-error");
+        errEl.hidden = true;
+
+        if (state.shortlist.length === 0) {
+          emptyEl.hidden = false;
+          filledEl.hidden = true;
+        } else {
+          emptyEl.hidden = true;
+          filledEl.hidden = false;
+          const items = state.shortlist.map(c => SHOP_CONFIG.sarees.find(s => s.code === c)).filter(Boolean);
+          document.getElementById("shortlist-tbody").innerHTML = items.map(s => `
+            <tr>
+              <td>
+                <div class="compare-saree">
+                  <img src="${s.photos.full}" width="44" height="58" alt="${s.name}" />
+                  <div>
+                    <span class="saree-code">${s.code}</span><br />
+                    <strong>${s.name}</strong>
+                  </div>
+                </div>
+              </td>
+              <td>${s.fabric}</td>
+              <td>${formatINR(s.price)}</td>
+              <td>${s.weight}</td>
+              <td>${s.blouse}</td>
+              <td>
+                <button type="button" class="btn btn-secondary btn-sm" data-remove-shortlist="${s.code}" aria-label="Remove ${s.code} from shortlist">Remove</button>
+              </td>
+            </tr>
+          `).join("");
+          populateDayOptions();
+        }
+        openModal(document.getElementById("shortlist-backdrop"), document.getElementById("shortlist-close-btn"));
+      }
+
+      document.querySelectorAll('input[name="intent"]').forEach(radio => {
+        radio.addEventListener("change", () => {
+          const val = document.querySelector('input[name="intent"]:checked').value;
+          const needsSchedule = val !== "to know if you can deliver";
+          document.getElementById("schedule-fields").style.display = needsSchedule ? "grid" : "none";
+        });
+      });
+
+      document.getElementById("shortlist-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById("shortlist-error");
+        errEl.hidden = true;
+
+        const nameVal = document.getElementById("visitor-name").value.trim();
+        const intent = document.querySelector('input[name="intent"]:checked').value;
+        const needsSchedule = intent !== "to know if you can deliver";
+        const dayVal = document.getElementById("visit-day").value;
+        const timeSelect = document.getElementById("visit-time");
+        const timeVal = timeSelect.value;
+        const timeOpt = timeSelect.options[timeSelect.selectedIndex];
+
+        if (!nameVal) {
+          errEl.textContent = "Please enter your name before sending on WhatsApp.";
+          errEl.hidden = false;
+          document.getElementById("visitor-name").focus();
+          return;
+        }
+        if (needsSchedule && (!timeVal || (timeOpt && timeOpt.dataset.closed === "true"))) {
+          errEl.textContent = "Please pick a day and time when the shop is open.";
+          errEl.hidden = false;
+          timeSelect.focus();
+          return;
+        }
+
+        const lines = state.shortlist
+          .map(c => SHOP_CONFIG.sarees.find(s => s.code === c))
+          .filter(Boolean)
+          .map(s => `- ${s.code} ${s.name}, ${formatINR(s.price)}`);
+
+        const msgParts = [
+          "[Test request from the sample saree website]",
+          `Hi ${SHOP_CONFIG.name}! I like these:`,
+          ...lines,
+          `I want: ${intent}`
+        ];
+        if (needsSchedule) {
+          msgParts.push(`Day: ${dayVal}`);
+          msgParts.push(`Time: ${timeVal}`);
+        }
+        msgParts.push(`Name: ${nameVal}`);
+        msgParts.push("Are these available?");
+
+        const url = `https://wa.me/${SHOP_CONFIG.phoneRaw}?text=${encodeURIComponent(msgParts.join("\n"))}`;
+        openWhatsApp(url);
+      });
+
+      // Global click delegation
+      document.addEventListener("click", (e) => {
+        const filterBtn = e.target.closest("[data-filter-type]");
+        if (filterBtn) {
+          const type = filterBtn.dataset.filterType;
+          const val = filterBtn.dataset.filterVal;
+          state[type] = state[type] === val ? null : val;
+          renderFilters();
+          renderCollection();
+          return;
+        }
+
+        const occPick = e.target.closest("[data-occasion-pick]");
+        if (occPick) {
+          state.occasion = occPick.dataset.occasionPick;
+          renderFilters();
+          renderCollection();
+          document.getElementById("collection").scrollIntoView();
+          return;
+        }
+
+        const heartBtn = e.target.closest("[data-heart-code]");
+        if (heartBtn) {
+          toggleShortlist(heartBtn.dataset.heartCode);
+          return;
+        }
+
+        const openBtn = e.target.closest("[data-open-code]");
+        if (openBtn) {
+          openSareeDetail(openBtn.dataset.openCode);
+          return;
+        }
+
+        const togglePallu = e.target.closest("[data-toggle-pallu]");
+        if (togglePallu) {
+          const wrap = togglePallu.closest(".saree-photo-wrap");
+          const active = wrap.classList.toggle("show-pallu");
+          togglePallu.textContent = active ? "Saree" : "Pallu";
+          return;
+        }
+
+        const removeShort = e.target.closest("[data-remove-shortlist]");
+        if (removeShort) {
+          toggleShortlist(removeShort.dataset.removeShortlist);
+          openShortlistPanel();
+          return;
+        }
+      });
+
+      // Touch swipe on saree photo cards (phone pallu reveal, without browser back)
+      let swipeStartX = 0, swipeStartY = 0;
+      document.addEventListener("touchstart", (e) => {
+        const wrap = e.target.closest("[data-swipe-code]");
+        if (!wrap || !e.touches[0]) return;
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+      }, { passive: true });
+      document.addEventListener("touchend", (e) => {
+        const wrap = e.target.closest("[data-swipe-code]");
+        if (!wrap || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - swipeStartX;
+        const dy = e.changedTouches[0].clientY - swipeStartY;
+        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          const isPallu = wrap.classList.toggle("show-pallu");
+          const btn = wrap.querySelector("[data-toggle-pallu]");
+          if (btn) btn.textContent = isPallu ? "Saree" : "Pallu";
+        }
+      }, { passive: true });
+
+      // Clear filters & modals
+      function clearAllFilters() {
+        state.occasion = null;
+        state.fabric = null;
+        state.colour = null;
+        state.budget = null;
+        renderFilters();
+        renderCollection();
+      }
+      document.getElementById("clear-filters-btn").addEventListener("click", clearAllFilters);
+      document.getElementById("mobile-clear-filters-btn").addEventListener("click", clearAllFilters);
+      document.getElementById("mobile-apply-filters-btn").addEventListener("click", () => closeModal(document.getElementById("mobile-filter-backdrop")));
+      document.getElementById("open-mobile-filters-btn").addEventListener("click", () => openModal(document.getElementById("mobile-filter-backdrop"), document.getElementById("mobile-filter-close-btn")));
+      document.getElementById("mobile-filter-close-btn").addEventListener("click", () => closeModal(document.getElementById("mobile-filter-backdrop")));
+
+      document.getElementById("open-shortlist-btn").addEventListener("click", openShortlistPanel);
+      document.getElementById("phone-bar-continue").addEventListener("click", openShortlistPanel);
+      document.getElementById("shortlist-close-btn").addEventListener("click", () => closeModal(document.getElementById("shortlist-backdrop")));
+      document.getElementById("detail-close-btn").addEventListener("click", () => closeModal(document.getElementById("detail-backdrop")));
+
+      [document.getElementById("detail-backdrop"), document.getElementById("shortlist-backdrop"), document.getElementById("mobile-filter-backdrop")].forEach(bd => {
+        bd.addEventListener("click", (e) => {
+          if (e.target === bd) closeModal(bd);
+        });
+      });
+
+      // Mobile menu
+      const mobileMenu = document.getElementById("mobile-menu");
+      const openMenuBtn = document.getElementById("open-menu-btn");
+      function openMobileMenu() {
+        mobileMenu.classList.add("is-open");
+        openMenuBtn.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+        document.getElementById("close-menu-btn").focus();
+      }
+      function closeMobileMenu() {
+        mobileMenu.classList.remove("is-open");
+        openMenuBtn.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+        openMenuBtn.focus();
+      }
+      openMenuBtn.addEventListener("click", openMobileMenu);
+      document.getElementById("close-menu-btn").addEventListener("click", closeMobileMenu);
+      mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMobileMenu));
+
+      // FAQ Accordion
+      document.querySelectorAll(".faq-trigger").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const expanded = btn.getAttribute("aria-expanded") === "true";
+          const panel = document.getElementById(btn.getAttribute("aria-controls"));
+          btn.setAttribute("aria-expanded", String(!expanded));
+          panel.hidden = expanded;
+          btn.querySelector("span[aria-hidden]").textContent = expanded ? "+" : "−";
+        });
+      });
+
+      // Active Section Highlighting in Header
+      const navMap = {
+        "collection": document.querySelector('[data-nav="collection"]'),
+        "by-occasion": document.querySelector('[data-nav="by-occasion"]'),
+        "video-call": document.querySelector('[data-nav="video-call"]'),
+        "services": document.querySelector('[data-nav="services"]'),
+        "visit-us": document.querySelector('[data-nav="visit-us"]')
+      };
+      if ("IntersectionObserver" in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              Object.values(navMap).forEach(a => a && a.classList.remove("is-active"));
+              const active = navMap[entry.target.id];
+              if (active) active.classList.add("is-active");
+            }
+          });
+        }, { rootMargin: "-35% 0px -55% 0px" });
+        Object.keys(navMap).forEach(id => {
+          const el = document.getElementById(id);
+          if (el) obs.observe(el);
+        });
+      }
+
+      // =======================================================================
+      // 3D "FEEL THE FABRIC" (loads local three.min.js ONLY on tap)
+      // =======================================================================
+      const FABRIC_3D_SPECS = {
+        "Cotton": {
+          desc: "Crisp, breathable cotton with a matte finish and structured pleats.",
+          img: "images/fabric_cotton.webp",
+          baseColor: "#1F6A4A",
+          borderColor: "#B8862B",
+          roughness: 0.92,
+          metalness: 0.02,
+          waveAmp: 0.045,
+          waveFreq: 2.2
+        },
+        "Silk blend": {
+          desc: "Smooth sheen that catches daylight along the woven zari border.",
+          img: "images/fabric_silk_blend.webp",
+          baseColor: "#5B1E3D",
+          borderColor: "#D4A43E",
+          roughness: 0.34,
+          metalness: 0.14,
+          waveAmp: 0.08,
+          waveFreq: 2.8
+        },
+        "Georgette": {
+          desc: "Light, airy drape that flows easily with every movement.",
+          img: "images/fabric_georgette.webp",
+          baseColor: "#C95D7A",
+          borderColor: "#E8C3CE",
+          roughness: 0.68,
+          metalness: 0.04,
+          waveAmp: 0.13,
+          waveFreq: 3.6
+        },
+        "Linen": {
+          desc: "Dry, natural texture with a relaxed, structured fall.",
+          img: "images/fabric_linen.webp",
+          baseColor: "#EFECE4",
+          borderColor: "#B8862B",
+          roughness: 0.88,
+          metalness: 0.03,
+          waveAmp: 0.055,
+          waveFreq: 2.4
+        }
+      };
+
+      let current3DFabric = "Silk blend";
+      let threeLoaded = false;
+      let threeFailed = false;
+      let threeUpdateFabric = null;
+
+      function activate3DFallback() {
+        threeFailed = true;
+        document.getElementById("fabric-fallback-grid").hidden = false;
+        document.getElementById("open-3d-btn").hidden = true;
+        document.getElementById("fabric-3d-hint").textContent = "3D view is unavailable here. Here are close-up photos of all four fabrics.";
+      }
+
+      document.querySelectorAll("[data-fabric-3d]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          current3DFabric = btn.dataset.fabric3d;
+          document.querySelectorAll("[data-fabric-3d]").forEach(b => b.setAttribute("aria-pressed", "false"));
+          btn.setAttribute("aria-pressed", "true");
+          const spec = FABRIC_3D_SPECS[current3DFabric];
+          document.getElementById("fabric-3d-desc").textContent = spec.desc;
+          const stillImg = document.getElementById("fabric-still-img");
+          if (stillImg) {
+            stillImg.src = spec.img;
+            stillImg.alt = `${current3DFabric} saree fabric close-up`;
+          }
+          if (threeUpdateFabric) threeUpdateFabric(current3DFabric);
+        });
+      });
+
+      document.getElementById("open-3d-btn").addEventListener("click", () => {
+        if (threeFailed || threeLoaded) return;
+        const btn = document.getElementById("open-3d-btn");
+        btn.textContent = "Loading fabric view...";
+        btn.disabled = true;
+
+        const script = document.createElement("script");
+        script.src = "three.min.js";
+        script.onload = () => {
+          try {
+            initThreeFabric();
+            threeLoaded = true;
+            btn.hidden = true;
+          } catch (err) {
+            activate3DFallback();
+          }
+        };
+        script.onerror = () => {
+          activate3DFallback();
+        };
+        document.body.appendChild(script);
+      });
+
+      function makeWovenTexture(spec) {
+        const c = document.createElement("canvas");
+        c.width = 512; c.height = 512;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = spec.baseColor;
+        ctx.fillRect(0, 0, 512, 512);
+
+        // Subtle weave lines
+        ctx.strokeStyle = "rgba(255,255,255,0.06)";
+        ctx.lineWidth = 1;
+        for (let y = 0; y < 512; y += 6) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(512, y); ctx.stroke();
+        }
+        // Woven border along right edge & pallu along bottom
+        ctx.fillStyle = spec.borderColor;
+        ctx.fillRect(454, 0, 58, 512);
+        ctx.fillRect(0, 410, 512, 102);
+
+        ctx.strokeStyle = spec.baseColor;
+        ctx.lineWidth = 2;
+        for (let y = 12; y < 512; y += 20) {
+          ctx.strokeRect(464, y, 38, 12);
+        }
+        for (let x = 14; x < 512; x += 24) {
+          ctx.strokeRect(x, 422, 14, 78);
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      function initThreeFabric() {
+        if (!window.THREE) throw new Error("THREE missing");
+        const viewport = document.getElementById("fabric-viewport");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        const maxRatio = window.innerWidth < 768 ? 1.5 : 2;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxRatio));
+        renderer.setSize(viewport.clientWidth, viewport.clientHeight);
+        renderer.domElement.className = "fabric-canvas";
+        renderer.domElement.setAttribute("aria-label", "Interactive 3D saree cloth example");
+
+        const stillImg = document.getElementById("fabric-still-img");
+        if (stillImg) stillImg.remove();
+        viewport.appendChild(renderer.domElement);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(38, viewport.clientWidth / viewport.clientHeight, 0.1, 20);
+        camera.position.set(0, 0, 4.3);
+
+        const ambient = new THREE.AmbientLight(0xffffff, 0.65);
+        scene.add(ambient);
+        const keyLight = new THREE.DirectionalLight(0xfff8eb, 1.15);
+        keyLight.position.set(1.5, 2.2, 2.8);
+        scene.add(keyLight);
+
+        const geo = new THREE.PlaneGeometry(2.2, 2.8, 24, 32);
+        const pos = geo.attributes.position;
+        const baseZ = new Float32Array(pos.count);
+        for (let i = 0; i < pos.count; i++) baseZ[i] = pos.getZ(i);
+
+        let spec = FABRIC_3D_SPECS[current3DFabric];
+        const mat = new THREE.MeshStandardMaterial({
+          map: makeWovenTexture(spec),
+          roughness: spec.roughness,
+          metalness: spec.metalness,
+          side: THREE.DoubleSide
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        scene.add(mesh);
+
+        let targetRotY = 0.15, currentRotY = 0.15, needsRender = true, isVisible = true, t = 0;
+
+        function deformCloth(time) {
+          for (let i = 0; i < pos.count; i++) {
+            const x = pos.getX(i);
+            const y = pos.getY(i);
+            const hangFactor = Math.max(0, (1.4 - y) / 2.8); // pinned at top
+            const wave = Math.sin(x * spec.waveFreq + time) * spec.waveAmp * hangFactor;
+            pos.setZ(i, baseZ[i] + wave);
+          }
+          pos.needsUpdate = true;
+          geo.computeVertexNormals();
+        }
+
+        function renderOnce() {
+          deformCloth(t);
+          mesh.rotation.y = currentRotY;
+          keyLight.position.x = 1.5 + Math.sin(currentRotY * 2) * 1.4;
+          renderer.render(scene, camera);
+          needsRender = false;
+        }
+
+        let rafId = null;
+        function tick() {
+          if (!isVisible) { rafId = null; return; }
+          const diff = targetRotY - currentRotY;
+          if (Math.abs(diff) > 0.002) {
+            currentRotY += diff * 0.14;
+            needsRender = true;
+          }
+          if (!reducedMotion) {
+            t += 0.025;
+            needsRender = true;
+          }
+          if (needsRender) renderOnce();
+          if (!reducedMotion || Math.abs(diff) > 0.002) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            rafId = null;
+          }
+        }
+
+        function startLoop() {
+          if (!rafId && isVisible) rafId = requestAnimationFrame(tick);
+        }
+
+        // Pointer drag sideways
+        let dragX = null;
+        renderer.domElement.addEventListener("pointerdown", (e) => { dragX = e.clientX; });
+        window.addEventListener("pointermove", (e) => {
+          if (dragX === null) return;
+          const dx = e.clientX - dragX;
+          dragX = e.clientX;
+          targetRotY = Math.max(-0.85, Math.min(0.85, targetRotY + dx * 0.007));
+          needsRender = true;
+          startLoop();
+        });
+        window.addEventListener("pointerup", () => { dragX = null; });
+
+        threeUpdateFabric = (name) => {
+          spec = FABRIC_3D_SPECS[name];
+          mat.map = makeWovenTexture(spec);
+          mat.roughness = spec.roughness;
+          mat.metalness = spec.metalness;
+          mat.needsUpdate = true;
+          needsRender = true;
+          renderOnce();
+          startLoop();
+        };
+
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver((entries) => {
+            isVisible = entries[0].isIntersecting;
+            if (isVisible) startLoop();
+          });
+          io.observe(viewport);
+        }
+
+        window.addEventListener("resize", () => {
+          if (!viewport.clientWidth) return;
+          camera.aspect = viewport.clientWidth / viewport.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(viewport.clientWidth, viewport.clientHeight);
+          needsRender = true;
+          renderOnce();
+        });
+
+        renderOnce();
+        startLoop();
+      }
+
+      // Initial render
+      updateOpenNow();
+      renderServices();
+      renderFilters();
+      renderCollection();
+      updateShortlistUI();
+    })();
+  </script>
+
+
+</body></html>

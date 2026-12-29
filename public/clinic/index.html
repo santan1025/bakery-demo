@@ -1,0 +1,2658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Nirog Medical and Clinic — Example Website</title>
+  <meta name="claude:search" content="Sample website for a medical store with a doctor. See if the store is open, ask about a medicine, pick a doctor visit time and send it on WhatsApp. English and Hindi, with a bigger text button. White page with blue.">
+  <meta name="description" content="Example one-page website for a neighbourhood medical store and doctor's clinic. Check store and doctor timings and send a request on WhatsApp.">
+  <meta property="og:url" content="https://santan1025.github.io/bakery-demo/clinic/">
+  <meta property="og:image" content="https://santan1025.github.io/bakery-demo/clinic/share.jpg">
+  <meta property="og:title" content="Nirog Medical and Clinic — Example Website">
+  <meta property="og:description" content="Check if the medical store is open, see when the doctor sits, and ask about a medicine or appointment on WhatsApp.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #123A5A;
+      --blue-dark: #0D2B44;
+      --white: #FFFFFF;
+      --sky: #E6F0F7;
+      --ink: #10202E;
+      --ink-muted: #334E68;
+      --green: #0B6B3A;
+      --green-dark: #08522C;
+      --red: #B3261E;
+      --red-bg: #FDF3F2;
+      --border: #C4D6E5;
+      --focus: #123A5A;
+      --base-size: 17px;
+      --container-max: 1160px;
+      --section-pad: 48px;
+      --header-h: 60px;
+    }
+
+    html.bigger-text {
+      --base-size: 21px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: var(--base-size);
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Mukta', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--ink);
+      background-color: var(--white);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    @media (max-width: 899px) {
+      body {
+        padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: var(--blue);
+      text-underline-offset: 3px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    /* Top example notice bar */
+    .example-bar {
+      background-color: var(--blue-dark);
+      color: var(--white);
+      font-size: 0.88rem;
+      line-height: 1.4;
+      padding-block: 8px;
+    }
+
+    .example-bar__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 16px;
+    }
+
+    .example-bar__link {
+      color: var(--white);
+      font-weight: 600;
+      text-decoration: underline;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .example-bar__link {
+        min-height: 32px;
+      }
+    }
+
+    /* Sticky header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+      height: var(--header-h);
+    }
+
+    .site-header__inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.2;
+      min-height: 44px;
+      min-width: 0;
+    }
+
+    .brand__name {
+      min-width: 0;
+    }
+
+    @media (max-width: 479px) {
+      .site-header .brand { font-size: 0.9rem; gap: 6px; line-height: 1.15; }
+      .site-header .brand__icon { width: 24px; height: 24px; }
+    }
+
+    .brand__icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      color: var(--blue);
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .desktop-nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.94rem;
+      padding: 8px 10px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+
+    .desktop-nav a:hover {
+      color: var(--blue);
+    }
+
+    .desktop-nav a[aria-current="true"] {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .util-controls-desktop {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-ghost {
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--blue);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 10px;
+      min-height: 44px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--sky);
+      border-color: var(--blue);
+    }
+
+    .btn-ghost[aria-pressed="true"] {
+      background-color: var(--blue);
+      color: var(--white);
+      border-color: var(--blue);
+    }
+
+    .btn-wa {
+      background-color: var(--green);
+      color: var(--white);
+      border: 1px solid var(--green);
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 8px 14px;
+      min-height: 44px;
+      border-radius: 4px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 150ms ease;
+      white-space: nowrap;
+    }
+
+    .btn-wa:hover {
+      background-color: var(--green-dark);
+    }
+
+    .btn-primary {
+      background-color: var(--blue);
+      color: var(--white);
+      border: 1px solid var(--blue);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 10px 18px;
+      min-height: 48px;
+      border-radius: 4px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 150ms ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--blue-dark);
+    }
+
+    .btn-secondary {
+      background-color: var(--white);
+      color: var(--blue);
+      border: 2px solid var(--blue);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 10px 18px;
+      min-height: 48px;
+      border-radius: 4px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--sky);
+    }
+
+    .menu-toggle {
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 6px 12px;
+      min-height: 44px;
+      min-width: 44px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    @media (min-width: 1024px) {
+      .desktop-nav {
+        display: flex;
+      }
+      .util-controls-desktop {
+        display: flex;
+      }
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    /* Mobile Full-Width Menu Panel */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: var(--white);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 16px 20px 32px;
+    }
+
+    .mobile-menu[hidden] {
+      display: none;
+    }
+
+    .mobile-menu__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu__utils {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-block: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu__links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .mobile-menu__links li {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu__links a {
+      display: flex;
+      align-items: center;
+      min-height: 56px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    .section {
+      padding-block: var(--section-pad);
+      background-color: var(--white);
+    }
+
+    .section--sky {
+      background-color: var(--sky);
+    }
+
+    .section--hero {
+      padding-block: 28px 36px;
+    }
+
+    @media (min-width: 768px) {
+      :root {
+        --section-pad: 64px;
+      }
+      .section--hero {
+        padding-block: 48px 56px;
+      }
+    }
+
+    h1, h2, h3 {
+      color: var(--blue);
+      margin-top: 0;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 768px) {
+      h1 {
+        font-size: 2.35rem;
+      }
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 768px) {
+      h2 {
+        font-size: 1.75rem;
+      }
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 14px;
+    }
+
+    /* Hero live status */
+    .live-status {
+      border-left: 4px solid var(--blue);
+      padding-left: 14px;
+      margin-bottom: 20px;
+    }
+
+    .live-status__line {
+      margin-bottom: 4px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .live-status__line:last-child {
+      margin-bottom: 0;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .status-dot--open {
+      background-color: var(--green);
+    }
+
+    .status-dot--closed {
+      background-color: var(--ink-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .call-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding-inline: 8px;
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: underline;
+    }
+
+    /* Week Strip */
+    .week-strip-wrap {
+      margin-top: 12px;
+    }
+
+    .week-strip-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    @media (max-width: 639px) {
+      .week-strip--compact {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 4px;
+      }
+      .week-strip--full {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+    }
+
+    .week-day {
+      border: 1px solid var(--border);
+      background-color: var(--white);
+      padding: 8px 6px;
+      border-radius: 4px;
+      text-align: left;
+    }
+
+    .week-day--today {
+      border: 2px solid var(--blue);
+      background-color: var(--sky);
+    }
+
+    .week-day--closed {
+      background-color: #F6F9FC;
+      color: var(--ink-muted);
+    }
+
+    .week-day__name {
+      display: block;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--blue);
+    }
+
+    .week-day__today-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background-color: var(--blue);
+      color: var(--white);
+      padding: 1px 5px;
+      border-radius: 2px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .week-day__time {
+      display: block;
+      font-size: 0.78rem;
+      line-height: 1.3;
+      margin-top: 4px;
+    }
+
+    .week-strip--compact .week-day {
+      padding: 6px 4px;
+    }
+
+    .week-strip--compact .week-day__name {
+      font-size: 0.78rem;
+    }
+
+    .week-strip--compact .week-day__today-tag {
+      display: block;
+      margin-left: 0;
+      margin-top: 2px;
+      width: fit-content;
+      font-size: 0.65rem;
+    }
+
+    .week-strip--compact .week-day__time {
+      font-size: 0.72rem;
+    }
+
+    /* Emergency line */
+    .emergency-section {
+      padding-block: 16px;
+      background-color: var(--white);
+    }
+
+    .emergency-row {
+      border: 2px solid var(--red);
+      background-color: var(--red-bg);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .emergency-row a {
+      color: var(--red);
+      text-decoration: underline;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: 4px;
+    }
+
+    /* Plain lined rows */
+    .lined-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .lined-list__item {
+      border-bottom: 1px solid var(--border);
+      padding-block: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+
+    .lined-list__title {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .lined-list__sub {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    .row-action-btn {
+      background: none;
+      border: 1px solid var(--blue);
+      color: var(--blue);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 6px 12px;
+      min-height: 44px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .row-action-btn:hover {
+      background-color: var(--blue);
+      color: var(--white);
+    }
+
+    /* Forms (WhatsApp Requests) */
+    .form-panel {
+      max-width: 640px;
+    }
+
+    .choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .choice-btn {
+      background-color: var(--white);
+      border: 2px solid var(--border);
+      color: var(--ink);
+      font-weight: 600;
+      padding: 10px 16px;
+      min-height: 48px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .choice-btn[aria-pressed="true"],
+    .choice-btn.is-selected {
+      background-color: var(--blue);
+      border-color: var(--blue);
+      color: var(--white);
+    }
+
+    .choice-btn:disabled {
+      background-color: #EEF3F7;
+      border-color: var(--border);
+      color: var(--ink-muted);
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .field-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      background-color: var(--white);
+      color: var(--ink);
+      transition: border-color 150ms ease;
+    }
+
+    .field-input:focus {
+      border-color: var(--blue);
+      outline: none;
+    }
+
+    .field-input[aria-invalid="true"] {
+      border-color: var(--red);
+    }
+
+    .field-error {
+      color: var(--red);
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-top: 6px;
+    }
+
+    .field-note {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    .item-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 8px;
+    }
+
+    .day-btn {
+      text-align: left;
+      padding: 10px 12px;
+      min-height: 54px;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      background-color: var(--white);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .day-btn__date {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .day-btn__sub {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .day-btn.is-selected {
+      background-color: var(--blue);
+      border-color: var(--blue);
+      color: var(--white);
+    }
+
+    .day-btn.is-selected .day-btn__sub {
+      color: var(--sky);
+    }
+
+    .day-btn:disabled {
+      background-color: #EEF3F7;
+      border-color: var(--border);
+      color: var(--ink-muted);
+      cursor: not-allowed;
+    }
+
+    .example-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--blue);
+      background-color: var(--sky);
+      border: 1px solid var(--border);
+      padding: 1px 7px;
+      border-radius: 3px;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+
+    .section--sky .example-tag {
+      background-color: var(--white);
+    }
+
+    /* Doctor facts table */
+    .facts-list {
+      border-top: 1px solid var(--border);
+      margin-bottom: 24px;
+      max-width: 680px;
+    }
+
+    .facts-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 16px;
+      padding-block: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .facts-row__key {
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    /* Two columns for Before you come & Visit */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media (min-width: 768px) {
+      .two-col {
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+      }
+    }
+
+    .plain-bullets {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .plain-bullets li {
+      margin-bottom: 10px;
+    }
+
+    /* Timings table */
+    .timings-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+    }
+
+    .timings-table th,
+    .timings-table td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .timings-table th {
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .timings-table tr.is-today {
+      background-color: var(--sky);
+      font-weight: 700;
+    }
+
+    .section--sky .timings-table tr.is-today {
+      background-color: var(--white);
+    }
+
+    /* Map box */
+    .map-box {
+      border: 1px solid var(--border);
+      background-color: var(--white);
+      padding: 12px;
+      border-radius: 4px;
+    }
+
+    .map-box__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .map-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      border-top: 1px solid var(--border);
+      max-width: 760px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 16px 4px;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-weight: 700;
+      color: var(--blue);
+      cursor: pointer;
+    }
+
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 200ms ease;
+    }
+
+    .faq-item.is-open .faq-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-panel__inner {
+      overflow: hidden;
+    }
+
+    .faq-panel__content {
+      padding: 0 4px 16px;
+      color: var(--ink);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--blue);
+      color: var(--white);
+      padding-block: 40px;
+    }
+
+    .site-footer a {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.2fr 1fr 1fr;
+      }
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      padding-top: 18px;
+      font-size: 0.92rem;
+    }
+
+    /* Mobile fixed bottom bar */
+    .mobile-bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background-color: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mobile-bottom-bar[hidden] {
+      display: none;
+    }
+
+    @media (min-width: 900px) {
+      .mobile-bottom-bar {
+        display: none !important;
+      }
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .directions-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background-color: var(--sky);
+      border-left: 3px solid var(--blue);
+      font-size: 0.92rem;
+    }
+
+    .section--sky .directions-note {
+      background-color: var(--white);
+    }
+  </style>
+</head>
+<body>
+  <!-- Example notice bar -->
+  <div class="example-bar" role="region" aria-label="Example website notice">
+    <div class="container example-bar__inner">
+      <span data-i18n="exampleNotice">Example website. Nirog Medical and Clinic is not a real medical store or clinic.</span>
+      <a class="example-bar__link" id="get-one-link" href="https://wa.me/918454886933?text=Hi%2C%20I%20saw%20the%20sample%20medical%20website%20and%20want%20one%20for%20my%20medical%20store%20or%20clinic." target="_blank" rel="noopener noreferrer" data-i18n="getOneLink">
+        Get one for your medical store or clinic
+      </a>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand" id="brand-link">
+        <!-- Brand-blue plus & medicine strip mark (not a red cross) -->
+        <svg class="brand__icon" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M14 8v12M8 14h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand__name" id="header-brand-name">Nirog Medical and Clinic</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#medicines" data-nav="medicines" data-store-only data-i18n="navMedicines">Medicines</a>
+        <a href="#doctor" data-nav="doctor" data-clinic-only data-i18n="navDoctor">Doctor</a>
+        <a href="#visit" data-nav="timings" data-i18n="navTimings">Timings</a>
+        <a href="#visit" data-nav="visit" data-i18n="navVisit">Visit us</a>
+        <a href="#questions" data-nav="questions" data-i18n="navQuestions">Questions</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="util-controls-desktop">
+          <button type="button" class="btn-ghost" id="bigger-text-desktop" aria-pressed="false" data-bigger-toggle data-i18n="biggerTextBtn">Bigger text</button>
+          <button type="button" class="btn-ghost" id="lang-toggle-desktop" data-lang-toggle>हिन्दी</button>
+        </div>
+        <a class="btn-wa" id="header-wa-btn" href="https://wa.me/918454886933" target="_blank" rel="noopener noreferrer" data-i18n="whatsappUs">WhatsApp us</a>
+        <button type="button" class="menu-toggle" id="menu-open-btn" aria-expanded="false" aria-controls="mobile-menu" data-i18n="menuBtn">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Width Menu Panel -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
+    <div class="mobile-menu__top">
+      <span class="brand__name" style="font-weight:700; color:var(--blue);" id="mobile-menu-title">Nirog Medical and Clinic</span>
+      <button type="button" class="menu-toggle" id="menu-close-btn" aria-label="Close menu">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        <span data-i18n="closeBtn">Close</span>
+      </button>
+    </div>
+    <div class="mobile-menu__utils">
+      <button type="button" class="btn-ghost" id="bigger-text-mobile" aria-pressed="false" data-bigger-toggle data-i18n="biggerTextBtn">Bigger text</button>
+      <button type="button" class="btn-ghost" id="lang-toggle-mobile" data-lang-toggle>हिन्दी</button>
+    </div>
+    <ul class="mobile-menu__links">
+      <li data-store-only><a href="#medicines" data-mobile-link data-i18n="navMedicines">Medicines</a></li>
+      <li data-clinic-only><a href="#doctor" data-mobile-link data-i18n="navDoctor">Doctor</a></li>
+      <li><a href="#visit" data-mobile-link data-i18n="navTimings">Timings</a></li>
+      <li><a href="#visit" data-mobile-link data-i18n="navVisit">Visit us</a></li>
+      <li><a href="#questions" data-mobile-link data-i18n="navQuestions">Questions</a></li>
+    </ul>
+  </div>
+
+  <main id="main-content">
+    <!-- 1. First screen -->
+    <section class="section section--hero" id="top">
+      <div class="container">
+        <h1 id="hero-heading">Medicines and doctor, in one place near you</h1>
+
+        <div class="live-status" aria-live="polite" id="live-status-box">
+          <p class="live-status__line" id="store-live-line" data-store-only></p>
+          <p class="live-status__line" id="doctor-live-line" data-clinic-only></p>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#medicines" class="btn-primary" id="hero-med-btn" data-store-only data-i18n="askMedicineBtn">Ask about a medicine</a>
+          <a href="#appointment-form-wrap" class="btn-secondary" id="hero-doc-btn" data-clinic-only data-i18n="bookDoctorBtn">Book the doctor</a>
+          <a href="tel:+918454886933" class="call-link" id="hero-call-link">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span data-i18n="callLink">Call</span>
+          </a>
+        </div>
+
+        <!-- Compact Week Strip -->
+        <div class="week-strip-wrap" data-clinic-only>
+          <div class="week-strip-label" data-i18n="doctorWeekLabel">Doctor's week</div>
+          <div class="week-strip week-strip--compact" id="hero-week-strip" role="list" aria-label="Doctor sitting schedule for the week"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Emergency line -->
+    <section class="emergency-section" aria-label="Emergency notice">
+      <div class="container">
+        <div class="emergency-row">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16h.01"/></svg>
+          <div>
+            <span data-i18n="emergencyPrefix">For a medical emergency call</span>
+            <a href="tel:112">112</a>.<span class="sr-only"> </span>
+            <span data-i18n="emergencySuffix">Do not wait for a WhatsApp reply.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Ask about a medicine -->
+    <section class="section section--sky" id="medicines" data-store-only>
+      <div class="container">
+        <h2 data-i18n="askMedicineHeading">Ask about a medicine</h2>
+        <div class="form-panel">
+          <form id="medicine-form" novalidate>
+            <div class="field-group">
+              <span class="field-label" data-i18n="medTypeLabel">What do you need?</span>
+              <div class="choice-group" role="group" aria-label="Medicine request type">
+                <button type="button" class="choice-btn is-selected" id="med-choice-rx" aria-pressed="true" data-i18n="havePrescription">I have a prescription</button>
+                <button type="button" class="choice-btn" id="med-choice-other" aria-pressed="false" data-i18n="needSomethingElse">I need something else</button>
+              </div>
+            </div>
+
+            <div id="med-rx-panel" class="field-group">
+              <p class="field-note" style="color:var(--ink); font-weight:500;" data-i18n="rxExplain">WhatsApp opens next. Attach a clear photo of your prescription there.</p>
+            </div>
+
+            <div id="med-other-panel" class="field-group" hidden>
+              <label class="field-label" for="med-item-0" data-i18n="itemNamesLabel">Item names (one per line)</label>
+              <div id="med-items-container">
+                <div class="item-row">
+                  <input type="text" class="field-input med-item-input" id="med-item-0" placeholder="e.g. Thermometer or bandage">
+                </div>
+              </div>
+              <button type="button" class="row-action-btn" id="add-med-item-btn" data-i18n="addAnotherItem">Add another item</button>
+              <div class="field-error" id="med-items-error" role="alert" hidden></div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="med-name" data-i18n="yourNameLabel">Your name (required)</label>
+              <input type="text" class="field-input" id="med-name" autocomplete="name" required>
+              <div class="field-error" id="med-name-error" role="alert" hidden></div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label" data-i18n="pickupTimeLabel">Pick-up time</span>
+              <div class="choice-group" role="group" aria-label="Pick-up time">
+                <button type="button" class="choice-btn is-selected" data-pickup="Today" aria-pressed="true" data-i18n="todayLabel">Today</button>
+                <button type="button" class="choice-btn" data-pickup="Tomorrow" aria-pressed="false" data-i18n="tomorrowLabel">Tomorrow</button>
+              </div>
+            </div>
+
+            <div class="field-group" id="med-delivery-address-wrap" hidden>
+              <label class="field-label" for="med-address" data-i18n="deliveryAddressLabel">Delivery address</label>
+              <input type="text" class="field-input" id="med-address" autocomplete="street-address">
+            </div>
+
+            <button type="submit" class="btn-wa" id="med-submit-btn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span data-i18n="sendOnWa">Send on WhatsApp</span>
+            </button>
+            <p class="field-note" data-i18n="medUnderBtn">We will check stock and tell you the price. Bring the original prescription when you collect.</p>
+          </form>
+          <div class="sr-only" id="med-live-announce" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. What we keep -->
+    <section class="section" id="what-we-keep" data-store-only>
+      <div class="container">
+        <h2 data-i18n="whatWeKeepHeading">What we keep</h2>
+        <ul class="lined-list">
+          <li class="lined-list__item">
+            <span class="lined-list__title" data-i18n="keepRx">Prescription medicines (with a valid prescription)</span>
+            <button type="button" class="row-action-btn" data-ask-stock="Prescription medicines" data-ask-rx="true" data-i18n="askInStock">Ask if it is in stock</button>
+          </li>
+          <li class="lined-list__item">
+            <span class="lined-list__title" data-i18n="keepBaby">Baby care</span>
+            <button type="button" class="row-action-btn" data-ask-stock="Baby care" data-i18n="askInStock">Ask if it is in stock</button>
+          </li>
+          <li class="lined-list__item">
+            <span class="lined-list__title" data-i18n="keepMonitors">Diabetes and BP monitors</span>
+            <button type="button" class="row-action-btn" data-ask-stock="Diabetes and BP monitors" data-i18n="askInStock">Ask if it is in stock</button>
+          </li>
+          <li class="lined-list__item">
+            <span class="lined-list__title" data-i18n="keepFirstAid">First aid</span>
+            <button type="button" class="row-action-btn" data-ask-stock="First aid" data-i18n="askInStock">Ask if it is in stock</button>
+          </li>
+          <li class="lined-list__item">
+            <span class="lined-list__title" data-i18n="keepPersonal">Personal care</span>
+            <button type="button" class="row-action-btn" data-ask-stock="Personal care" data-i18n="askInStock">Ask if it is in stock</button>
+          </li>
+          <li class="lined-list__item">
+            <span class="lined-list__title" data-i18n="keepSurgical">Surgical and elderly care items</span>
+            <button type="button" class="row-action-btn" data-ask-stock="Surgical and elderly care items" data-i18n="askInStock">Ask if it is in stock</button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. Doctor -->
+    <section class="section section--sky" id="doctor" data-clinic-only>
+      <div class="container">
+        <h2 data-i18n="doctorHeading">Doctor</h2>
+
+        <div class="facts-list">
+          <div class="facts-row">
+            <span class="facts-row__key" data-i18n="docNameLabel">Name</span>
+            <span><span id="doc-name">Dr. Example Name</span> <span class="example-tag" data-i18n="exampleTag">Example</span></span>
+          </div>
+          <div class="facts-row">
+            <span class="facts-row__key" data-i18n="docQualLabel">Qualification</span>
+            <span id="doc-qual">Qualification goes here</span>
+          </div>
+          <div class="facts-row">
+            <span class="facts-row__key" data-i18n="docSpecLabel">Speciality</span>
+            <span id="doc-spec">General Physician</span>
+          </div>
+          <div class="facts-row">
+            <span class="facts-row__key" data-i18n="docRegLabel">Registration number</span>
+            <span id="doc-reg">Registration no. goes here</span>
+          </div>
+          <div class="facts-row">
+            <span class="facts-row__key" data-i18n="docFeeLabel">Consultation fee</span>
+            <span id="doc-fee">₹300 (Example)</span>
+          </div>
+          <div class="facts-row">
+            <span class="facts-row__key" data-i18n="docLangLabel">Languages spoken</span>
+            <span id="doc-langs">English, Hindi</span>
+          </div>
+        </div>
+
+        <div class="week-strip-wrap" style="margin-bottom: 24px;">
+          <div class="week-strip-label" data-i18n="doctorWeekFullLabel">Doctor sitting times this week</div>
+          <div class="week-strip week-strip--full" id="doctor-week-strip" role="list" aria-label="Doctor full weekly schedule"></div>
+        </div>
+
+        <a href="#appointment-form-wrap" class="btn-primary" id="doc-request-btn" style="margin-bottom: 28px;" data-i18n="requestApptBtn">Request an appointment</a>
+
+        <!-- 6B. Request an appointment form -->
+        <div class="form-panel" id="appointment-form-wrap" style="padding-top: 12px; border-top: 1px solid var(--border);">
+          <h3 data-i18n="apptFormHeading">Request an appointment</h3>
+          <form id="appointment-form" novalidate>
+            <div class="field-group">
+              <span class="field-label" data-i18n="pickDayLabel">Pick a day (next 7 days)</span>
+              <div class="day-grid" id="appt-day-grid" role="group" aria-label="Select appointment day"></div>
+              <div class="field-error" id="appt-day-error" role="alert" hidden></div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label" data-i18n="pickTimeLabel">Pick a time</span>
+              <div class="choice-group" id="appt-time-group" role="group" aria-label="Select appointment time">
+                <button type="button" class="choice-btn" id="slot-morning" data-slot="Morning" aria-pressed="false"></button>
+                <button type="button" class="choice-btn" id="slot-evening" data-slot="Evening" aria-pressed="false"></button>
+              </div>
+              <div class="field-note" id="appt-time-note" hidden></div>
+              <div class="field-error" id="appt-time-error" role="alert" hidden></div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="appt-name" data-i18n="yourNameLabel">Your name (required)</label>
+              <input type="text" class="field-input" id="appt-name" autocomplete="name" required>
+              <div class="field-error" id="appt-name-error" role="alert" hidden></div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label" data-i18n="forWhoLabel">Is this for you or someone else?</span>
+              <div class="choice-group" role="group" aria-label="Who is the appointment for">
+                <button type="button" class="choice-btn is-selected" data-for="Myself" aria-pressed="true" data-i18n="forMyself">Myself</button>
+                <button type="button" class="choice-btn" data-for="Someone else" aria-pressed="false" data-i18n="forSomeoneElse">Someone else</button>
+              </div>
+            </div>
+
+            <p class="field-note" style="color:var(--ink); font-weight:500; margin-bottom:16px;" data-i18n="tellInPerson">Please tell the doctor about your problem in person.</p>
+
+            <button type="submit" class="btn-wa" id="appt-submit-btn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span data-i18n="sendOnWa">Send on WhatsApp</span>
+            </button>
+            <p class="field-note" data-i18n="apptUnderBtn">This is a request. We will confirm on WhatsApp.</p>
+          </form>
+          <div class="sr-only" id="appt-live-announce" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Before you come -->
+    <section class="section" id="before-you-come">
+      <div class="container">
+        <h2 data-i18n="beforeComeHeading">Before you come</h2>
+        <div class="two-col">
+          <div data-clinic-only>
+            <h3 data-i18n="beforeDoctorTitle">For the doctor</h3>
+            <ul class="plain-bullets">
+              <li data-i18n="beforeDoc1">Bring old prescriptions and test reports.</li>
+              <li data-i18n="beforeDoc2">Bring a list of medicines you are taking now.</li>
+            </ul>
+          </div>
+          <div data-store-only>
+            <h3 data-i18n="beforeStoreTitle">For the medical store</h3>
+            <ul class="plain-bullets">
+              <li data-i18n="beforeStore1">Bring the original prescription, because some medicines cannot be given without it.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Visit us -->
+    <section class="section section--sky" id="visit">
+      <div class="container">
+        <h2 data-i18n="visitHeading">Visit us</h2>
+        <div class="two-col">
+          <div>
+            <h3 data-i18n="timingsHeading">Timings</h3>
+            <table class="timings-table" id="visit-timings-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="colDay">Day</th>
+                  <th scope="col" data-store-only data-i18n="colStore">Medical store</th>
+                  <th scope="col" data-clinic-only data-i18n="colDoctor">Doctor</th>
+                </tr>
+              </thead>
+              <tbody id="visit-timings-body"></tbody>
+            </table>
+
+            <h3 data-i18n="addressHeading">Address</h3>
+            <p id="visit-address">Shop 2, Sample Building, your road, your area</p>
+
+            <div class="hero-actions" style="margin-bottom: 16px;">
+              <a href="tel:+918454886933" class="btn-primary" id="visit-call-btn" data-i18n="callBtn">Call</a>
+              <button type="button" class="btn-secondary" id="directions-btn" aria-expanded="false" aria-controls="directions-note" data-i18n="directionsBtn">Get directions</button>
+            </div>
+            <div class="directions-note" id="directions-note" hidden data-i18n="directionsNote">
+              The real map link goes here.
+            </div>
+
+            <div class="facts-list" style="margin-top: 20px;" data-store-only>
+              <div class="facts-row">
+                <span class="facts-row__key" data-i18n="drugLicenceLabel">Drug licence</span>
+                <span id="visit-licence">Drug licence no. goes here</span>
+              </div>
+              <div class="facts-row">
+                <span class="facts-row__key" data-i18n="pharmacistLabel">Registered pharmacist</span>
+                <span id="visit-pharmacist">Registered pharmacist: name goes here</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="map-box">
+              <div class="map-box__header">
+                <span data-i18n="mapTitle">Location map</span>
+                <span class="example-tag" data-i18n="exampleTag">Example</span>
+              </div>
+              <!-- Simple drawn map illustration (no external image or stock photo) -->
+              <svg class="map-svg" viewBox="0 0 420 280" width="420" height="280" role="img" aria-label="Example map showing Shop 2, Sample Building on your road">
+                <rect width="420" height="280" fill="#E6F0F7"/>
+                <rect x="0" y="110" width="420" height="36" fill="#FFFFFF"/>
+                <rect x="170" y="0" width="32" height="280" fill="#FFFFFF"/>
+                <line x1="0" y1="128" x2="420" y2="128" stroke="#C4D6E5" stroke-width="2" stroke-dasharray="8 6"/>
+                <line x1="186" y1="0" x2="186" y2="280" stroke="#C4D6E5" stroke-width="2" stroke-dasharray="8 6"/>
+                <rect x="224" y="56" width="128" height="44" rx="4" fill="#FFFFFF" stroke="#123A5A" stroke-width="2"/>
+                <text x="288" y="83" text-anchor="middle" fill="#123A5A" font-family="Mukta, sans-serif" font-size="14" font-weight="700">Sample Building</text>
+                <circle cx="236" cy="100" r="8" fill="#123A5A"/>
+                <text x="24" y="133" fill="#334E68" font-family="Mukta, sans-serif" font-size="13" font-weight="600">Your Road</text>
+                <text x="208" y="236" fill="#334E68" font-family="Mukta, sans-serif" font-size="13" font-weight="600">Main Cross Road</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Questions -->
+    <section class="section" id="questions">
+      <div class="container">
+        <h2 data-i18n="questionsHeading">Questions</h2>
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item" data-store-only>
+            <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-1">
+              <span data-i18n="q1">Do I need a prescription?</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel" id="faq-1">
+              <div class="faq-panel__inner">
+                <p class="faq-panel__content" data-i18n="a1">Yes, for prescription medicines you must bring a valid doctor's prescription. General first-aid and daily care items do not need one.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-store-only>
+            <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-2">
+              <span data-i18n="q2">Can you keep my medicine ready?</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel" id="faq-2">
+              <div class="faq-panel__inner">
+                <p class="faq-panel__content" data-i18n="a2">Yes. Send us a message on WhatsApp with your prescription or item list, and we will check stock and keep it ready for pick-up.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-store-only>
+            <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-3">
+              <span data-i18n="q3">Can I return medicines?</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel" id="faq-3">
+              <div class="faq-panel__inner">
+                <p class="faq-panel__content" data-i18n="a3">The shop's own return rule goes here.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-clinic-only>
+            <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-4">
+              <span data-i18n="q4">How do I change an appointment?</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel" id="faq-4">
+              <div class="faq-panel__inner">
+                <p class="faq-panel__content" data-i18n="a4">Send us a WhatsApp message or call us on +91 84548 86933 with your name and new preferred day or time.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-5">
+              <span data-i18n="q5">How can I pay?</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel" id="faq-5">
+              <div class="faq-panel__inner">
+                <p class="faq-panel__content" id="faq-payment-answer">UPI, card or cash.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 style="color:var(--white);" id="footer-brand-name">Nirog Medical and Clinic</h3>
+          <p id="footer-address">Shop 2, Sample Building, your road, your area</p>
+          <p><span data-i18n="phoneLabel">Phone &amp; WhatsApp</span>: <a href="tel:+918454886933" id="footer-phone">+91 84548 86933</a></p>
+        </div>
+        <div>
+          <h3 style="color:var(--white);" data-i18n="timingsHeading">Timings</h3>
+          <p data-store-only><strong data-i18n="colStore">Medical store</strong>: <span id="footer-store-timings">Every day, 8:00 AM to 10:30 PM</span></p>
+          <p data-clinic-only><strong data-i18n="colDoctor">Doctor</strong>: <span id="footer-doc-timings">Mon to Sat, 10:00 AM to 1:00 PM &amp; 6:00 PM to 9:00 PM. Closed on Sunday.</span></p>
+        </div>
+        <div data-store-only>
+          <h3 style="color:var(--white);" data-i18n="storeDetailsHeading">Store details</h3>
+          <p id="footer-licence">Drug licence no. goes here</p>
+          <p id="footer-pharmacist">Registered pharmacist: name goes here</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="exampleBy">Example website by</span>
+        <a href="https://yatharthayaenterprise.com" target="_blank" rel="noopener noreferrer">Yatharthaya Enterprises</a>.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Fixed Bottom Bar -->
+  <div class="mobile-bottom-bar" id="mobile-bottom-bar" role="region" aria-label="Quick contact">
+    <a href="tel:+918454886933" class="btn-primary" style="min-height:46px;" id="bottom-call-btn" data-i18n="callBtn">Call</a>
+    <a href="https://wa.me/918454886933" target="_blank" rel="noopener noreferrer" class="btn-wa" style="min-height:46px;" id="bottom-wa-btn" data-i18n="whatsappBtn">WhatsApp</a>
+  </div>
+
+  <script>
+    /* =========================================================================
+       CLIENT CONFIGURATION BLOCK
+       Edit only this block to set up a new medical store or clinic client.
+       ========================================================================= */
+    const SITE_CONFIG = {
+      name: "Nirog Medical and Clinic",
+      storeOnlyName: "Nirog Medical Store",
+      clinicOnlyName: "Nirog Clinic",
+      clinicGreetingName: "Nirog Clinic",
+
+      showStore: true,
+      showClinic: true,
+      showDelivery: false, // The shop owner must first confirm with the state drug licensing office what may be delivered and how a prescription must be received.
+
+      phoneDisplay: "+91 84548 86933",
+      phoneHref: "tel:+918454886933",
+      whatsappNumber: "918454886933",
+
+      address: "Shop 2, Sample Building, your road, your area",
+      paymentMethods: "UPI, card or cash",
+
+      storeLicence: "Drug licence no. goes here",
+      registeredPharmacist: "Registered pharmacist: name goes here",
+
+      doctor: {
+        name: "Dr. Example Name",
+        qualification: "Qualification goes here",
+        speciality: "General Physician",
+        registrationNo: "Registration no. goes here",
+        consultationFee: "₹300 (Example)",
+        languages: "English, Hindi"
+      },
+
+      storeTimings: {
+        openMinutes: 8 * 60,        // 8:00 AM
+        closeMinutes: 22 * 60 + 30, // 10:30 PM
+        labelEn: "8:00 AM – 10:30 PM",
+        labelHi: "सुबह 8:00 – रात 10:30"
+      },
+
+      doctorTimings: {
+        // 0 = Sunday, 1 = Monday ... 6 = Saturday
+        sittingDays: [1, 2, 3, 4, 5, 6],
+        morning: {
+          startMinutes: 10 * 60, // 10:00 AM
+          endMinutes: 13 * 60,   // 1:00 PM
+          labelEn: "10 AM to 1 PM",
+          labelHi: "सुबह 10 से दोपहर 1"
+        },
+        evening: {
+          startMinutes: 18 * 60, // 6:00 PM
+          endMinutes: 21 * 60,   // 9:00 PM
+          labelEn: "6 PM to 9 PM",
+          labelHi: "शाम 6 से रात 9"
+        }
+      },
+
+      // List closed dates in YYYY-MM-DD (IST), e.g. ["2026-01-26"]
+      holidays: [],
+
+      madeByName: "Yatharthaya Enterprises",
+      madeByUrl: "https://yatharthayaenterprise.com"
+    };
+
+    /* =========================================================================
+       TRANSLATIONS (English & Hindi)
+       Hindi translations: to be checked by a Hindi reader
+       ========================================================================= */
+    const I18N = {
+      en: {
+        langToggle: "हिन्दी",
+        biggerTextBtn: "Bigger text",
+        exampleNotice: "Example website. Nirog Medical and Clinic is not a real medical store or clinic.",
+        getOneLink: "Get one for your medical store or clinic",
+        navMedicines: "Medicines",
+        navDoctor: "Doctor",
+        navTimings: "Timings",
+        navVisit: "Visit us",
+        navQuestions: "Questions",
+        whatsappUs: "WhatsApp us",
+        menuBtn: "Menu",
+        closeBtn: "Close",
+        heroBoth: "Medicines and doctor, in one place near you",
+        heroStoreOnly: "Medicines near you",
+        heroClinicOnly: "Doctor's clinic near you",
+        askMedicineBtn: "Ask about a medicine",
+        bookDoctorBtn: "Book the doctor",
+        callLink: "Call",
+        callBtn: "Call",
+        whatsappBtn: "WhatsApp",
+        doctorWeekLabel: "Doctor's week",
+        doctorWeekFullLabel: "Doctor sitting times this week",
+        todayTag: "Today",
+        closedText: "Closed",
+        emergencyPrefix: "For a medical emergency call",
+        emergencySuffix: "Do not wait for a WhatsApp reply.",
+        askMedicineHeading: "Ask about a medicine",
+        medTypeLabel: "What do you need?",
+        havePrescription: "I have a prescription",
+        needSomethingElse: "I need something else",
+        rxExplain: "WhatsApp opens next. Attach a clear photo of your prescription there.",
+        itemNamesLabel: "Item names (one per line)",
+        addAnotherItem: "Add another item",
+        yourNameLabel: "Your name (required)",
+        pickupTimeLabel: "Pick-up time",
+        todayLabel: "Today",
+        tomorrowLabel: "Tomorrow",
+        deliveryAddressLabel: "Delivery address",
+        sendOnWa: "Send on WhatsApp",
+        medUnderBtn: "We will check stock and tell you the price. Bring the original prescription when you collect.",
+        whatWeKeepHeading: "What we keep",
+        keepRx: "Prescription medicines (with a valid prescription)",
+        keepBaby: "Baby care",
+        keepMonitors: "Diabetes and BP monitors",
+        keepFirstAid: "First aid",
+        keepPersonal: "Personal care",
+        keepSurgical: "Surgical and elderly care items",
+        askInStock: "Ask if it is in stock",
+        doctorHeading: "Doctor",
+        exampleTag: "Example",
+        docNameLabel: "Name",
+        docQualLabel: "Qualification",
+        docSpecLabel: "Speciality",
+        docRegLabel: "Registration number",
+        docFeeLabel: "Consultation fee",
+        docLangLabel: "Languages spoken",
+        requestApptBtn: "Request an appointment",
+        apptFormHeading: "Request an appointment",
+        pickDayLabel: "Pick a day (next 7 days)",
+        pickTimeLabel: "Pick a time",
+        forWhoLabel: "Is this for you or someone else?",
+        forMyself: "Myself",
+        forSomeoneElse: "Someone else",
+        tellInPerson: "Please tell the doctor about your problem in person.",
+        apptUnderBtn: "This is a request. We will confirm on WhatsApp.",
+        beforeComeHeading: "Before you come",
+        beforeDoctorTitle: "For the doctor",
+        beforeDoc1: "Bring old prescriptions and test reports.",
+        beforeDoc2: "Bring a list of medicines you are taking now.",
+        beforeStoreTitle: "For the medical store",
+        beforeStore1: "Bring the original prescription, because some medicines cannot be given without it.",
+        visitHeading: "Visit us",
+        timingsHeading: "Timings",
+        colDay: "Day",
+        colStore: "Medical store",
+        colDoctor: "Doctor",
+        addressHeading: "Address",
+        directionsBtn: "Get directions",
+        directionsNote: "The real map link goes here.",
+        drugLicenceLabel: "Drug licence",
+        pharmacistLabel: "Registered pharmacist",
+        mapTitle: "Location map",
+        questionsHeading: "Questions",
+        q1: "Do I need a prescription?",
+        a1: "Yes, for prescription medicines you must bring a valid doctor's prescription. General first-aid and daily care items do not need one.",
+        q2: "Can you keep my medicine ready?",
+        a2: "Yes. Send us a message on WhatsApp with your prescription or item list, and we will check stock and keep it ready for pick-up.",
+        q3: "Can I return medicines?",
+        a3: "The shop's own return rule goes here.",
+        q4: "How do I change an appointment?",
+        a4: "Send us a WhatsApp message or call us on +91 84548 86933 with your name and new preferred day or time.",
+        q5: "How can I pay?",
+        phoneLabel: "Phone & WhatsApp",
+        storeDetailsHeading: "Store details",
+        exampleBy: "Example website by",
+        docNotAvailable: "Doctor not available",
+        morningSlot: "Morning",
+        eveningSlot: "Evening",
+        passedToday: "passed for today",
+        errEnterName: "Please enter your name.",
+        errEnterItem: "Please enter at least one item name.",
+        errPickDay: "Please pick an available day.",
+        errPickTime: "Please pick Morning or Evening."
+      },
+      /* Hindi translations: to be checked by a Hindi reader */
+      hi: {
+        langToggle: "English",
+        biggerTextBtn: "बड़ा टेक्स्ट",
+        exampleNotice: "यह एक उदाहरण वेबसाइट है। निरोग मेडिकल और क्लिनिक असली दुकान या क्लिनिक नहीं है।",
+        getOneLink: "अपने मेडिकल स्टोर या क्लिनिक के लिए बनवाएं",
+        navMedicines: "दवाइयां",
+        navDoctor: "डॉक्टर",
+        navTimings: "समय",
+        navVisit: "पता और समय",
+        navQuestions: "सवाल-जवाब",
+        whatsappUs: "व्हाट्सऐप करें",
+        menuBtn: "मेनू",
+        closeBtn: "बंद करें",
+        heroBoth: "दवाइयां और डॉक्टर, आपके पास एक ही जगह",
+        heroStoreOnly: "आपके पास मेडिकल स्टोर",
+        heroClinicOnly: "आपके पास डॉक्टर क्लिनिक",
+        askMedicineBtn: "दवाई के बारे में पूछें",
+        bookDoctorBtn: "डॉक्टर से समय लें",
+        callLink: "कॉल करें",
+        callBtn: "कॉल करें",
+        whatsappBtn: "व्हाट्सऐप",
+        doctorWeekLabel: "डॉक्टर का सप्ताह",
+        doctorWeekFullLabel: "इस सप्ताह डॉक्टर के बैठने का समय",
+        todayTag: "आज",
+        closedText: "बंद",
+        emergencyPrefix: "मेडिकल इमरजेंसी में कॉल करें",
+        emergencySuffix: "व्हाट्सऐप के जवाब का इंतजार न करें।",
+        askMedicineHeading: "दवाई के बारे में पूछें",
+        medTypeLabel: "आपको क्या चाहिए?",
+        havePrescription: "मेरे पास पर्चा (प्रिस्क्रिप्शन) है",
+        needSomethingElse: "मुझे कुछ और चाहिए",
+        rxExplain: "आगे व्हाट्सऐप खुलेगा। वहां अपने पर्चे की साफ फोटो भेजें।",
+        itemNamesLabel: "चीजों के नाम (हर लाइन में एक)",
+        addAnotherItem: "एक और चीज जोड़ें",
+        yourNameLabel: "आपका नाम (जरूरी)",
+        pickupTimeLabel: "लेने का समय",
+        todayLabel: "आज",
+        tomorrowLabel: "कल",
+        deliveryAddressLabel: "डिलीवरी का पता",
+        sendOnWa: "व्हाट्सऐप पर भेजें",
+        medUnderBtn: "हम स्टॉक जांचकर कीमत बताएंगे। दवाई लेते समय असली पर्चा साथ लाएं।",
+        whatWeKeepHeading: "हमारे पास क्या मिलता है",
+        keepRx: "डॉक्टर के पर्चे वाली दवाइयां (मान्य पर्चे के साथ)",
+        keepBaby: "बेबी केयर",
+        keepMonitors: "शुगर और बीपी मॉनिटर",
+        keepFirstAid: "फर्स्ट एड",
+        keepPersonal: "पर्सनल केयर",
+        keepSurgical: "सर्जिकल और बुजुर्गों की देखभाल का सामान",
+        askInStock: "पूछें कि उपलब्ध है या नहीं",
+        doctorHeading: "डॉक्टर",
+        exampleTag: "उदाहरण",
+        docNameLabel: "नाम",
+        docQualLabel: "योग्यता",
+        docSpecLabel: "विशेषज्ञता",
+        docRegLabel: "रजिस्ट्रेशन नंबर",
+        docFeeLabel: "परामर्श शुल्क",
+        docLangLabel: "भाषाएं",
+        requestApptBtn: "अपॉइंटमेंट के लिए अनुरोध करें",
+        apptFormHeading: "अपॉइंटमेंट के लिए अनुरोध करें",
+        pickDayLabel: "दिन चुनें (अगले 7 दिन)",
+        pickTimeLabel: "समय चुनें",
+        forWhoLabel: "यह किसके लिए है?",
+        forMyself: "मेरे लिए",
+        forSomeoneElse: "किसी और के लिए",
+        tellInPerson: "कृपया डॉक्टर को अपनी समस्या मिलकर बताएं।",
+        apptUnderBtn: "यह एक अनुरोध है। हम व्हाट्सऐप पर समय पक्का करेंगे।",
+        beforeComeHeading: "आने से पहले",
+        beforeDoctorTitle: "डॉक्टर के पास आने से पहले",
+        beforeDoc1: "पुराने पर्चे और जांच की रिपोर्ट साथ लाएं।",
+        beforeDoc2: "अभी चल रही दवाइयों की सूची साथ लाएं।",
+        beforeStoreTitle: "मेडिकल स्टोर के लिए",
+        beforeStore1: "असली पर्चा साथ लाएं, क्योंकि कुछ दवाइयां बिना पर्चे के नहीं दी जा सकतीं।",
+        visitHeading: "हमसे मिलें",
+        timingsHeading: "समय",
+        colDay: "दिन",
+        colStore: "मेडिकल स्टोर",
+        colDoctor: "डॉक्टर",
+        addressHeading: "पता",
+        directionsBtn: "रास्ता देखें",
+        directionsNote: "असली मैप लिंक यहां आएगा।",
+        drugLicenceLabel: "ड्रग लाइसेंस",
+        pharmacistLabel: "रजिस्टर्ड फार्मासिस्ट",
+        mapTitle: "लोकेशन मैप",
+        questionsHeading: "सवाल-जवाब",
+        q1: "क्या दवाई के लिए पर्चा जरूरी है?",
+        a1: "हां, प्रिस्क्रिप्शन दवाइयों के लिए डॉक्टर का मान्य पर्चा लाना जरूरी है। सामान्य फर्स्ट-एड और रोजमर्रा के सामान के लिए पर्चे की जरूरत नहीं है।",
+        q2: "क्या आप मेरी दवाई तैयार रख सकते हैं?",
+        a2: "हां। व्हाट्सऐप पर पर्चा या सामान की सूची भेजें, हम स्टॉक देखकर तैयार रख देंगे।",
+        q3: "क्या दवाइयां वापस हो सकती हैं?",
+        a3: "दुकान का अपना रिटर्न नियम यहां आएगा।",
+        q4: "अपॉइंटमेंट का समय कैसे बदलें?",
+        a4: "अपना नाम और नया दिन या समय बताकर +91 84548 86933 पर व्हाट्सऐप या कॉल करें।",
+        q5: "भुगतान कैसे कर सकते हैं?",
+        phoneLabel: "फोन और व्हाट्सऐप",
+        storeDetailsHeading: "स्टोर की जानकारी",
+        exampleBy: "उदाहरण वेबसाइट निर्माण:",
+        docNotAvailable: "डॉक्टर उपलब्ध नहीं",
+        morningSlot: "सुबह",
+        eveningSlot: "शाम",
+        passedToday: "आज का समय बीत चुका है",
+        errEnterName: "कृपया अपना नाम लिखें।",
+        errEnterItem: "कृपया कम से कम एक चीज का नाम लिखें।",
+        errPickDay: "कृपया कोई उपलब्ध दिन चुनें।",
+        errPickTime: "कृपया सुबह या शाम चुनें।"
+      }
+    };
+
+    const DAY_NAMES = {
+      en: {
+        short: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+        full: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+      },
+      hi: {
+        short: ["रवि", "सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि"],
+        full: ["रविवार", "सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार"],
+        months: ["जन", "फर", "मार्च", "अप्रै", "मई", "जून", "जुल", "अग", "सित", "अक्टू", "नव", "दिस"]
+      }
+    };
+
+    /* =========================================================================
+       STATE & IST TIME HELPERS
+       ========================================================================= */
+    let currentLang = "en";
+    try {
+      const savedLang = localStorage.getItem("nirog_lang");
+      if (savedLang === "hi" || savedLang === "en") currentLang = savedLang;
+    } catch (e) {}
+
+    let medRequestType = "rx"; // "rx" | "other"
+    let medPickupTime = "Today";
+    let apptSelectedDateStr = null; // YYYY-MM-DD
+    let apptSelectedSlot = null;    // "Morning" | "Evening"
+    let apptForWho = "Myself";
+
+    function openWhatsApp(url) {
+      // A real link click also works inside Instagram, Facebook and other in-app browsers
+      const a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function getNowIST() {
+      // Allow testing via ?testTime=YYYY-MM-DDTHH:MM (interpreted as IST)
+      const params = new URLSearchParams(window.location.search);
+      const testParam = params.get("testTime");
+      let baseDate;
+      if (testParam && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(testParam)) {
+        const [dPart, tPart] = testParam.split("T");
+        const [y, m, d] = dPart.split("-").map(Number);
+        const [hh, mm] = tPart.split(":").map(Number);
+        return {
+          year: y,
+          month: m,
+          day: d,
+          hour: hh,
+          minute: mm,
+          dayOfWeek: new Date(Date.UTC(y, m - 1, d)).getUTCDay(),
+          minutesOfDay: hh * 60 + mm,
+          dateStr: `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`
+        };
+      }
+
+      baseDate = new Date();
+      // Convert to IST (+05:30) using UTC arithmetic
+      const istMs = baseDate.getTime() + (330 * 60 * 1000);
+      const ist = new Date(istMs);
+      const y = ist.getUTCFullYear();
+      const m = ist.getUTCMonth() + 1;
+      const d = ist.getUTCDate();
+      const hh = ist.getUTCHours();
+      const mm = ist.getUTCMinutes();
+      return {
+        year: y,
+        month: m,
+        day: d,
+        hour: hh,
+        minute: mm,
+        dayOfWeek: ist.getUTCDay(),
+        minutesOfDay: hh * 60 + mm,
+        dateStr: `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`
+      };
+    }
+
+    function addDaysIST(istNow, offsetDays) {
+      const utc = new Date(Date.UTC(istNow.year, istNow.month - 1, istNow.day + offsetDays));
+      const y = utc.getUTCFullYear();
+      const m = utc.getUTCMonth() + 1;
+      const d = utc.getUTCDate();
+      return {
+        year: y,
+        month: m,
+        day: d,
+        dayOfWeek: utc.getUTCDay(),
+        dateStr: `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`
+      };
+    }
+
+    function isHoliday(dateStr) {
+      return Array.isArray(SITE_CONFIG.holidays) && SITE_CONFIG.holidays.includes(dateStr);
+    }
+
+    function isDoctorSittingDay(dayOfWeek, dateStr) {
+      if (isHoliday(dateStr)) return false;
+      return SITE_CONFIG.doctorTimings.sittingDays.includes(dayOfWeek);
+    }
+
+    function formatEnDateForWA(dateObj) {
+      const dayShort = DAY_NAMES.en.short[dateObj.dayOfWeek];
+      const mon = DAY_NAMES.en.months[dateObj.month - 1];
+      return `${dayShort}, ${dateObj.day} ${mon}`;
+    }
+
+    /* =========================================================================
+       FEATURE VISIBILITY (showStore / showClinic / showDelivery)
+       ========================================================================= */
+    function applyFeatureSwitches() {
+      const { showStore, showClinic, showDelivery } = SITE_CONFIG;
+
+      document.querySelectorAll("[data-store-only]").forEach((el) => {
+        el.hidden = !showStore;
+      });
+      document.querySelectorAll("[data-clinic-only]").forEach((el) => {
+        el.hidden = !showClinic;
+      });
+
+      const deliveryWrap = document.getElementById("med-delivery-address-wrap");
+      if (deliveryWrap) {
+        deliveryWrap.hidden = !(showStore && showDelivery);
+      }
+
+      let displayName = SITE_CONFIG.name;
+      if (showStore && !showClinic) displayName = SITE_CONFIG.storeOnlyName;
+      if (!showStore && showClinic) displayName = SITE_CONFIG.clinicOnlyName;
+
+      document.getElementById("header-brand-name").textContent = displayName;
+      document.getElementById("mobile-menu-title").textContent = displayName;
+      document.getElementById("footer-brand-name").textContent = displayName;
+
+      // Populate static config values
+      document.getElementById("doc-name").textContent = SITE_CONFIG.doctor.name;
+      document.getElementById("doc-qual").textContent = SITE_CONFIG.doctor.qualification;
+      document.getElementById("doc-spec").textContent = SITE_CONFIG.doctor.speciality;
+      document.getElementById("doc-reg").textContent = SITE_CONFIG.doctor.registrationNo;
+      document.getElementById("doc-fee").textContent = SITE_CONFIG.doctor.consultationFee;
+      document.getElementById("doc-langs").textContent = SITE_CONFIG.doctor.languages;
+      document.getElementById("visit-address").textContent = SITE_CONFIG.address;
+      document.getElementById("footer-address").textContent = SITE_CONFIG.address;
+      document.getElementById("visit-licence").textContent = SITE_CONFIG.storeLicence;
+      document.getElementById("visit-pharmacist").textContent = SITE_CONFIG.registeredPharmacist;
+      document.getElementById("footer-licence").textContent = SITE_CONFIG.storeLicence;
+      document.getElementById("footer-pharmacist").textContent = SITE_CONFIG.registeredPharmacist;
+      document.getElementById("faq-payment-answer").textContent = SITE_CONFIG.paymentMethods + ".";
+
+      const waBase = `https://wa.me/${SITE_CONFIG.whatsappNumber}`;
+      document.getElementById("header-wa-btn").href = waBase;
+      document.getElementById("bottom-wa-btn").href = waBase;
+      document.getElementById("hero-call-link").href = SITE_CONFIG.phoneHref;
+      document.getElementById("visit-call-btn").href = SITE_CONFIG.phoneHref;
+      document.getElementById("bottom-call-btn").href = SITE_CONFIG.phoneHref;
+      document.getElementById("footer-phone").href = SITE_CONFIG.phoneHref;
+      document.getElementById("footer-phone").textContent = SITE_CONFIG.phoneDisplay;
+    }
+
+    /* =========================================================================
+       LIVE STATUS & WEEK STRIPS & TIMINGS TABLE
+       ========================================================================= */
+    function setPickup(day) {
+      medPickupTime = day;
+      document.querySelectorAll("[data-pickup]").forEach((b) => {
+        const active = b.dataset.pickup === day;
+        b.classList.toggle("is-selected", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    }
+
+    // After closing time nobody can collect today, so only Tomorrow is offered
+    function updatePickupChoices(now) {
+      const closed = now.minutesOfDay >= SITE_CONFIG.storeTimings.closeMinutes;
+      const todayBtn = document.querySelector('[data-pickup="Today"]');
+      todayBtn.disabled = closed;
+      todayBtn.style.opacity = closed ? "0.5" : "";
+      if (closed && medPickupTime === "Today") setPickup("Tomorrow");
+    }
+
+    function renderLiveStatus() {
+      const now = getNowIST();
+      const t = I18N[currentLang];
+      updatePickupChoices(now);
+
+      // Hero heading
+      const heroHeading = document.getElementById("hero-heading");
+      if (SITE_CONFIG.showStore && SITE_CONFIG.showClinic) {
+        heroHeading.textContent = t.heroBoth;
+      } else if (SITE_CONFIG.showStore) {
+        heroHeading.textContent = t.heroStoreOnly;
+      } else {
+        heroHeading.textContent = t.heroClinicOnly;
+      }
+
+      // Store status
+      const storeLine = document.getElementById("store-live-line");
+      if (SITE_CONFIG.showStore) {
+        const isOpen = now.minutesOfDay >= SITE_CONFIG.storeTimings.openMinutes &&
+                       now.minutesOfDay < SITE_CONFIG.storeTimings.closeMinutes;
+        const dotClass = isOpen ? "status-dot status-dot--open" : "status-dot status-dot--closed";
+        let text = "";
+        if (currentLang === "hi") {
+          text = isOpen
+            ? "मेडिकल स्टोर अभी खुला है, रात 10:30 बजे तक"
+            : "मेडिकल स्टोर अभी बंद है, सुबह 8:00 बजे खुलेगा";
+        } else {
+          text = isOpen
+            ? "Store open now, till 10:30 PM"
+            : "Store closed now, opens at 8:00 AM";
+        }
+        storeLine.innerHTML = `<span class="${dotClass}" aria-hidden="true"></span>${text}`;
+      }
+
+      // Doctor status
+      const docLine = document.getElementById("doctor-live-line");
+      if (SITE_CONFIG.showClinic) {
+        const sittingToday = isDoctorSittingDay(now.dayOfWeek, now.dateStr);
+        const m = SITE_CONFIG.doctorTimings.morning;
+        const e = SITE_CONFIG.doctorTimings.evening;
+        let isSittingNow = false;
+        let text = "";
+
+        if (!sittingToday) {
+          text = currentLang === "hi"
+            ? "डॉक्टर आज (रविवार) बंद हैं"
+            : "Doctor closed today (Sunday)";
+        } else if (now.minutesOfDay >= m.startMinutes && now.minutesOfDay < m.endMinutes) {
+          isSittingNow = true;
+          text = currentLang === "hi"
+            ? "डॉक्टर अभी बैठे हैं, दोपहर 1 बजे तक"
+            : "Doctor sitting now, till 1 PM";
+        } else if (now.minutesOfDay >= e.startMinutes && now.minutesOfDay < e.endMinutes) {
+          isSittingNow = true;
+          text = currentLang === "hi"
+            ? "डॉक्टर अभी बैठे हैं, रात 9 बजे तक"
+            : "Doctor sitting now, till 9 PM";
+        } else if (now.minutesOfDay < m.startMinutes) {
+          text = currentLang === "hi"
+            ? "डॉक्टर आज बैठेंगे, सुबह 10 से 1 और शाम 6 से 9"
+            : "Doctor sits today, 10 AM to 1 PM and 6 PM to 9 PM";
+        } else if (now.minutesOfDay < e.startMinutes) {
+          text = currentLang === "hi"
+            ? "डॉक्टर आज शाम 6 से रात 9 बजे तक बैठेंगे"
+            : "Doctor sits today, 6 PM to 9 PM";
+        } else {
+          text = currentLang === "hi"
+            ? "आज डॉक्टर का समय समाप्त हो गया है"
+            : "Doctor timings finished for today";
+        }
+
+        const dotClass = isSittingNow ? "status-dot status-dot--open" : "status-dot status-dot--closed";
+        docLine.innerHTML = `<span class="${dotClass}" aria-hidden="true"></span>${text}`;
+      }
+    }
+
+    function renderWeekStrips() {
+      if (!SITE_CONFIG.showClinic) return;
+      const now = getNowIST();
+      const t = I18N[currentLang];
+      const dayOrder = [1, 2, 3, 4, 5, 6, 0]; // Mon to Sun
+
+      const heroStrip = document.getElementById("hero-week-strip");
+      const fullStrip = document.getElementById("doctor-week-strip");
+
+      const buildStripHTML = (compact) => dayOrder.map((dow) => {
+        const isToday = dow === now.dayOfWeek;
+        const sits = SITE_CONFIG.doctorTimings.sittingDays.includes(dow);
+        const dayLabel = compact ? DAY_NAMES[currentLang].short[dow] : DAY_NAMES[currentLang].full[dow];
+        const todayBadge = isToday ? `<span class="week-day__today-tag">${t.todayTag}</span>` : "";
+
+        let timeText = "";
+        if (!sits) {
+          timeText = t.closedText;
+        } else if (compact) {
+          timeText = currentLang === "hi" ? "10–1, 6–9" : "10–1, 6–9";
+        } else {
+          timeText = `${SITE_CONFIG.doctorTimings.morning[currentLang === "hi" ? "labelHi" : "labelEn"]}<br>${SITE_CONFIG.doctorTimings.evening[currentLang === "hi" ? "labelHi" : "labelEn"]}`;
+        }
+
+        return `
+          <div class="week-day ${isToday ? "week-day--today" : ""} ${!sits ? "week-day--closed" : ""}" role="listitem" ${isToday ? 'aria-current="date"' : ""}>
+            <span class="week-day__name">${dayLabel}${todayBadge}</span>
+            <span class="week-day__time">${timeText}</span>
+          </div>
+        `;
+      }).join("");
+
+      heroStrip.innerHTML = buildStripHTML(true);
+      fullStrip.innerHTML = buildStripHTML(false);
+    }
+
+    function renderVisitTimingsTable() {
+      const now = getNowIST();
+      const t = I18N[currentLang];
+      const dayOrder = [1, 2, 3, 4, 5, 6, 0];
+      const tbody = document.getElementById("visit-timings-body");
+
+      tbody.innerHTML = dayOrder.map((dow) => {
+        const isToday = dow === now.dayOfWeek;
+        const dayName = DAY_NAMES[currentLang].full[dow];
+        const todayBadge = isToday ? ` (${t.todayTag})` : "";
+        const storeStr = currentLang === "hi" ? SITE_CONFIG.storeTimings.labelHi : SITE_CONFIG.storeTimings.labelEn;
+        const sits = SITE_CONFIG.doctorTimings.sittingDays.includes(dow);
+        const docStr = sits
+          ? `${SITE_CONFIG.doctorTimings.morning[currentLang === "hi" ? "labelHi" : "labelEn"]}, ${SITE_CONFIG.doctorTimings.evening[currentLang === "hi" ? "labelHi" : "labelEn"]}`
+          : t.closedText;
+
+        return `
+          <tr class="${isToday ? "is-today" : ""}">
+            <td>${dayName}${todayBadge}</td>
+            ${SITE_CONFIG.showStore ? `<td>${storeStr}</td>` : ""}
+            ${SITE_CONFIG.showClinic ? `<td>${docStr}</td>` : ""}
+          </tr>
+        `;
+      }).join("");
+    }
+
+    /* =========================================================================
+       APPOINTMENT DAY & SLOT PICKER (7 days in IST, no past slots today)
+       ========================================================================= */
+    function renderAppointmentDays() {
+      if (!SITE_CONFIG.showClinic) return;
+      const now = getNowIST();
+      const t = I18N[currentLang];
+      const grid = document.getElementById("appt-day-grid");
+
+      const days = [];
+      for (let i = 0; i < 7; i++) {
+        const dObj = addDaysIST(now, i);
+        const sits = isDoctorSittingDay(dObj.dayOfWeek, dObj.dateStr);
+        days.push({ ...dObj, offset: i, sits });
+      }
+
+      // If currently selected day is no longer valid, reset it
+      if (!apptSelectedDateStr || !days.some((d) => d.dateStr === apptSelectedDateStr && d.sits)) {
+        const firstValid = days.find((d) => {
+          if (!d.sits) return false;
+          if (d.offset === 0 && now.minutesOfDay >= SITE_CONFIG.doctorTimings.evening.endMinutes) {
+            return false;
+          }
+          return true;
+        });
+        apptSelectedDateStr = firstValid ? firstValid.dateStr : null;
+      }
+
+      grid.innerHTML = days.map((d) => {
+        const dayShort = DAY_NAMES[currentLang].short[d.dayOfWeek];
+        const mon = DAY_NAMES[currentLang].months[d.month - 1];
+        const label = d.offset === 0 ? `${t.todayTag} (${d.day} ${mon})` : `${dayShort}, ${d.day} ${mon}`;
+        const isSelected = d.dateStr === apptSelectedDateStr;
+        const subText = d.sits ? "" : t.docNotAvailable;
+
+        return `
+          <button type="button"
+            class="day-btn ${isSelected ? "is-selected" : ""}"
+            data-date="${d.dateStr}"
+            data-offset="${d.offset}"
+            ${!d.sits ? "disabled" : ""}
+            aria-pressed="${isSelected ? "true" : "false"}">
+            <span class="day-btn__date">${label}</span>
+            ${subText ? `<span class="day-btn__sub">${subText}</span>` : ""}
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".day-btn:not(:disabled)").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          apptSelectedDateStr = btn.dataset.date;
+          apptSelectedSlot = null;
+          document.getElementById("appt-day-error").hidden = true;
+          renderAppointmentDays();
+          renderAppointmentSlots();
+          document.getElementById("appt-live-announce").textContent = btn.textContent.trim();
+        });
+      });
+
+      renderAppointmentSlots();
+    }
+
+    function renderAppointmentSlots() {
+      if (!SITE_CONFIG.showClinic) return;
+      const now = getNowIST();
+      const t = I18N[currentLang];
+      const morningBtn = document.getElementById("slot-morning");
+      const eveningBtn = document.getElementById("slot-evening");
+      const noteEl = document.getElementById("appt-time-note");
+
+      const isToday = apptSelectedDateStr === now.dateStr;
+      const morningPassed = isToday && now.minutesOfDay >= SITE_CONFIG.doctorTimings.morning.endMinutes;
+      const eveningPassed = isToday && now.minutesOfDay >= SITE_CONFIG.doctorTimings.evening.endMinutes;
+
+      const mLabel = `${t.morningSlot} (${SITE_CONFIG.doctorTimings.morning[currentLang === "hi" ? "labelHi" : "labelEn"]})`;
+      const eLabel = `${t.eveningSlot} (${SITE_CONFIG.doctorTimings.evening[currentLang === "hi" ? "labelHi" : "labelEn"]})`;
+
+      morningBtn.textContent = morningPassed ? `${mLabel} — ${t.passedToday}` : mLabel;
+      eveningBtn.textContent = eveningPassed ? `${eLabel} — ${t.passedToday}` : eLabel;
+
+      morningBtn.disabled = !apptSelectedDateStr || morningPassed;
+      eveningBtn.disabled = !apptSelectedDateStr || eveningPassed;
+
+      if (apptSelectedSlot === "Morning" && morningBtn.disabled) apptSelectedSlot = null;
+      if (apptSelectedSlot === "Evening" && eveningBtn.disabled) apptSelectedSlot = null;
+
+      morningBtn.classList.toggle("is-selected", apptSelectedSlot === "Morning");
+      morningBtn.setAttribute("aria-pressed", apptSelectedSlot === "Morning" ? "true" : "false");
+      eveningBtn.classList.toggle("is-selected", apptSelectedSlot === "Evening");
+      eveningBtn.setAttribute("aria-pressed", apptSelectedSlot === "Evening" ? "true" : "false");
+
+      if (isToday && morningPassed && eveningPassed) {
+        noteEl.textContent = currentLang === "hi"
+          ? "आज के दोनों समय बीत चुके हैं। कृपया कल या कोई और दिन चुनें।"
+          : "Both sitting times have passed for today. Please pick tomorrow or another day.";
+        noteEl.hidden = false;
+      } else {
+        noteEl.hidden = true;
+      }
+    }
+
+    /* =========================================================================
+       MEDICINE REQUEST FORM
+       ========================================================================= */
+    function initMedicineForm() {
+      const rxBtn = document.getElementById("med-choice-rx");
+      const otherBtn = document.getElementById("med-choice-other");
+      const rxPanel = document.getElementById("med-rx-panel");
+      const otherPanel = document.getElementById("med-other-panel");
+      const addItemBtn = document.getElementById("add-med-item-btn");
+      const itemsContainer = document.getElementById("med-items-container");
+      const form = document.getElementById("medicine-form");
+
+      function setMedType(type) {
+        medRequestType = type;
+        const isRx = type === "rx";
+        rxBtn.classList.toggle("is-selected", isRx);
+        rxBtn.setAttribute("aria-pressed", isRx ? "true" : "false");
+        otherBtn.classList.toggle("is-selected", !isRx);
+        otherBtn.setAttribute("aria-pressed", !isRx ? "true" : "false");
+        rxPanel.hidden = !isRx;
+        otherPanel.hidden = isRx;
+        document.getElementById("med-items-error").hidden = true;
+        document.getElementById("med-live-announce").textContent = isRx
+          ? I18N[currentLang].havePrescription
+          : I18N[currentLang].needSomethingElse;
+      }
+
+      rxBtn.addEventListener("click", () => setMedType("rx"));
+      otherBtn.addEventListener("click", () => setMedType("other"));
+
+      addItemBtn.addEventListener("click", () => {
+        const count = itemsContainer.querySelectorAll(".med-item-input").length;
+        const row = document.createElement("div");
+        row.className = "item-row";
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "field-input med-item-input";
+        input.id = `med-item-${count}`;
+        input.setAttribute("aria-label", `Item ${count + 1}`);
+        row.appendChild(input);
+        itemsContainer.appendChild(row);
+        input.focus();
+      });
+
+      // Pick-up time buttons
+      document.querySelectorAll("[data-pickup]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setPickup(btn.dataset.pickup);
+        });
+      });
+
+      // "Ask if it is in stock" row buttons
+      document.querySelectorAll("[data-ask-stock]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const itemLabel = btn.dataset.askStock;
+          const isRx = btn.dataset.askRx === "true";
+          if (isRx) {
+            setMedType("rx");
+          } else {
+            setMedType("other");
+            const firstInput = document.getElementById("med-item-0");
+            if (firstInput) firstInput.value = itemLabel;
+          }
+          document.getElementById("medicines").scrollIntoView({ behavior: "smooth" });
+          document.getElementById("med-name").focus({ preventScroll: true });
+        });
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const t = I18N[currentLang];
+        const nameInput = document.getElementById("med-name");
+        const nameErr = document.getElementById("med-name-error");
+        const itemsErr = document.getElementById("med-items-error");
+        let valid = true;
+
+        const nameVal = nameInput.value.trim();
+        if (!nameVal) {
+          nameErr.textContent = t.errEnterName;
+          nameErr.hidden = false;
+          nameInput.setAttribute("aria-invalid", "true");
+          valid = false;
+        } else {
+          nameErr.hidden = true;
+          nameInput.removeAttribute("aria-invalid");
+        }
+
+        let itemLines = [];
+        if (medRequestType === "other") {
+          itemLines = Array.from(itemsContainer.querySelectorAll(".med-item-input"))
+            .map((inp) => inp.value.trim())
+            .filter(Boolean);
+          if (itemLines.length === 0) {
+            itemsErr.textContent = t.errEnterItem;
+            itemsErr.hidden = false;
+            valid = false;
+          } else {
+            itemsErr.hidden = true;
+          }
+        }
+
+        if (!valid) {
+          if (!nameVal) nameInput.focus();
+          else document.getElementById("med-item-0").focus();
+          return;
+        }
+
+        const lines = [
+          "[Test request from the sample medical website]",
+          `Hi ${SITE_CONFIG.name}! I want to ask about a medicine.`,
+          medRequestType === "rx"
+            ? "Type: Prescription (I will attach the photo here)"
+            : `Items: ${itemLines.join(", ")}`,
+          `Name: ${nameVal}`,
+          `Pick-up: ${medPickupTime}`
+        ];
+
+        if (SITE_CONFIG.showDelivery) {
+          const addr = document.getElementById("med-address").value.trim();
+          if (addr) lines.push(`Address: ${addr}`);
+        }
+
+        const waUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+        openWhatsApp(waUrl);
+      });
+    }
+
+    /* =========================================================================
+       APPOINTMENT REQUEST FORM
+       ========================================================================= */
+    function initAppointmentForm() {
+      const morningBtn = document.getElementById("slot-morning");
+      const eveningBtn = document.getElementById("slot-evening");
+      const form = document.getElementById("appointment-form");
+
+      function selectSlot(slot) {
+        apptSelectedSlot = slot;
+        document.getElementById("appt-time-error").hidden = true;
+        renderAppointmentSlots();
+        document.getElementById("appt-live-announce").textContent = slot;
+      }
+
+      morningBtn.addEventListener("click", () => selectSlot("Morning"));
+      eveningBtn.addEventListener("click", () => selectSlot("Evening"));
+
+      document.querySelectorAll("[data-for]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          apptForWho = btn.dataset.for;
+          document.querySelectorAll("[data-for]").forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-selected", active);
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+        });
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const t = I18N[currentLang];
+        const dayErr = document.getElementById("appt-day-error");
+        const timeErr = document.getElementById("appt-time-error");
+        const nameInput = document.getElementById("appt-name");
+        const nameErr = document.getElementById("appt-name-error");
+        let valid = true;
+
+        if (!apptSelectedDateStr) {
+          dayErr.textContent = t.errPickDay;
+          dayErr.hidden = false;
+          valid = false;
+        } else {
+          dayErr.hidden = true;
+        }
+
+        if (!apptSelectedSlot) {
+          timeErr.textContent = t.errPickTime;
+          timeErr.hidden = false;
+          valid = false;
+        } else {
+          timeErr.hidden = true;
+        }
+
+        const nameVal = nameInput.value.trim();
+        if (!nameVal) {
+          nameErr.textContent = t.errEnterName;
+          nameErr.hidden = false;
+          nameInput.setAttribute("aria-invalid", "true");
+          valid = false;
+        } else {
+          nameErr.hidden = true;
+          nameInput.removeAttribute("aria-invalid");
+        }
+
+        if (!valid) {
+          if (!apptSelectedSlot && !morningBtn.disabled) morningBtn.focus();
+          else if (!apptSelectedSlot && !eveningBtn.disabled) eveningBtn.focus();
+          else if (!nameVal) nameInput.focus();
+          return;
+        }
+
+        const [y, m, d] = apptSelectedDateStr.split("-").map(Number);
+        const dateObj = {
+          year: y,
+          month: m,
+          day: d,
+          dayOfWeek: new Date(Date.UTC(y, m - 1, d)).getUTCDay()
+        };
+        const dayFormatted = formatEnDateForWA(dateObj);
+        const timeFormatted = apptSelectedSlot === "Morning"
+          ? `Morning (${SITE_CONFIG.doctorTimings.morning.labelEn})`
+          : `Evening (${SITE_CONFIG.doctorTimings.evening.labelEn})`;
+
+        const lines = [
+          "[Test request from the sample medical website]",
+          `Hi ${SITE_CONFIG.clinicGreetingName}! I want to see the doctor.`,
+          `Day: ${dayFormatted}`,
+          `Time: ${timeFormatted}`,
+          `Name: ${nameVal}`,
+          `For: ${apptForWho}`,
+          "Is this time free?"
+        ];
+
+        const waUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+        openWhatsApp(waUrl);
+      });
+    }
+
+    /* =========================================================================
+       MOBILE MENU, FAQ, DIRECTIONS, BOTTOM BAR, BIGGER TEXT, LANGUAGE
+       ========================================================================= */
+    function initMenu() {
+      const openBtn = document.getElementById("menu-open-btn");
+      const closeBtn = document.getElementById("menu-close-btn");
+      const menu = document.getElementById("mobile-menu");
+
+      function openMenu() {
+        menu.hidden = false;
+        openBtn.setAttribute("aria-expanded", "true");
+        closeBtn.focus();
+      }
+
+      function closeMenu() {
+        menu.hidden = true;
+        openBtn.setAttribute("aria-expanded", "false");
+        openBtn.focus();
+      }
+
+      openBtn.addEventListener("click", openMenu);
+      closeBtn.addEventListener("click", closeMenu);
+
+      menu.querySelectorAll("[data-mobile-link]").forEach((link) => {
+        link.addEventListener("click", () => {
+          menu.hidden = true;
+          openBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !menu.hidden) {
+          closeMenu();
+        }
+      });
+
+      // Focus trap inside open mobile menu
+      menu.addEventListener("keydown", (e) => {
+        if (e.key !== "Tab" || menu.hidden) return;
+        const focusables = Array.from(menu.querySelectorAll("button:not([hidden]), a:not([hidden])"))
+          .filter((el) => el.offsetParent !== null);
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+    }
+
+    function initFAQ() {
+      document.querySelectorAll(".faq-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".faq-item");
+          const isOpen = item.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+      });
+    }
+
+    function initDirections() {
+      const btn = document.getElementById("directions-btn");
+      const note = document.getElementById("directions-note");
+      btn.addEventListener("click", () => {
+        const isHidden = note.hidden;
+        note.hidden = !isHidden;
+        btn.setAttribute("aria-expanded", isHidden ? "true" : "false");
+      });
+    }
+
+    function initMobileBottomBarAutoHide() {
+      const bar = document.getElementById("mobile-bottom-bar");
+      const medForm = document.getElementById("medicine-form");
+      const apptForm = document.getElementById("appointment-form");
+
+      function updateBarVisibility() {
+        const active = document.activeElement;
+        const inForm = (medForm && medForm.contains(active)) || (apptForm && apptForm.contains(active));
+        bar.hidden = Boolean(inForm);
+      }
+
+      document.addEventListener("focusin", updateBarVisibility);
+      document.addEventListener("focusout", () => {
+        setTimeout(updateBarVisibility, 80);
+      });
+    }
+
+    function initScrollSpy() {
+      const navLinks = Array.from(document.querySelectorAll(".desktop-nav a"));
+      const sections = ["medicines", "doctor", "visit", "questions"]
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      if (!("IntersectionObserver" in window)) return;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach((link) => {
+              const target = link.getAttribute("href").slice(1);
+              link.setAttribute("aria-current", target === id ? "true" : "false");
+            });
+          }
+        });
+      }, { rootMargin: "-30% 0px -60% 0px" });
+
+      sections.forEach((sec) => observer.observe(sec));
+    }
+
+    function initBiggerText() {
+      const buttons = document.querySelectorAll("[data-bigger-toggle]");
+      let isBigger = false;
+      try {
+        isBigger = localStorage.getItem("nirog_bigger_text") === "1";
+      } catch (e) {}
+
+      function applyBigger(val) {
+        isBigger = val;
+        document.documentElement.classList.toggle("bigger-text", val);
+        buttons.forEach((b) => b.setAttribute("aria-pressed", val ? "true" : "false"));
+        try {
+          localStorage.setItem("nirog_bigger_text", val ? "1" : "0");
+        } catch (e) {}
+      }
+
+      applyBigger(isBigger);
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => applyBigger(!isBigger));
+      });
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "hi" ? "hi" : "en";
+      try {
+        localStorage.setItem("nirog_lang", lang);
+      } catch (e) {}
+
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
+        btn.textContent = dict.langToggle;
+      });
+
+      renderLiveStatus();
+      renderWeekStrips();
+      renderVisitTimingsTable();
+      renderAppointmentDays();
+    }
+
+    function initLanguageSwitch() {
+      document.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyLanguage(currentLang === "en" ? "hi" : "en");
+        });
+      });
+    }
+
+    /* =========================================================================
+       BOOT
+       ========================================================================= */
+    applyFeatureSwitches();
+    initMenu();
+    initMedicineForm();
+    initAppointmentForm();
+    initFAQ();
+    initDirections();
+    initMobileBottomBarAutoHide();
+    initScrollSpy();
+    initBiggerText();
+    initLanguageSwitch();
+    applyLanguage(currentLang);
+  </script>
+</body>
+</html>
