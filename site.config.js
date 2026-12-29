@@ -13,18 +13,20 @@ const siteConfig = {
     text: 'This is a sample bakery website built by Yatharthaya Enterprises.',
     linkText: 'Get one for your shop',
     linkUrl: 'https://yatharthayaenterprise.com',
+    // Added above every WhatsApp message while demo mode is on, so test orders are easy to spot.
+    messageLabel: 'Test order from the sample bakery website',
   },
 
   // ---------- Business basics ----------
   business: {
     name: 'Kesar & Crumb',
     shortName: 'Kesar & Crumb',
-    tagline: 'Neighbourhood bakehouse in Vashi',
+    tagline: 'Your neighbourhood bakehouse',
     // Path inside /public, e.g. '/logo.png'. Leave '' to use a text badge.
     logo: '',
     logoText: 'K&C', // shown in the round badge when there is no logo image
     description:
-      'Fresh cakes, pastries and eggless bakes made every morning in Vashi, Navi Mumbai. Order on WhatsApp for pickup or delivery.',
+      'Fresh cakes, pastries and eggless bakes made every morning. Order on WhatsApp for pickup or delivery.',
     foundedYear: 2019,
     url: 'https://example.com', // the client's real domain, used for SEO tags
   },
@@ -46,12 +48,13 @@ const siteConfig = {
 
   // ---------- Contact ----------
   contact: {
-    phone: '+91 00000 00000',        // shown on the site and used for "Call"
-    whatsapp: '',                     // country code + number, digits only, e.g. '919876543210'. Empty = visitor picks the chat (demo only)
+    phone: '+91 84548 86933',        // shown on the site and used for "Call"
+    whatsapp: '918454886933',         // country code + number, digits only, e.g. '919876543210'. The demo uses our own number
     email: 'hello@example.com',
-    addressLines: ['Shop 4, Sample Arcade, Sector 17', 'Vashi, Navi Mumbai 400703'],
+    addressLines: ['Shop 4, Sample Arcade', 'Your road, your area'],
     // What Google Maps should search for. Use the shop's exact Google Maps name if it has one.
-    mapQuery: 'Sector 17, Vashi, Navi Mumbai',
+    // Leave '' to show a "your map goes here" box (demo only).
+    mapQuery: '',
     instagram: 'https://instagram.com/',
     facebook: '',
     // Optional: free key from https://web3forms.com to ALSO email form messages.
@@ -73,29 +76,37 @@ const siteConfig = {
   // ---------- Home page text ----------
   home: {
     heroTitle: 'Baked this morning, a few lanes from you',
-    heroKicker: 'Kesar & Crumb, Vashi',
+    heroKicker: 'Kesar & Crumb',
     heroText:
-      'Celebration cakes, tea-time pastries and eggless bakes from our Vashi kitchen. Pick your cake, send the order on WhatsApp, collect it fresh.',
+      'Celebration cakes, tea-time pastries and eggless bakes from our own kitchen. Pick your cake, send the order on WhatsApp, collect it fresh.',
     heroImage: '', // a photo like '/photos/hero.jpg'. Leave '' to draw the cake below.
     heroArt: { sponge: '#F6D58E', cream: '#FFF6E5', drip: '#E89B1E', top: 'gold', tiers: 2 },
-    stampText: 'Baked fresh every morning · Vashi · ',
+    stampText: 'Baked fresh every morning · Eggless too · ',
     highlights: [
       { title: '100% eggless options', text: 'Every cake on our menu can be made eggless.' },
       { title: 'Same-day orders', text: 'Order before 2 PM for regular cakes the same evening.' },
-      { title: 'Free delivery nearby', text: 'Within 3 km of Vashi on orders above ₹800.' },
+      { title: 'Free delivery nearby', text: 'Within 3 km of the shop on orders above ₹800.' },
     ],
     aboutTitle: 'A small kitchen with a big oven',
     aboutText: [
-      'Kesar & Crumb started as a home kitchen taking birthday orders from neighbours. Today we bake from a small shop in Sector 17, still by hand and still every morning.',
+      'Kesar & Crumb started as a home kitchen taking birthday orders from neighbours. Today we bake from a small shop, still by hand and still every morning.',
       'We use real butter, Belgian chocolate and fresh fruit, and we will happily change a recipe for your family’s taste.',
     ],
     featuredIds: ['truffle', 'rasmalai', 'red-velvet'], // menu item ids shown on the home page
   },
 
+  // ---------- Order form (in the "Your order" panel) ----------
+  order: {
+    sameDayCutoff: '14:00', // after this time the earliest date is tomorrow
+    customLeadDays: 2,      // days needed for a cake made in the cake builder
+    slots: ['10 AM to 12 PM', '12 PM to 3 PM', '3 PM to 6 PM', '6 PM to 9 PM'],
+    deliveryNote: 'Free within 3 km on orders above ₹800. The shop confirms any other delivery charge.',
+  },
+
   // ---------- How ordering works (shown as numbered steps) ----------
   steps: [
     { title: 'Pick or design your cake', text: 'Choose from the menu, or build your own below with flavour, frosting and message.' },
-    { title: 'Send it on WhatsApp', text: 'Your order is typed out for you. One tap sends it to the shop.' },
+    { title: 'Choose the day and send', text: 'Pick pickup or delivery, a date and a time. WhatsApp opens with your order already typed.' },
     { title: 'We confirm and bake', text: 'We reply with the final price and pickup or delivery time, usually within 15 minutes.' },
   ],
 
@@ -192,16 +203,14 @@ const siteConfig = {
 
   // ---------- Reviews ----------
   // Use ONLY real reviews for a client (copy from their Google reviews, with permission).
-  reviewsLabel: 'Sample reviews for this demo',
-  reviews: [
-    { name: 'Sample customer', area: 'Vashi', text: 'The rasmalai cake was the hit of my mother’s birthday. Soft, not too sweet, and ready on time.' },
-    { name: 'Sample customer', area: 'Sanpada', text: 'Ordered eggless cupcakes for my son’s class on WhatsApp in five minutes. Super easy.' },
-    { name: 'Sample customer', area: 'Nerul', text: 'Our go-to for office celebrations. They always remember the name spelling!' },
-  ],
+  // With an empty list the demo shows the `reviewsEmpty` text instead.
+  reviewsLabel: '',
+  reviews: [],
+  reviewsEmpty: 'Your real Google reviews go here. We never write made-up reviews, so this sample shop has none yet.',
 
   // ---------- FAQ ----------
   faq: [
-    { q: 'How do I place an order?', a: 'Add items on the Menu page and tap “Send order on WhatsApp”, or fill the contact form. We confirm the price and time on WhatsApp.' },
+    { q: 'How do I place an order?', a: 'Add items on the Menu page and choose a date and tap “Send order on WhatsApp”, or fill the contact form. We confirm the price and time on WhatsApp.' },
     { q: 'Are your cakes eggless?', a: 'Every cake can be made eggless. Brownies and quiche contain egg.' },
     { q: 'How early should I order a custom cake?', a: 'Regular cakes: same day if you order before 2 PM. Custom designs and tiered cakes: 2 to 3 days ahead.' },
     { q: 'Do you deliver?', a: 'Yes, free within 3 km of the shop on orders above ₹800. Further areas are charged at actual cost.' },
@@ -210,9 +219,9 @@ const siteConfig = {
 
   // ---------- SEO ----------
   seo: {
-    title: 'Kesar & Crumb | Cakes & bakery in Vashi, Navi Mumbai',
+    title: 'Kesar & Crumb | Fresh cakes and bakery',
     description:
-      'Order fresh eggless cakes, pastries and custom celebration cakes in Vashi, Navi Mumbai. Same-day orders on WhatsApp.',
+      'Order fresh eggless cakes, pastries and custom celebration cakes. Same-day orders on WhatsApp.',
   },
 };
 

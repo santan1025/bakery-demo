@@ -5,7 +5,7 @@ export default function GalleryPage() {
     <section className="sec page">
       <div className="wrap">
         <h1>Gallery</h1>
-        <p className="lead">A few cakes we made for our customers. Tap a photo to see it bigger.</p>
+        <p className="lead">A few of our cakes. Tap a photo to see it bigger.</p>
         <Gallery />
       </div>
     </section>

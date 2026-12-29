@@ -22,14 +22,14 @@ export function ContactForm() {
   }
   const text = () => `Hi ${site.business.name}!\nName: ${f.name}\nPhone: ${f.phone}\nAbout: ${f.topic}${f.date ? `\nDate needed: ${f.date}` : ''}\n\n${f.message}`;
 
+  function openWhatsApp(e) {
+    if (!validate()) { e.preventDefault(); return; }
+    setState({ status: 'ok', msg: 'WhatsApp opens with your message. Press send there and we will reply soon.' });
+  }
+
   async function submit(e) {
     e.preventDefault();
-    if (!validate()) return;
-    if (!key) {
-      window.open(waLink(text()), '_blank', 'noopener');
-      setState({ status: 'ok', msg: 'WhatsApp opened with your message. Press send there and we will reply soon.' });
-      return;
-    }
+    if (!validate() || !key) return;
     setState({ status: 'sending', msg: '' });
     try {
       const r = await fetch('https://api.web3forms.com/submit', {
@@ -60,9 +60,11 @@ export function ContactForm() {
         <label className="field">Date needed (optional)<input type="date" value={f.date} onChange={set('date')} /></label>
       </div>
       <label className="field">Message<textarea rows={4} value={f.message} onChange={set('message')} placeholder="Flavour, weight, theme, message on the cake…" aria-invalid={!!errors.message} />{errors.message && <em>{errors.message}</em>}</label>
-      <button className="btn wa" type="submit" disabled={state.status === 'sending'}>
-        {key ? (state.status === 'sending' ? 'Sending…' : 'Send message') : <><WaIcon /> Send on WhatsApp</>}
-      </button>
+      {key ? (
+        <button className="btn wa" type="submit" disabled={state.status === 'sending'}>{state.status === 'sending' ? 'Sending…' : 'Send message'}</button>
+      ) : (
+        <a className="btn wa" href={waLink(text())} target="_blank" rel="noopener" onClick={openWhatsApp}><WaIcon /> Send on WhatsApp</a>
+      )}
       {state.msg && <p className={`form-msg ${state.status}`} role="status">{state.msg}</p>}
     </form>
   );
@@ -77,13 +79,13 @@ export function VisitBlock() {
         <OpenBadge />
         <address>{c.addressLines.map((l) => <span key={l}>{l}</span>)}</address>
         <div className="row-btns">
-          <a className="btn" href={mapLink()} target="_blank" rel="noopener">Get directions</a>
+          {c.mapQuery && <a className="btn" href={mapLink()} target="_blank" rel="noopener">Get directions</a>}
           <a className="btn ghost" href={telLink()}>Call {c.phone}</a>
         </div>
         <HoursTable />
       </div>
       <div className="map">
-        <iframe title={`Map showing ${site.business.name}`} src={mapEmbedUrl()} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+        {!c.mapQuery ? <p className="map-empty">Your shop’s Google map goes here, with a directions button.</p> : <iframe title={`Map showing ${site.business.name}`} src={mapEmbedUrl()} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />}
       </div>
     </div>
   );
