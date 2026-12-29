@@ -1,0 +1,3418 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="claude:search" content="Sample hotel website. Pick dates and guests, see the full price with GST and send a booking request on WhatsApp.">
+  <title>Hotel Ovari: Clean Rooms &amp; Direct WhatsApp Booking (Sample Website)</title>
+  <meta name="description" content="Sample website for a small Indian hotel or lodge. Pick your dates, see the full price with GST, and send your booking request on WhatsApp.">
+  <meta property="og:title" content="Hotel Ovari: Sample Hotel Website">
+  <meta property="og:description" content="Pick your dates, see the full price with GST, and ask for a room on WhatsApp in under two minutes.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://santan1025.github.io/bakery-demo/hotel/images/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hotel Ovari: Sample Hotel Website">
+  <meta name="twitter:description" content="Pick your dates, see the full price with GST, and ask for a room on WhatsApp.">
+  <meta name="twitter:image" content="https://santan1025.github.io/bakery-demo/hotel/images/share.jpg">
+
+  <!--
+    Photo sources:
+    All sample photos in images/*.webp are locally generated, royalty-free / free-licence
+    demonstration assets created specifically for this sample website (no third-party hotel photos).
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&amp;family=Rozha+One&amp;display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --teal: #12454B;
+      --teal-dark: #0D353A;
+      --white: #FFFFFF;
+      --tile: #E3EEEC;
+      --brick: #B8462B;
+      --brick-hover: #9E3A22;
+      --ink: #1C2B2D;
+      --muted: #45595C;
+      --line: #C5D5D3;
+      --line-dark: #9FB7B4;
+      --warn-bg: #FDF2EE;
+      --warn-border: #B8462B;
+      --font-display: 'Rozha One', Georgia, serif;
+      --font-body: 'Hind', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --container: 1160px;
+      --section-pad: 52px;
+      --focus: 3px solid #B8462B;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 17px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--white);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+      :root {
+        --section-pad: 68px;
+      }
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: var(--teal);
+      text-underline-offset: 3px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: var(--focus);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+
+    /* Typography */
+    h1, h2 {
+      font-family: var(--font-display);
+      color: var(--teal);
+      font-weight: 400;
+      margin: 0 0 14px 0;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 4.8vw, 2.75rem);
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 3.6vw, 2.2rem);
+    }
+
+    h3 {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--teal);
+      margin: 0 0 8px 0;
+      line-height: 1.3;
+    }
+
+    p {
+      margin: 0 0 14px 0;
+    }
+
+    /* Top demo notice bar */
+    .demo-bar {
+      background-color: var(--teal-dark);
+      color: var(--white);
+      font-size: 0.88rem;
+      line-height: 1.35;
+      padding: 7px 0;
+    }
+
+    .demo-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    .demo-bar a {
+      color: var(--white);
+      font-weight: 600;
+      text-decoration: underline;
+      white-space: nowrap;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--white);
+      border-bottom: 1px solid var(--line);
+      height: 58px;
+      display: flex;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .site-header {
+        height: 64px;
+      }
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .brand-link {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      color: var(--teal);
+      text-decoration: none;
+      line-height: 1;
+      white-space: nowrap;
+      padding: 8px 0;
+    }
+
+    .desktop-nav {
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .desktop-nav {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+    }
+
+    .desktop-nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 8px 2px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .desktop-nav a:hover {
+      color: var(--teal);
+    }
+
+    .desktop-nav a[aria-current="location"] {
+      color: var(--teal);
+      font-weight: 700;
+      border-bottom-color: var(--brick);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-actions .btn-sm {
+      white-space: nowrap;
+      padding: 8px 11px;
+      font-size: 0.88rem;
+    }
+
+    @media (min-width: 480px) {
+      .header-actions {
+        gap: 8px;
+      }
+      .header-actions .btn-sm {
+        padding: 8px 14px;
+        font-size: 0.95rem;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--brick);
+      color: var(--white);
+      border-color: var(--brick);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brick-hover);
+      border-color: var(--brick-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--white);
+      color: var(--teal);
+      border-color: var(--teal);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--tile);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 10px;
+      background: var(--white);
+      border: 1px solid var(--line-dark);
+      border-radius: 3px;
+      color: var(--teal);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (min-width: 1024px) {
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    /* Mobile Menu Panel */
+    .mobile-menu-panel {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: var(--white);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 20px 32px;
+      overflow-y: auto;
+    }
+
+    .mobile-menu-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mobile-menu-links {
+      display: flex;
+      flex-direction: column;
+      margin-top: 12px;
+    }
+
+    .mobile-menu-links a {
+      display: flex;
+      align-items: center;
+      min-height: 54px;
+      padding: 12px 4px;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--teal);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mobile-menu-links a[aria-current="location"] {
+      color: var(--brick);
+    }
+
+    /* Example badge */
+    .example-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--teal);
+      background-color: var(--tile);
+      border: 1px solid var(--line-dark);
+      padding: 2px 7px;
+      border-radius: 2px;
+      vertical-align: middle;
+    }
+
+    .photo-wrap {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--tile);
+    }
+
+    .photo-wrap .example-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      border-color: var(--line-dark);
+      z-index: 2;
+    }
+
+    /* Sections */
+    .section {
+      padding: var(--section-pad) 0;
+      background-color: var(--white);
+      scroll-margin-top: 66px;
+    }
+
+    .section-alt {
+      background-color: var(--tile);
+    }
+
+    .section-intro {
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 68ch;
+    }
+
+    /* Hero / First Screen */
+    .hero {
+      padding: 22px 0 40px;
+      background-color: var(--white);
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 40px 0 56px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 36px;
+      }
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--ink);
+      margin-bottom: 18px;
+      max-width: 54ch;
+    }
+
+    /* Picker Box */
+    .picker-box {
+      background-color: var(--tile);
+      border: 1px solid var(--line-dark);
+      padding: 14px;
+      border-radius: 3px;
+    }
+
+    @media (min-width: 768px) {
+      .picker-box {
+        padding: 18px;
+      }
+    }
+
+    .picker-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .picker-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .picker-field-full {
+      grid-column: 1 / -1;
+    }
+
+    .picker-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--teal);
+    }
+
+    .date-trigger {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      width: 100%;
+      min-height: 50px;
+      padding: 6px 10px;
+      background-color: var(--white);
+      border: 1px solid var(--line-dark);
+      border-radius: 3px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .date-trigger:hover {
+      border-color: var(--teal);
+    }
+
+    .date-trigger strong {
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    .date-trigger span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .nights-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--teal);
+    }
+
+    .guest-summary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .guest-summary-row {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    .stepper-box {
+      background: var(--white);
+      border: 1px solid var(--line-dark);
+      border-radius: 3px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stepper-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--teal);
+      line-height: 1.2;
+    }
+
+    .stepper-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+    .stepper-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .stepper-btn {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--tile);
+      border: 1px solid var(--line-dark);
+      border-radius: 3px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--teal);
+      cursor: pointer;
+    }
+
+    .stepper-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .stepper-val {
+      font-weight: 700;
+      font-size: 1.05rem;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .picker-actions {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .picker-actions .btn-primary {
+      width: 100%;
+    }
+
+    @media (min-width: 560px) {
+      .picker-actions .btn-primary {
+        width: auto;
+        min-width: 180px;
+      }
+    }
+
+    .error-msg {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background-color: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      color: var(--ink);
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+
+    /* Calendar Popover / Panel */
+    .calendar-panel {
+      margin-top: 12px;
+      background-color: var(--white);
+      border: 1px solid var(--teal);
+      border-radius: 3px;
+      padding: 12px;
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cal-month-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--teal);
+    }
+
+    .cal-nav-btn {
+      min-width: 44px;
+      min-height: 44px;
+      background: var(--tile);
+      border: 1px solid var(--line-dark);
+      border-radius: 3px;
+      color: var(--teal);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .cal-hint {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .cal-weekdays, .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+    }
+
+    .cal-weekdays span {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+
+    .cal-day {
+      min-height: 44px;
+      min-width: 44px;
+      width: 100%;
+      padding: 0;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      background: var(--white);
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-day:hover:not(:disabled) {
+      border-color: var(--teal);
+      background-color: var(--tile);
+    }
+
+    .cal-day:disabled {
+      color: #96A7A9;
+      cursor: not-allowed;
+      background: transparent;
+    }
+
+    .cal-day.in-range {
+      background-color: var(--tile);
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    .cal-day.selected-start,
+    .cal-day.selected-end {
+      background-color: var(--brick);
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .cal-footer {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+
+    /* Quick Facts Strip */
+    .facts-strip {
+      background-color: var(--tile);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 22px 0;
+    }
+
+    .facts-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .facts-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px 24px;
+    }
+
+    @media (min-width: 640px) {
+      .facts-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .facts-list {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .facts-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .icon-line {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      stroke: var(--teal);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      margin-top: 2px;
+    }
+
+    /* Rooms & Booking Section */
+    .suggestion-bar {
+      background-color: var(--tile);
+      border-left: 4px solid var(--teal);
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .rooms-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .rooms-layout {
+        grid-template-columns: 1fr 380px;
+        gap: 36px;
+      }
+    }
+
+    .rooms-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .room-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (min-width: 720px) {
+      .room-row {
+        grid-template-columns: 300px 1fr;
+        gap: 24px;
+      }
+    }
+
+    .room-row.is-selected {
+      background-color: #F4F9F8;
+      padding-left: 14px;
+      padding-right: 14px;
+      border-left: 4px solid var(--brick);
+    }
+
+    .room-photo-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+    }
+
+    .room-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+
+    @media (hover: hover) and (min-width: 1024px) {
+      .room-row:hover .room-photo-box img {
+        transform: scale(1.03);
+      }
+    }
+
+    .room-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .key-tag-svg {
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .room-suits {
+      font-weight: 600;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    .room-specs {
+      list-style: none;
+      margin: 0 0 12px 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .room-specs li {
+      position: relative;
+    }
+
+    .room-price-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 18px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+
+    .room-nightly {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .room-nightly strong {
+      font-size: 1.25rem;
+      color: var(--ink);
+    }
+
+    .room-total-stay {
+      font-weight: 700;
+      color: var(--teal);
+      font-size: 1.02rem;
+    }
+
+    .room-too-small {
+      background-color: var(--warn-bg);
+      border-left: 3px solid var(--brick);
+      padding: 6px 10px;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .room-row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 10px 4px;
+      min-height: 44px;
+      color: var(--teal);
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Booking & Price Box */
+    .booking-panel {
+      border: 1px solid var(--teal);
+      background-color: var(--white);
+      padding: 18px;
+      border-radius: 3px;
+    }
+
+    @media (min-width: 1024px) {
+      .booking-panel {
+        position: sticky;
+        top: 80px;
+      }
+    }
+
+    .booking-panel-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+
+    .form-row {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--teal);
+      margin-bottom: 5px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 1px solid var(--line-dark);
+      border-radius: 3px;
+      background-color: var(--white);
+      color: var(--ink);
+    }
+
+    .form-textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .price-ledger {
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+      padding: 12px 0;
+      margin: 14px 0;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .price-ledger.is-updating {
+      transform: translateY(-4px);
+      opacity: 0.7;
+    }
+
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 5px 0;
+      font-size: 0.94rem;
+    }
+
+    .ledger-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-top: 10px;
+      margin-top: 6px;
+      border-top: 1px solid var(--line);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .id-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+      background-color: var(--tile);
+      padding: 8px 10px;
+      margin-bottom: 12px;
+    }
+
+    .request-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+
+    /* Plain Lists (Facilities, Rules) */
+    .two-col-lists {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .two-col-lists {
+        grid-template-columns: 1fr 1fr;
+        gap: 44px;
+      }
+    }
+
+    .line-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .line-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .line-list-single li {
+      display: block;
+    }
+
+    /* Look Around Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 560px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .gallery-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--line);
+      background: var(--white);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .gallery-btn img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .gallery-caption {
+      display: block;
+      padding: 10px 12px;
+      font-weight: 600;
+      color: var(--teal);
+    }
+
+    /* How to Reach */
+    .reach-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 840px) {
+      .reach-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+      }
+    }
+
+    .map-box {
+      border: 1px solid var(--line-dark);
+      background: var(--white);
+      padding: 12px;
+      position: relative;
+    }
+
+    .map-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Groups */
+    .groups-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .groups-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .group-option {
+      border-top: 2px solid var(--teal);
+      padding-top: 12px;
+    }
+
+    .group-radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .group-chip {
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1px solid var(--teal);
+      background: var(--white);
+      color: var(--teal);
+      font-weight: 600;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .group-chip[aria-pressed="true"] {
+      background: var(--brick);
+      border-color: var(--brick);
+      color: var(--white);
+    }
+
+    /* FAQ */
+    .faq-list {
+      border-top: 1px solid var(--line-dark);
+      max-width: 820px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .faq-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 14px 4px;
+      background: none;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--teal);
+      cursor: pointer;
+    }
+
+    .faq-answer {
+      padding: 0 4px 16px;
+      color: var(--ink);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--teal);
+      color: var(--white);
+      padding: 40px 0;
+    }
+
+    .site-footer a {
+      color: var(--white);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+
+    .footer-name {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .footer-meta {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Mobile Bottom Bar */
+    .mobile-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background-color: var(--white);
+      border-top: 1px solid var(--line-dark);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-bottom-bar {
+        display: none !important;
+      }
+    }
+
+    .mobile-bar-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mobile-bar-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mobile-bar-summary-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .mobile-bar-summary-text {
+      font-size: 0.9rem;
+      line-height: 1.25;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Modals (Lightbox & Room Plan) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background-color: rgba(18, 69, 75, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-dialog {
+      background-color: var(--white);
+      color: var(--ink);
+      width: 100%;
+      max-width: 720px;
+      max-height: 813px;
+      overflow-y: auto;
+      border-radius: 3px;
+      padding: 18px;
+      position: relative;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+
+    .modal-close {
+      min-width: 44px;
+      min-height: 44px;
+      background: var(--tile);
+      border: 1px solid var(--line-dark);
+      border-radius: 3px;
+      color: var(--teal);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .plan-svg-wrap {
+      border: 1px solid var(--line-dark);
+      background-color: #FAFDFC;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .plan-mattress-group {
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .plan-mattress-group.is-hidden {
+      opacity: 0;
+      transform: translateX(18px);
+      pointer-events: none;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .plan-room-overview {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (min-width: 560px) {
+      .plan-room-overview {
+        grid-template-columns: 200px 1fr;
+        align-items: start;
+      }
+    }
+
+    .plan-room-overview img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .wa-confirm-box {
+      padding: 4px 0;
+    }
+
+    .wa-confirm-banner {
+      background-color: var(--tile);
+      border-left: 4px solid var(--teal);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .wa-msg-pre {
+      background-color: #FAFDFC;
+      border: 1px solid var(--line-dark);
+      border-radius: 3px;
+      padding: 12px;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0 0 14px 0;
+      color: var(--ink);
+    }
+
+    .wa-confirm-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    .hero-grid > *, .picker-grid > *, .guest-summary-row > * { min-width: 0; }
+    .cal-weekdays, .cal-days { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
+    .cal-day { min-width: 0 !important; width: 100%; }
+    @media (max-width: 400px) { .calendar-panel { padding: 8px 4px !important; } .cal-weekdays, .cal-days { gap: 2px 0 !important; } }
+    @media (max-width: 374px) {
+      .guest-summary-row { grid-template-columns: minmax(0, 1fr) !important; }
+      .menu-toggle span { display: none; }
+      .picker-box { padding: 10px !important; }
+    }
+    @media (min-width: 2200px) { body { zoom: 1.5; } }
+  </style>
+</head>
+<body>
+
+  <!-- Top Honesty Bar -->
+  <div class="demo-bar" role="region" aria-label="Example website notice">
+    <div class="container demo-bar-inner">
+      <span>Example website. <strong class="hotel-name-exact">Hotel Ovari</strong> is not a real <span data-term="hotel">hotel</span>.</span>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <button type="button" id="lodge-toggle-btn" aria-pressed="false" style="background:transparent;border:1px solid rgba(255,255,255,0.55);color:#FFFFFF;border-radius:3px;padding:2px 8px;font-size:0.82rem;font-weight:600;cursor:pointer;">Preview as Lodge</button>
+        <a id="top-cta-link" href="https://wa.me/918454886933?text=Hi%2C%20I%20saw%20the%20sample%20hotel%20website%20and%20want%20one%20for%20my%20hotel." target="_blank" rel="noopener noreferrer">Get one for your <span data-term="hotel">hotel</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link hotel-name-exact" id="header-brand">Hotel Ovari</a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#rooms" data-nav-section="rooms">Rooms</a>
+        <a href="#facilities" data-nav-section="facilities">Facilities</a>
+        <a href="#rules" data-nav-section="rules">House rules</a>
+        <a href="#reach" data-nav-section="reach">How to reach</a>
+        <a href="#faq" data-nav-section="faq">Questions</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#rooms" class="btn btn-primary btn-sm">Check rooms</a>
+        <button type="button" class="menu-toggle" id="menu-open-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-width Mobile Menu Panel -->
+  <div id="mobile-menu" class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+    <div class="mobile-menu-top">
+      <span class="brand-link hotel-name-exact">Hotel Ovari</span>
+      <button type="button" class="modal-close" id="menu-close-btn" aria-label="Close menu">Close ×</button>
+    </div>
+    <nav class="mobile-menu-links" aria-label="Mobile navigation">
+      <a href="#rooms" data-nav-section="rooms">Rooms</a>
+      <a href="#facilities" data-nav-section="facilities">Facilities</a>
+      <a href="#rules" data-nav-section="rules">House rules</a>
+      <a href="#reach" data-nav-section="reach">How to reach</a>
+      <a href="#faq" data-nav-section="faq">Questions</a>
+    </nav>
+    <div style="margin-top:auto;padding-top:20px;display:grid;gap:10px;">
+      <a href="#rooms" class="btn btn-primary" id="menu-check-rooms-btn">Check rooms</a>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <a href="tel:+918454886933" class="btn btn-secondary">Call</a>
+        <a href="https://wa.me/918454886933" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- 1. First Screen -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <h1 id="hero-heading">A clean room, a fair price, and someone awake at reception.</h1>
+          <p class="hero-sub">Pick your dates, see the full price, and ask for the room on WhatsApp.</p>
+
+          <!-- Date & Guest Picker -->
+          <div class="picker-box" id="hero-picker">
+            <div class="picker-grid">
+              <div class="picker-field">
+                <span class="picker-label" id="lbl-checkin">Check-in (12 PM)</span>
+                <button type="button" class="date-trigger" id="btn-open-cal-in" aria-labelledby="lbl-checkin btn-open-cal-in" aria-expanded="false" aria-controls="calendar-panel">
+                  <strong id="val-checkin">Select date</strong>
+                  <span>Tap to change</span>
+                </button>
+              </div>
+              <div class="picker-field">
+                <span class="picker-label" id="lbl-checkout">Check-out (11 AM)</span>
+                <button type="button" class="date-trigger" id="btn-open-cal-out" aria-labelledby="lbl-checkout btn-open-cal-out" aria-expanded="false" aria-controls="calendar-panel">
+                  <strong id="val-checkout">Select date</strong>
+                  <span>Tap to change</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="nights-badge-row">
+              <span id="nights-display" aria-live="polite">2 nights</span>
+              <span>Book directly with the <span data-term="hotel">hotel</span>.</span>
+            </div>
+
+            <!-- Inline Calendar -->
+            <div id="calendar-panel" class="calendar-panel" role="region" aria-label="Choose check-in and check-out dates" hidden>
+              <div class="cal-header">
+                <button type="button" class="cal-nav-btn" id="cal-prev-month" aria-label="Previous month">←</button>
+                <span class="cal-month-title" id="cal-month-title">January 2027</span>
+                <button type="button" class="cal-nav-btn" id="cal-next-month" aria-label="Next month">→</button>
+              </div>
+              <p class="cal-hint" id="cal-hint">Tap a check-in date, then a check-out date (max 30 nights).</p>
+              <div class="cal-weekdays" aria-hidden="true">
+                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+              </div>
+              <div class="cal-days" id="cal-days" role="group" aria-label="Calendar days"></div>
+              <div class="cal-footer">
+                <span id="cal-status-text" style="font-size:0.88rem;color:var(--muted);"></span>
+                <button type="button" class="btn btn-secondary btn-sm" id="cal-close-btn">Done</button>
+              </div>
+            </div>
+
+            <!-- Guest Steppers -->
+            <div class="guest-summary-row">
+              <div class="stepper-box">
+                <span class="stepper-label" id="lbl-adults">Adults</span>
+                <span class="stepper-sub">1 to 12</span>
+                <div class="stepper-controls">
+                  <button type="button" class="stepper-btn" id="adults-dec" aria-label="Decrease adults">−</button>
+                  <span class="stepper-val" id="adults-val" aria-labelledby="lbl-adults">2</span>
+                  <button type="button" class="stepper-btn" id="adults-inc" aria-label="Increase adults">+</button>
+                </div>
+              </div>
+
+              <div class="stepper-box">
+                <span class="stepper-label" id="lbl-c612">Children (6 to 12)</span>
+                <span class="stepper-sub">Count as guest</span>
+                <div class="stepper-controls">
+                  <button type="button" class="stepper-btn" id="c612-dec" aria-label="Decrease children aged 6 to 12">−</button>
+                  <span class="stepper-val" id="c612-val" aria-labelledby="lbl-c612">0</span>
+                  <button type="button" class="stepper-btn" id="c612-inc" aria-label="Increase children aged 6 to 12">+</button>
+                </div>
+              </div>
+
+              <div class="stepper-box">
+                <span class="stepper-label" id="lbl-cu6">Children (&lt; 6)</span>
+                <span class="stepper-sub">Stay free</span>
+                <div class="stepper-controls">
+                  <button type="button" class="stepper-btn" id="cu6-dec" aria-label="Decrease children below 6">−</button>
+                  <span class="stepper-val" id="cu6-val" aria-labelledby="lbl-cu6">0</span>
+                  <button type="button" class="stepper-btn" id="cu6-inc" aria-label="Increase children below 6">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="picker-error" class="error-msg" role="alert" hidden></div>
+
+            <div class="picker-actions">
+              <a href="#rooms" class="btn btn-primary" id="see-rooms-btn">See rooms</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-wrap">
+          <span class="example-tag">Example</span>
+          <img src="images/room_standard.webp" alt="A tidy sample hotel room with a double bed in fresh white sheets, cool tiled floor, and daylight from a window" width="960" height="717">
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Quick Facts Strip -->
+    <section class="facts-strip" aria-label="Quick facts">
+      <div class="container">
+        <div class="facts-head">
+          <span class="example-tag">Example</span>
+          <span style="font-size:0.92rem;color:var(--muted);">Quick facts</span>
+        </div>
+        <ul class="facts-list">
+          <li>
+            <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            <span>Check-in 12 PM, check-out 11 AM</span>
+          </li>
+          <li>
+            <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg>
+            <span>Reception open 24 hours</span>
+          </li>
+          <li>
+            <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span>Families welcome</span>
+          </li>
+          <li>
+            <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 16V8h4a2.5 2.5 0 0 1 0 5H9"></path></svg>
+            <span>Parking for cars and bikes</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. Rooms and Prices -->
+    <section id="rooms" class="section" aria-labelledby="rooms-heading">
+      <div class="container">
+        <h2 id="rooms-heading">Rooms and prices</h2>
+        <p class="section-intro">
+          Sample rooms and prices. Your real ones go here. We check the room and confirm on WhatsApp.
+        </p>
+
+        <!-- Suggestion Banner -->
+        <div class="suggestion-bar" id="suggestion-bar" aria-live="polite">
+          <div>
+            <strong>Our suggestion:</strong> <span id="suggestion-text">For 2 adults: Double, AC (or Standard, fan).</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="apply-suggestion-btn">Choose suggested</button>
+        </div>
+
+        <!-- Room Filter & Search Results Bar -->
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;">
+          <div class="group-radio-row" role="group" aria-label="Filter rooms" id="room-filter-bar" style="margin-bottom:0;">
+            <button type="button" class="group-chip room-filter-btn" data-room-filter="all" aria-pressed="true">All rooms</button>
+            <button type="button" class="group-chip room-filter-btn" data-room-filter="ac" aria-pressed="false">AC only</button>
+            <button type="button" class="group-chip room-filter-btn" data-room-filter="fan" aria-pressed="false">Fan only</button>
+            <button type="button" class="group-chip room-filter-btn" data-room-filter="fits" aria-pressed="false">Fits in 1 room</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <span id="room-results-count" aria-live="polite" style="font-size:0.92rem;color:var(--muted);font-weight:600;">Showing 3 of 3 rooms</span>
+            <a href="rooms.html" style="font-size:0.92rem;font-weight:600;color:var(--teal);text-decoration:underline;">Open full filter view</a>
+          </div>
+        </div>
+
+        <div class="rooms-layout">
+          <!-- Left: Wide Room Rows -->
+          <div class="rooms-list" id="rooms-list">
+            <!-- Rendered by JS from SETTINGS.rooms -->
+          </div>
+
+          <!-- Right: Always-in-view Price & Booking Box -->
+          <aside class="booking-panel" id="booking-panel" aria-labelledby="booking-box-title">
+            <div class="booking-panel-head">
+              <span id="summary-key-tag" aria-hidden="true"></span>
+              <div>
+                <h3 id="booking-box-title" style="margin:0;">Your booking request</h3>
+                <span id="summary-dates-line" style="font-size:0.88rem;color:var(--muted);">2 nights · 2 adults</span>
+              </div>
+            </div>
+
+            <div id="guest-mismatch-warn" class="error-msg" role="alert" hidden></div>
+
+            <div id="booking-form-body">
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label class="form-label" for="opt-room-count">Number of rooms</label>
+                  <select id="opt-room-count" class="form-select">
+                    <option value="1">1 room</option>
+                    <option value="2">2 rooms</option>
+                    <option value="3">3 rooms</option>
+                    <option value="4">4 rooms</option>
+                    <option value="5">5 rooms</option>
+                    <option value="6">6 rooms</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label class="form-label" for="opt-bed-type">Bed type</label>
+                  <select id="opt-bed-type" class="form-select"></select>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label class="form-label" for="opt-mattress">Extra mattress (₹400/night)</label>
+                  <select id="opt-mattress" class="form-select">
+                    <option value="0">No mattress</option>
+                    <option value="1">1 extra mattress</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label class="form-label" for="opt-breakfast">Breakfast (₹120/person/day)</label>
+                  <select id="opt-breakfast" class="form-select"></select>
+                </div>
+              </div>
+
+              <div class="price-ledger" id="price-ledger" aria-live="polite">
+                <div class="ledger-row">
+                  <span id="ledger-room-label">Room</span>
+                  <strong id="ledger-room-val">₹0</strong>
+                </div>
+                <div class="ledger-row" id="ledger-mattress-row" hidden>
+                  <span id="ledger-mattress-label">Extra mattress</span>
+                  <strong id="ledger-mattress-val">₹0</strong>
+                </div>
+                <div class="ledger-row" id="ledger-breakfast-row" hidden>
+                  <span id="ledger-breakfast-label">Breakfast (tax included)</span>
+                  <strong id="ledger-breakfast-val">₹0</strong>
+                </div>
+                <div class="ledger-row">
+                  <span id="ledger-gst-label">GST on the stay</span>
+                  <strong id="ledger-gst-val">₹0</strong>
+                </div>
+                <div class="ledger-total">
+                  <span>Total to pay at the <span data-term="hotel">hotel</span></span>
+                  <span id="ledger-total-val">₹0</span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label class="form-label" for="guest-name">Your name (required)</label>
+                <input type="text" id="guest-name" class="form-input" placeholder="e.g. Rajesh Sharma" autocomplete="name">
+              </div>
+
+              <div class="form-row">
+                <label class="form-label" for="guest-arrival">Arrival time</label>
+                <select id="guest-arrival" class="form-select">
+                  <option value="around 12 PM">Around 12 PM (check-in)</option>
+                  <option value="around 3 PM">Around 3 PM</option>
+                  <option value="around 6 PM" selected>Around 6 PM</option>
+                  <option value="around 9 PM">Around 9 PM</option>
+                  <option value="late night (after 11 PM)">Late night (after 11 PM)</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <label class="form-label" for="guest-note">Note (optional)</label>
+                <textarea id="guest-note" class="form-textarea" placeholder="Ground floor room if free, early tea, etc."></textarea>
+              </div>
+
+              <p class="id-note">Please carry a valid photo ID for each adult. Do not send ID photos here.</p>
+
+              <div id="booking-form-error" class="error-msg" role="alert" hidden></div>
+
+              <button type="button" class="btn btn-primary" id="whatsapp-send-btn" style="width:100%;">
+                Ask for this room on WhatsApp
+              </button>
+
+              <a id="open-checkout-summary-link" href="summary.html" class="btn btn-secondary" style="width:100%;margin-top:8px;">
+                Review full summary page
+              </a>
+
+              <p class="request-note">
+                This is a request. Your room is booked only after we confirm on WhatsApp. Pay by UPI, card or cash at the <span data-term="hotel">hotel</span>.
+              </p>
+            </div>
+
+            <div id="wa-confirmation-state" class="wa-confirm-box" aria-live="polite" hidden>
+              <div class="wa-confirm-banner">
+                <strong style="color:var(--teal);display:block;margin-bottom:4px;">Request ready on WhatsApp</strong>
+                <span style="font-size:0.92rem;">Send the message below in WhatsApp. Your room is booked only after we confirm on WhatsApp.</span>
+              </div>
+              <pre id="wa-msg-preview" class="wa-msg-pre"></pre>
+              <div class="wa-confirm-actions">
+                <a id="wa-open-again-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">Open WhatsApp again</a>
+                <button type="button" id="wa-copy-msg-btn" class="btn btn-secondary" style="width:100%;">Copy message</button>
+                <button type="button" id="wa-edit-back-btn" class="link-btn" style="text-align:center;">Edit details</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. What every room has -->
+    <section id="facilities" class="section section-alt" aria-labelledby="facilities-heading">
+      <div class="container">
+        <h2 id="facilities-heading">What every room has <span class="example-tag">Example</span></h2>
+        <p class="section-intro">Plain comforts that work reliably after a journey.</p>
+
+        <div class="two-col-lists">
+          <div>
+            <h3>In every room</h3>
+            <ul class="line-list">
+              <li><span>Hot water</span><span style="color:var(--muted);">6 AM to 10 AM &amp; 6 PM to 9 PM</span></li>
+              <li><span>Clean sheets and towels</span><span style="color:var(--muted);">Freshly changed</span></li>
+              <li><span>Wi-Fi</span><span style="color:var(--muted);">Free in all rooms</span></li>
+              <li><span>TV</span><span style="color:var(--muted);">Cable channels</span></li>
+              <li><span>Drinking water</span><span style="color:var(--muted);">Refillable bottle</span></li>
+              <li><span>Power backup</span><span style="color:var(--muted);">Lights and fan</span></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>On request</h3>
+            <ul class="line-list">
+              <li><span>Extra mattress</span><span style="color:var(--muted);">₹400/night (Double &amp; Family)</span></li>
+              <li><span>Iron</span><span style="color:var(--muted);">Ask at reception</span></li>
+              <li><span>Early breakfast</span><span style="color:var(--muted);">₹120/person/day</span></li>
+              <li><span>Wake-up call</span><span style="color:var(--muted);">From reception</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Look around -->
+    <section id="gallery" class="section" aria-labelledby="gallery-heading">
+      <div class="container">
+        <h2 id="gallery-heading">Look around <span class="example-tag">Example</span></h2>
+        <p class="section-intro">Tap any photo to see it larger.</p>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <button type="button" class="gallery-btn" data-gallery-idx="0">
+            <div class="photo-wrap">
+              <span class="example-tag">Example</span>
+              <img src="images/room_double.webp" alt="Sample double AC room with white sheets and tiled floor" width="960" height="717" loading="lazy">
+            </div>
+            <span class="gallery-caption">Room</span>
+          </button>
+
+          <button type="button" class="gallery-btn" data-gallery-idx="1">
+            <div class="photo-wrap">
+              <span class="example-tag">Example</span>
+              <img src="images/bathroom.webp" alt="Clean tiled bathroom with Western toilet, washbasin, and geyser" width="960" height="717" loading="lazy">
+            </div>
+            <span class="gallery-caption">Bathroom</span>
+          </button>
+
+          <button type="button" class="gallery-btn" data-gallery-idx="2">
+            <div class="photo-wrap">
+              <span class="example-tag">Example</span>
+              <img src="images/reception.webp" alt="Simple wooden reception counter with room key rack behind" width="960" height="717" loading="lazy">
+            </div>
+            <span class="gallery-caption">Reception</span>
+          </button>
+
+          <button type="button" class="gallery-btn" data-gallery-idx="3">
+            <div class="photo-wrap">
+              <span class="example-tag">Example</span>
+              <img src="images/corridor.webp" alt="Well-lit corridor with clean tiled floor and numbered room doors" width="960" height="717" loading="lazy">
+            </div>
+            <span class="gallery-caption">Corridor</span>
+          </button>
+
+          <button type="button" class="gallery-btn" data-gallery-idx="4">
+            <div class="photo-wrap">
+              <span class="example-tag">Example</span>
+              <img src="images/dining.webp" alt="Tidy dining area with wooden tables and chairs in daylight" width="960" height="717" loading="lazy">
+            </div>
+            <span class="gallery-caption">Dining area</span>
+          </button>
+
+          <button type="button" class="gallery-btn" data-gallery-idx="5">
+            <div class="photo-wrap">
+              <span class="example-tag">Example</span>
+              <img src="images/outside.webp" alt="Modest three-storey hotel building exterior with entrance and parking" width="960" height="717" loading="lazy">
+            </div>
+            <span class="gallery-caption">Outside of the building</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. House rules -->
+    <section id="rules" class="section section-alt" aria-labelledby="rules-heading">
+      <div class="container">
+        <h2 id="rules-heading">House rules, told before you come</h2>
+        <p class="section-intro">No surprises at check-in.</p>
+
+        <ul class="line-list line-list-single" id="rules-list" style="max-width:820px;">
+          <!-- Rendered from SETTINGS.houseRules -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. How to reach -->
+    <section id="reach" class="section" aria-labelledby="reach-heading">
+      <div class="container">
+        <h2 id="reach-heading">How to reach</h2>
+        <div class="reach-grid">
+          <div>
+            <ul class="line-list line-list-single" style="margin-bottom:18px;">
+              <li><strong>From your station:</strong> About 10 minutes by auto or cab (sample time).</li>
+              <li><strong>From your bus stand:</strong> About 8 minutes on foot or 3 minutes by auto (sample time).</li>
+              <li><strong>By car:</strong> Turn at Sample Road; parking for cars and bikes is inside the gate.</li>
+            </ul>
+            <p style="font-weight:600;color:var(--teal);margin-bottom:18px;">
+              Coming late at night? Tell us, and reception will wait for you.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+              <a href="https://maps.google.com/?q=Plot+9+Sample+Road" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Get directions</a>
+              <a href="tel:+918454886933" class="btn btn-secondary">Call +91 84548 86933</a>
+            </div>
+          </div>
+
+          <div class="map-box">
+            <span class="example-tag" style="margin-bottom:8px;">Example</span>
+            <svg viewBox="0 0 460 280" role="img" aria-label="Simple sample map showing Plot 9 on Sample Road, 10 minutes from your station and 8 minutes from your bus stand">
+              <rect x="0" y="0" width="460" height="280" fill="#FAFDFC"></rect>
+              <!-- Roads -->
+              <path d="M20 210 L440 210" stroke="#C5D5D3" stroke-width="16" stroke-linecap="round"></path>
+              <path d="M230 30 L230 250" stroke="#C5D5D3" stroke-width="14" stroke-linecap="round"></path>
+              <path d="M230 120 L390 120" stroke="#E3EEEC" stroke-width="10" stroke-linecap="round"></path>
+              <!-- Station -->
+              <rect x="34" y="176" width="108" height="28" rx="3" fill="#FFFFFF" stroke="#12454B" stroke-width="1.5"></rect>
+              <text x="88" y="195" text-anchor="middle" font-family="Hind, sans-serif" font-size="12" font-weight="600" fill="#12454B">Your station</text>
+              <!-- Bus stand -->
+              <rect x="312" y="176" width="116" height="28" rx="3" fill="#FFFFFF" stroke="#12454B" stroke-width="1.5"></rect>
+              <text x="370" y="195" text-anchor="middle" font-family="Hind, sans-serif" font-size="12" font-weight="600" fill="#12454B">Your bus stand</text>
+              <!-- Sample Road label -->
+              <text x="230" y="242" text-anchor="middle" font-family="Hind, sans-serif" font-size="12" fill="#45595C">Sample Road</text>
+              <!-- Hotel Pin -->
+              <rect x="275" y="64" width="136" height="44" rx="3" fill="#B8462B"></rect>
+              <text x="343" y="84" text-anchor="middle" font-family="Hind, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" class="hotel-name-exact">Hotel Ovari</text>
+              <text x="343" y="100" text-anchor="middle" font-family="Hind, sans-serif" font-size="11" fill="#FFFFFF">Plot 9, Sample Road</text>
+              <circle cx="262" cy="120" r="6" fill="#B8462B"></circle>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Groups and long stays -->
+    <section id="groups" class="section section-alt" aria-labelledby="groups-heading">
+      <div class="container">
+        <h2 id="groups-heading">Groups and long stays</h2>
+        <p class="section-intro">Need several rooms together or staying for a week or more? Tell us which one fits.</p>
+
+        <div class="groups-grid">
+          <div class="group-option">
+            <h3>Wedding guests</h3>
+            <p>Rooms on the same floor so family members stay close together.</p>
+          </div>
+          <div class="group-option">
+            <h3>Office teams</h3>
+            <p>Quiet rooms, Wi-Fi, early breakfast and GST bills for your company.</p>
+          </div>
+          <div class="group-option">
+            <h3>Stays of 7 nights or more</h3>
+            <p>Simple weekly rate for work trips, medical visits or family stays.</p>
+          </div>
+        </div>
+
+        <div class="group-radio-row" role="group" aria-label="Choose group stay type">
+          <button type="button" class="group-chip" data-group-type="Wedding guests" aria-pressed="true">Wedding guests</button>
+          <button type="button" class="group-chip" data-group-type="Office team" aria-pressed="false">Office teams</button>
+          <button type="button" class="group-chip" data-group-type="Stay of 7 nights or more" aria-pressed="false">7 nights or more</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;max-width:760px;margin-bottom:16px;">
+          <div>
+            <label class="form-label" for="group-rooms-count">Rooms needed</label>
+            <select id="group-rooms-count" class="form-select">
+              <option value="1 to 2 rooms (7+ nights)">1 to 2 rooms (7+ nights)</option>
+              <option value="3 to 5 rooms" selected>3 to 5 rooms</option>
+              <option value="6 to 10 rooms">6 to 10 rooms</option>
+              <option value="11 to 18 rooms">11 to 18 rooms</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="group-dates-text">Approximate dates &amp; nights</label>
+            <input type="text" id="group-dates-text" class="form-input" placeholder="e.g. 14–16 Feb, 2 nights">
+          </div>
+          <div>
+            <label class="form-label" for="group-contact-name">Your name (optional)</label>
+            <input type="text" id="group-contact-name" class="form-input" placeholder="e.g. Anita Verma">
+          </div>
+        </div>
+
+        <a id="group-wa-btn" href="https://wa.me/918454886933?text=Hi%20Hotel%20Ovari%2C%20I%20want%20to%20ask%20for%20a%20group%20price%20for%3A%20Wedding%20guests%20(3%20to%205%20rooms)." target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Ask for a group price
+        </a>
+      </div>
+    </section>
+
+    <!-- 9. Questions -->
+    <section id="faq" class="section" aria-labelledby="faq-heading">
+      <div class="container">
+        <h2 id="faq-heading">Questions</h2>
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item" data-expanded="true">
+            <button type="button" class="faq-btn" aria-expanded="true" aria-controls="faq-a-1">
+              <span>Which ID do I need?</span>
+              <span aria-hidden="true">−</span>
+            </button>
+            <div id="faq-a-1" class="faq-answer">
+              Any valid government photo ID with address for each adult (Aadhaar, Passport, Driving Licence or Voter ID). PAN card is not accepted as address proof.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a-2">
+              <span>Can I check in early?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div id="faq-a-2" class="faq-answer" hidden>
+              Standard check-in is 12 PM. If a room is clean and free before 12 PM, we try to give it early—just ask us on WhatsApp a day before.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a-3">
+              <span>Do children pay?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div id="faq-a-3" class="faq-answer" hidden>
+              Children below 6 stay free without an extra mattress. Children aged 6 to 12 count as a guest; an extra mattress is ₹400 per night in Double and Family rooms.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a-4">
+              <span>Can unmarried couples stay?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div id="faq-a-4" class="faq-answer" hidden>
+              Yes, two adults with valid ID. Each <span data-term="hotel">hotel</span> sets its own rule here.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a-5">
+              <span>Is there a lift?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div id="faq-a-5" class="faq-answer" hidden>
+              No lift in this sample 3-floor building. Ground floor rooms can be requested in the booking note.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a-6">
+              <span>Is hot water available all day?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div id="faq-a-6" class="faq-answer" hidden>
+              Hot water runs from 6 AM to 10 AM and 6 PM to 9 PM. Tell reception if you need it outside those hours.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a-7">
+              <span>How do I cancel?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div id="faq-a-7" class="faq-answer" hidden>
+              Send a WhatsApp message to +91 84548 86933. Cancellation is free until 24 hours before check-in; after that, one night is charged.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guest Reviews & Testimonials (Example placeholders) -->
+    
+  </main>
+
+  <!-- 10. Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-name hotel-name-exact">Hotel Ovari</div>
+          <p>Small family <span data-term="hotel">hotel</span> · 18 rooms</p>
+          <p>Plot 9, Sample Road, your area</p>
+        </div>
+        <div>
+          <p><strong>Phone &amp; WhatsApp:</strong> <a href="tel:+918454886933">+91 84548 86933</a></p>
+          <p><strong>Reception:</strong> Open 24 hours (Check-in 12 PM, Check-out 11 AM)</p>
+          <p>Registration no. goes here</p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>Example website by <a href="https://yatharthayaenterprise.com" target="_blank" rel="noopener noreferrer">Yatharthaya Enterprises</a></span>
+        <span>No tracking, no cookies, no online payment.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Fixed Bottom Bar -->
+  <div class="mobile-bottom-bar" id="mobile-bottom-bar" role="region" aria-label="Quick contact and booking summary">
+    <div class="mobile-bar-actions" id="mobile-bar-default">
+      <a href="tel:+918454886933" class="btn btn-secondary btn-sm">Call</a>
+      <a href="https://wa.me/918454886933" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">WhatsApp</a>
+    </div>
+    <div class="mobile-bar-summary" id="mobile-bar-summary" hidden>
+      <div class="mobile-bar-summary-info">
+        <span id="mobile-bar-key-tag" aria-hidden="true"></span>
+        <div class="mobile-bar-summary-text">
+          <strong id="mobile-bar-room-name">Double, AC</strong><br>
+          <span id="mobile-bar-total">₹4,620 · 2 nights</span>
+        </div>
+      </div>
+      <a href="#booking-panel" class="btn btn-primary btn-sm" id="mobile-bar-go-btn">Book on WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- Room Detail Modal with Floor Plan -->
+  <div id="plan-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="plan-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span id="plan-modal-key-tag" aria-hidden="true"></span>
+          <h3 id="plan-modal-title" style="margin:0;">Room details &amp; floor plan</h3>
+        </div>
+        <button type="button" class="modal-close" id="plan-close-btn" aria-label="Close room details">Close ×</button>
+      </div>
+      <div class="plan-room-overview">
+        <div class="photo-wrap">
+          <span class="example-tag">Example</span>
+          <img id="plan-room-photo" src alt width="960" height="717">
+        </div>
+        <div>
+          <p id="plan-room-suits" style="font-weight:600;color:var(--teal);margin-bottom:8px;"></p>
+          <ul id="plan-room-specs" class="room-specs" style="margin-bottom:10px;"></ul>
+          <p id="plan-room-price" style="font-weight:700;color:var(--ink);margin:0;"></p>
+        </div>
+      </div>
+      <h4 style="margin:0 0 8px 0;color:var(--teal);font-size:1rem;">Floor plan from above</h4>
+      <div class="plan-svg-wrap" id="plan-svg-container"></div>
+      <p id="plan-sr-desc" style="font-size:0.95rem;color:var(--ink);margin-bottom:12px;"></p>
+      <div id="plan-mattress-toggle-wrap" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--line);">
+        <button type="button" class="btn btn-secondary btn-sm" id="plan-toggle-mattress-btn">Show extra mattress in plan</button>
+        <button type="button" class="btn btn-primary btn-sm" id="plan-choose-room-btn">Choose this room</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="lightbox-title" style="margin:0;">Photo</h3>
+        <button type="button" class="modal-close" id="lightbox-close-btn" aria-label="Close photo">Close ×</button>
+      </div>
+      <div class="photo-wrap">
+        <span class="example-tag">Example</span>
+        <img id="lightbox-img" src alt width="960" height="717" style="width:100%;aspect-ratio:4/3;object-fit:cover;">
+      </div>
+      <div class="lightbox-nav">
+        <button type="button" class="btn btn-secondary btn-sm" id="lightbox-prev-btn">← Previous</button>
+        <span id="lightbox-counter" style="font-size:0.92rem;color:var(--muted);">1 of 6</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="lightbox-next-btn">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       CLIENT SETTINGS BLOCK — Edit only this object to set up a new hotel/lodge
+       ========================================================================= */
+    const SETTINGS = {
+      name: "Hotel Ovari",
+      lodge: false, // Set to true to replace "hotel" with "lodge" in all text (except the name)
+      totalRooms: 18,
+      checkInTime: "12 PM",
+      checkOutTime: "11 AM",
+      receptionHours: "24 hours",
+      breakfastPrice: 120, // ₹ per person per day
+      extraMattressPrice: 400, // ₹ per night
+      childFreeMaxAge: 5, // Below 6 stay free without extra mattress
+      paymentNote: "UPI, card or cash at the hotel. No online payment on this website.",
+      cancellationRule: "Free until 24 hours before check-in. After that, one night is charged.",
+      phoneDisplay: "+91 84548 86933",
+      whatsappNumber: "918454886933",
+      address: "Plot 9, Sample Road, your area",
+      madeByName: "Yatharthaya Enterprises",
+      madeByUrl: "https://yatharthayaenterprise.com",
+
+      // check with your accountant
+      gstRule: function (nightlyPerRoomWithMattress) {
+        if (nightlyPerRoomWithMattress <= 1000) return 0;
+        if (nightlyPerRoomWithMattress <= 7500) return 0.05;
+        return 0.18;
+      },
+
+      rooms: [
+        {
+          code: "S",
+          name: "Standard, fan",
+          pricePerNight: 1200,
+          sleeps: 2,
+          bedLabel: "One double bed",
+          bedOptions: ["One double bed"],
+          sizeSqFt: 130,
+          cooling: "Ceiling fan",
+          extraMattressAllowed: false,
+          photo: "images/room_standard.webp",
+          alt: "Sample Standard fan room with one double bed, crisp white sheets, and ceiling fan"
+        },
+        {
+          code: "D",
+          name: "Double, AC",
+          pricePerNight: 1800,
+          sleeps: 2,
+          bedLabel: "One double or two single beds",
+          bedOptions: ["One double bed", "Two single beds"],
+          sizeSqFt: 170,
+          cooling: "AC",
+          extraMattressAllowed: true,
+          photo: "images/room_double.webp",
+          alt: "Sample Double AC room with split air conditioner, double bed, and tiled floor"
+        },
+        {
+          code: "F",
+          name: "Family, AC",
+          pricePerNight: 2800,
+          sleeps: 4,
+          bedLabel: "Two double beds",
+          bedOptions: ["Two double beds"],
+          sizeSqFt: 260,
+          cooling: "AC",
+          extraMattressAllowed: true,
+          photo: "images/room_family.webp",
+          alt: "Sample Family AC room with two double beds, AC, and spacious tiled floor"
+        }
+      ],
+
+      houseRules: [
+        "Valid photo ID with address is required for every adult at check-in.",
+        "Visitors are welcome in the reception area until 9 PM; outside guests cannot stay overnight.",
+        "Smoking is not allowed inside rooms or corridors.",
+        "Pets are not allowed on the property.",
+        "Outside food is allowed in rooms; please keep the room tidy.",
+        "Late-night arrivals are welcome. Just mention your arrival time on WhatsApp.",
+        "Cancellation: free until 24 hours before check-in. After that, one night is charged."
+      ]
+    };
+
+    /* =========================================================================
+       APPLICATION LOGIC
+       ========================================================================= */
+    (function () {
+      "use strict";
+
+      // Format Indian Rupees: ₹4,620
+      function formatINR(num) {
+        return "\u20B9" + Math.round(num).toLocaleString("en-IN");
+      }
+
+      // Replace "hotel" with "lodge" if SETTINGS.lodge is true (preserving SETTINGS.name)
+      function term(word) {
+        if (!SETTINGS.lodge) return word;
+        if (word === "Hotel") return "Lodge";
+        return "lodge";
+      }
+
+      function applyLodgeSetting() {
+        const word = SETTINGS.lodge ? "lodge" : "hotel";
+        document.querySelectorAll("[data-term='hotel']").forEach(function (el) {
+          el.textContent = word;
+        });
+        document.title = SETTINGS.lodge
+          ? "Hotel Ovari: Demo Lodge Website (Sample)"
+          : "Hotel Ovari: Demo Website (Sample)";
+        const topLink = document.getElementById("top-cta-link");
+        if (topLink) {
+          topLink.href = "https://wa.me/" + SETTINGS.whatsappNumber + "?text=" +
+            encodeURIComponent("Hi, I saw the sample " + word + " website and want one for my " + word + ".");
+        }
+        const toggleBtn = document.getElementById("lodge-toggle-btn");
+        if (toggleBtn) {
+          toggleBtn.setAttribute("aria-pressed", String(SETTINGS.lodge));
+          toggleBtn.textContent = SETTINGS.lodge ? "Preview as Hotel" : "Preview as Lodge";
+        }
+        const filterLink = document.querySelector('a[href*="rooms.html"]');
+        if (filterLink) {
+          filterLink.href = "rooms.html" + (SETTINGS.lodge ? "?lodge=1" : "");
+        }
+      }
+
+      if (new URLSearchParams(window.location.search).get("lodge") === "1") {
+        SETTINGS.lodge = true;
+      }
+
+      const lodgeBtn = document.getElementById("lodge-toggle-btn");
+      if (lodgeBtn) {
+        lodgeBtn.addEventListener("click", function () {
+          SETTINGS.lodge = !SETTINGS.lodge;
+          applyLodgeSetting();
+          renderRooms();
+        });
+      }
+
+      // Indian Standard Time (IST) date helpers (YYYY-MM-DD)
+      function getISTTodayParts() {
+        const now = new Date();
+        const fmt = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Kolkata",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        });
+        const str = fmt.format(now); // YYYY-MM-DD
+        const p = str.split("-").map(Number);
+        return { year: p[0], month: p[1] - 1, day: p[2], iso: str };
+      }
+
+      function toISO(year, month0, day) {
+        const m = String(month0 + 1).padStart(2, "0");
+        const d = String(day).padStart(2, "0");
+        return year + "-" + m + "-" + d;
+      }
+
+      function parseISO(iso) {
+        const p = iso.split("-").map(Number);
+        return { year: p[0], month: p[1] - 1, day: p[2] };
+      }
+
+      function addDaysISO(iso, days) {
+        const p = parseISO(iso);
+        const dt = new Date(Date.UTC(p.year, p.month, p.day + days));
+        return toISO(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate());
+      }
+
+      function diffDaysISO(startIso, endIso) {
+        const s = parseISO(startIso);
+        const e = parseISO(endIso);
+        const t1 = Date.UTC(s.year, s.month, s.day);
+        const t2 = Date.UTC(e.year, e.month, e.day);
+        return Math.round((t2 - t1) / 86400000);
+      }
+
+      function formatDisplayDate(iso) {
+        const p = parseISO(iso);
+        const dt = new Date(Date.UTC(p.year, p.month, p.day));
+        return new Intl.DateTimeFormat("en-IN", {
+          timeZone: "UTC",
+          weekday: "short",
+          day: "numeric",
+          month: "short"
+        }).format(dt);
+      }
+
+      const todayIST = getISTTodayParts();
+
+      // State
+      const state = {
+        checkIn: addDaysISO(todayIST.iso, 1),
+        checkOut: addDaysISO(todayIST.iso, 3), // 2 nights default
+        calMonthYear: null,
+        calPickingStep: "in", // "in" or "out"
+        adults: 2,
+        children6to12: 0,
+        childrenUnder6: 0,
+        selectedRoomCode: null, // null until visitor picks a room
+        roomCount: 1,
+        bedType: "One double bed",
+        extraMattress: 0,
+        breakfastPeople: 0,
+        planModalCode: "D",
+        planModalMattress: false,
+        galleryIndex: 0,
+        roomFilter: "all"
+      };
+
+      const initParts = parseISO(state.checkIn);
+      state.calMonthYear = { year: initParts.year, month: initParts.month };
+
+      // Key Tag SVG (used ONLY on room rows & booking summary)
+      function keyTagSVG(code) {
+        return '<svg class="key-tag-svg" viewBox="0 0 56 32" aria-hidden="true">' +
+          '<path d="M8 6 L46 6 L53 16 L46 26 L8 26 Q3 26 3 21 L3 11 Q3 6 8 6 Z" fill="#E3EEEC" stroke="#12454B" stroke-width="1.8"/>' +
+          '<circle cx="11" cy="16" r="2.8" fill="#FFFFFF" stroke="#12454B" stroke-width="1.5"/>' +
+          '<text x="31" y="21" text-anchor="middle" font-family="Hind, sans-serif" font-size="14" font-weight="700" fill="#12454B">' + code + '</text>' +
+          '</svg>';
+      }
+
+      // Render House Rules
+      function renderRules() {
+        const ul = document.getElementById("rules-list");
+        ul.innerHTML = SETTINGS.houseRules.map(function (rule) {
+          return "<li>" + rule + "</li>";
+        }).join("");
+      }
+
+      // Guest & Room Suggestion Logic
+      function getRequiredBeds() {
+        // Children below 6 stay free without an extra mattress
+        return state.adults + state.children6to12;
+      }
+
+      function getSuggestion() {
+        const req = getRequiredBeds();
+        const guestDesc = formatGuestSummary();
+
+        // Check single room fit (including 1 extra mattress for D or F)
+        if (req <= 2) {
+          return {
+            text: "For " + guestDesc + ": Double, AC (or Standard, fan for a budget stay).",
+            roomCode: "D",
+            count: 1,
+            mattress: 0
+          };
+        }
+        if (req === 3) {
+          return {
+            text: "For " + guestDesc + ": Double, AC with an extra mattress.",
+            roomCode: "D",
+            count: 1,
+            mattress: 1
+          };
+        }
+        if (req === 4) {
+          return {
+            text: "For " + guestDesc + ": Family, AC (or 2 Double, AC rooms).",
+            roomCode: "F",
+            count: 1,
+            mattress: 0
+          };
+        }
+        if (req === 5) {
+          return {
+            text: "For " + guestDesc + ": Family, AC with an extra mattress (or 2 Family, AC rooms).",
+            roomCode: "F",
+            count: 1,
+            mattress: 1
+          };
+        }
+        // > 5 guests: multiple rooms
+        const familyCount = Math.ceil(req / 4);
+        return {
+          text: "For " + guestDesc + ": " + familyCount + " Family, AC rooms fit everyone comfortably.",
+          roomCode: "F",
+          count: familyCount,
+          mattress: 0
+        };
+      }
+
+      function formatGuestSummary() {
+        const parts = [state.adults + (state.adults === 1 ? " adult" : " adults")];
+        if (state.children6to12 > 0) {
+          parts.push(state.children6to12 + (state.children6to12 === 1 ? " child (6 to 12)" : " children (6 to 12)"));
+        }
+        if (state.childrenUnder6 > 0) {
+          parts.push(state.childrenUnder6 + (state.childrenUnder6 === 1 ? " child (below 6)" : " children (below 6)"));
+        }
+        return parts.join(", ");
+      }
+
+      function getRoomSuitText(room) {
+        if (room.code === "S") return "Good for 1 or 2 adults (plus 1 child below 6)";
+        if (room.code === "D") return "Good for 2 adults, or 2 adults and 1 child with extra mattress";
+        return "Good for up to 4 adults, or a family with children";
+      }
+
+      function calculatePricing(room, nights, count, mattressPerRoom, breakfastPeople) {
+        const roomTotal = room.pricePerNight * count * nights;
+        const mattressTotal = (room.extraMattressAllowed ? mattressPerRoom : 0) * count * SETTINGS.extraMattressPrice * nights;
+        const breakfastTotal = breakfastPeople * SETTINGS.breakfastPrice * nights;
+        const perRoomNightly = room.pricePerNight + ((room.extraMattressAllowed ? mattressPerRoom : 0) * SETTINGS.extraMattressPrice);
+        const gstRate = SETTINGS.gstRule(perRoomNightly);
+        const gstTotal = Math.round(perRoomNightly * gstRate) * count * nights;
+        const grandTotal = roomTotal + mattressTotal + breakfastTotal + gstTotal;
+        return {
+          roomTotal: roomTotal,
+          mattressTotal: mattressTotal,
+          breakfastTotal: breakfastTotal,
+          gstRate: gstRate,
+          gstTotal: gstTotal,
+          grandTotal: grandTotal
+        };
+      }
+
+      // Render Rooms List
+      function renderRooms() {
+        const nights = Math.max(1, diffDaysISO(state.checkIn, state.checkOut));
+        const req = getRequiredBeds();
+        const activeCode = state.selectedRoomCode || "D";
+        const container = document.getElementById("rooms-list");
+
+        const suggestion = getSuggestion();
+        document.getElementById("suggestion-text").textContent = suggestion.text;
+
+        const filteredRooms = SETTINGS.rooms.filter(function (room) {
+          if (state.roomFilter === "ac") return room.cooling.indexOf("AC") !== -1;
+          if (state.roomFilter === "fan") return room.cooling.toLowerCase().indexOf("fan") !== -1;
+          if (state.roomFilter === "fits") {
+            const maxOneRoom = room.sleeps + (room.extraMattressAllowed ? 1 : 0);
+            return req <= maxOneRoom;
+          }
+          return true;
+        });
+
+        const countEl = document.getElementById("room-results-count");
+        if (countEl) {
+          countEl.textContent = "Showing " + filteredRooms.length + " of " + SETTINGS.rooms.length + " rooms";
+        }
+
+        if (filteredRooms.length === 0) {
+          container.innerHTML = '<div style="padding:24px 0;border-bottom:1px solid var(--line);">' +
+            '<p style="margin-bottom:12px;">No single room fits ' + req + ' guests. Choose <strong>All rooms</strong> to pick 2 or more rooms.</p>' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="reset-room-filter-btn">Show all rooms</button>' +
+            '</div>';
+          document.getElementById("reset-room-filter-btn").addEventListener("click", function () {
+            state.roomFilter = "all";
+            document.querySelectorAll(".room-filter-btn").forEach(function (b) {
+              b.setAttribute("aria-pressed", b.getAttribute("data-room-filter") === "all" ? "true" : "false");
+            });
+            renderRooms();
+          });
+          updateBookingPanel(activeCode);
+          return;
+        }
+
+        container.innerHTML = filteredRooms.map(function (room) {
+          const maxOneRoom = room.sleeps + (room.extraMattressAllowed ? 1 : 0);
+          const tooSmallOne = req > maxOneRoom;
+          const isSelected = state.selectedRoomCode === room.code;
+          const basePricing = calculatePricing(room, nights, 1, 0, 0);
+
+          let tooSmallHtml = "";
+          if (tooSmallOne) {
+            tooSmallHtml = '<div class="room-too-small">Sleeps ' + room.sleeps +
+              (room.extraMattressAllowed ? ' (up to 3 with extra mattress)' : '') +
+              '. You have ' + req + ' guests' + (state.childrenUnder6 > 0 ? ' (children below 6 stay free)' : '') +
+              ' &mdash; pick 2 or more rooms.</div>';
+          }
+
+          return '<article class="room-row ' + (isSelected ? 'is-selected' : '') + '" data-room-code="' + room.code + '">' +
+            '<div class="photo-wrap room-photo-box">' +
+              '<span class="example-tag">Example</span>' +
+              '<img src="' + room.photo + '" alt="' + room.alt + '" width="960" height="717" loading="lazy">' +
+            '</div>' +
+            '<div>' +
+              '<div class="room-head">' +
+                keyTagSVG(room.code) +
+                '<h3 style="margin:0;font-size:1.3rem;">' + room.name + '</h3>' +
+              '</div>' +
+              '<p class="room-suits">' + getRoomSuitText(room) + '</p>' +
+              '<ul class="room-specs">' +
+                '<li>' + room.bedLabel + '</li>' +
+                '<li>' + room.sizeSqFt + ' sq ft</li>' +
+                '<li>' + room.cooling + '</li>' +
+                '<li>Attached bathroom</li>' +
+                '<li>' + (room.extraMattressAllowed ? 'Extra mattress: &#8377;400/night' : 'No extra mattress') + '</li>' +
+              '</ul>' +
+              tooSmallHtml +
+              '<div class="room-price-row">' +
+                '<span class="room-nightly"><strong>' + formatINR(room.pricePerNight) + '</strong> / night + GST</span>' +
+                '<span class="room-total-stay">1 room, ' + nights + (nights === 1 ? ' night' : ' nights') + ' with GST: ' + formatINR(basePricing.grandTotal) + '</span>' +
+              '</div>' +
+              '<div class="room-row-actions">' +
+                '<button type="button" class="btn ' + (isSelected ? 'btn-primary' : 'btn-secondary') + ' btn-sm choose-room-btn" data-choose-room="' + room.code + '">' +
+                  (isSelected ? 'Selected' : 'Choose this room') +
+                '</button>' +
+                '<button type="button" class="link-btn open-plan-btn" data-plan-room="' + room.code + '">See the room plan</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join("");
+
+        // Attach room row listeners
+        container.querySelectorAll(".choose-room-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const code = btn.getAttribute("data-choose-room");
+            selectRoom(code, true);
+            const again = container.querySelector('[data-choose-room="' + code + '"]');
+            if (again) again.focus({ preventScroll: true });
+          });
+        });
+        container.querySelectorAll(".open-plan-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openPlanModal(btn.getAttribute("data-plan-room"), btn);
+          });
+        });
+
+        // Update booking panel even if no room explicitly picked yet (defaults to Double, AC for preview)
+        updateBookingPanel(activeCode);
+      }
+
+      function selectRoom(code, scrollToPanel) {
+        const room = SETTINGS.rooms.find(function (r) { return r.code === code; });
+        if (!room) return;
+        state.selectedRoomCode = code;
+        state.bedType = room.bedOptions[0];
+        if (!room.extraMattressAllowed) {
+          state.extraMattress = 0;
+        }
+        // Auto-adjust roomCount if 1 room is too small and user hasn't picked enough
+        const req = getRequiredBeds();
+        const maxWithOpt = room.sleeps + (room.extraMattressAllowed ? state.extraMattress : 0);
+        if (state.roomCount * maxWithOpt < req) {
+          state.roomCount = Math.min(6, Math.ceil(req / (room.sleeps + (room.extraMattressAllowed ? 1 : 0))));
+          if (state.roomCount * room.sleeps < req && room.extraMattressAllowed) state.extraMattress = 1;
+        }
+
+        renderRooms();
+        updateMobileBottomBar();
+
+        if (scrollToPanel && window.innerWidth < 1024) {
+          document.getElementById("booking-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      function updateBookingPanel(code) {
+        const room = SETTINGS.rooms.find(function (r) { return r.code === code; }) || SETTINGS.rooms[1];
+        const nights = Math.max(1, diffDaysISO(state.checkIn, state.checkOut));
+        const req = getRequiredBeds();
+
+        document.getElementById("summary-key-tag").innerHTML = keyTagSVG(room.code);
+        document.getElementById("booking-box-title").textContent = room.name;
+        document.getElementById("summary-dates-line").textContent =
+          nights + (nights === 1 ? " night" : " nights") + " \u00B7 " + formatGuestSummary();
+
+        // Room count select
+        const countSel = document.getElementById("opt-room-count");
+        countSel.value = String(state.roomCount);
+
+        // Bed type select
+        const bedSel = document.getElementById("opt-bed-type");
+        bedSel.innerHTML = room.bedOptions.map(function (b) {
+          return '<option value="' + b + '">' + b + '</option>';
+        }).join("");
+        if (room.bedOptions.indexOf(state.bedType) === -1) {
+          state.bedType = room.bedOptions[0];
+        }
+        bedSel.value = state.bedType;
+
+        // Extra mattress select
+        const matSel = document.getElementById("opt-mattress");
+        if (!room.extraMattressAllowed) {
+          state.extraMattress = 0;
+          matSel.value = "0";
+          matSel.disabled = true;
+        } else {
+          matSel.disabled = false;
+          matSel.value = String(state.extraMattress);
+        }
+
+        // Breakfast select
+        const totalPeople = state.adults + state.children6to12 + state.childrenUnder6;
+        const bfSel = document.getElementById("opt-breakfast");
+        let bfOpts = '<option value="0">No breakfast</option>';
+        for (let i = 1; i <= totalPeople; i++) {
+          bfOpts += '<option value="' + i + '">' + i + (i === 1 ? ' person' : ' people') + '</option>';
+        }
+        bfSel.innerHTML = bfOpts;
+        if (state.breakfastPeople > totalPeople) state.breakfastPeople = totalPeople;
+        bfSel.value = String(state.breakfastPeople);
+
+        // Check guest fit warning
+        const capacity = state.roomCount * (room.sleeps + (room.extraMattressAllowed ? state.extraMattress : 0));
+        const warnEl = document.getElementById("guest-mismatch-warn");
+        const sendBtn = document.getElementById("whatsapp-send-btn");
+        if (capacity < req) {
+          warnEl.textContent = "These rooms sleep " + capacity + ", but you have " + req +
+            " guests (excluding children below 6). Increase rooms, add an extra mattress, or pick a larger room.";
+          warnEl.hidden = false;
+          sendBtn.disabled = true;
+        } else {
+          warnEl.hidden = true;
+          sendBtn.disabled = false;
+        }
+
+        // Calculate prices
+        const p = calculatePricing(room, nights, state.roomCount, state.extraMattress, state.breakfastPeople);
+
+        // Subtle 200ms slide feedback
+        const ledger = document.getElementById("price-ledger");
+        ledger.classList.add("is-updating");
+        setTimeout(function () { ledger.classList.remove("is-updating"); }, 200);
+
+        document.getElementById("ledger-room-label").textContent =
+          formatINR(room.pricePerNight) + " \u00D7 " + state.roomCount +
+          (state.roomCount === 1 ? " room" : " rooms") + " \u00D7 " + nights +
+          (nights === 1 ? " night" : " nights");
+        document.getElementById("ledger-room-val").textContent = formatINR(p.roomTotal);
+
+        const matRow = document.getElementById("ledger-mattress-row");
+        if (p.mattressTotal > 0) {
+          matRow.hidden = false;
+          document.getElementById("ledger-mattress-label").textContent =
+            "Extra mattress \u00D7 " + (state.extraMattress * state.roomCount) + " \u00D7 " + nights +
+            (nights === 1 ? " night" : " nights");
+          document.getElementById("ledger-mattress-val").textContent = formatINR(p.mattressTotal);
+        } else {
+          matRow.hidden = true;
+        }
+
+        const bfRow = document.getElementById("ledger-breakfast-row");
+        if (p.breakfastTotal > 0) {
+          bfRow.hidden = false;
+          document.getElementById("ledger-breakfast-label").textContent =
+            "Breakfast \u00D7 " + state.breakfastPeople + " \u00D7 " + nights + " days (tax included)";
+          document.getElementById("ledger-breakfast-val").textContent = formatINR(p.breakfastTotal);
+        } else {
+          bfRow.hidden = true;
+        }
+
+        document.getElementById("ledger-gst-label").textContent =
+          "GST on the stay (" + Math.round(p.gstRate * 100) + "%)";
+        document.getElementById("ledger-gst-val").textContent = formatINR(p.gstTotal);
+        document.getElementById("ledger-total-val").textContent = formatINR(p.grandTotal);
+
+        const checkoutLink = document.getElementById("open-checkout-summary-link");
+        if (checkoutLink) {
+          const qp = new URLSearchParams({
+            room: room.code,
+            rooms: String(state.roomCount),
+            nights: String(nights),
+            adults: String(state.adults),
+            c612: String(state.children6to12),
+            mattress: state.extraMattress ? "1" : "0",
+            breakfast: String(state.breakfastPeople),
+            cu6: String(state.childrenUnder6),
+            bed: state.bedType,
+            in: state.checkIn
+          });
+          const fl = document.querySelector('a[href*="rooms.html"]');
+          if (fl) {
+            fl.href = "rooms.html?" + new URLSearchParams({
+              nights: String(nights), adults: String(state.adults), c612: String(state.children6to12),
+              cu6: String(state.childrenUnder6), in: state.checkIn
+            }) + (SETTINGS.lodge ? "&lodge=1" : "");
+          }
+          if (SETTINGS.lodge) qp.set("lodge", "1");
+          checkoutLink.href = "summary.html?" + qp.toString();
+        }
+
+        updateMobileBottomBar();
+      }
+
+      function updateMobileBottomBar() {
+        const defBar = document.getElementById("mobile-bar-default");
+        const sumBar = document.getElementById("mobile-bar-summary");
+        if (!state.selectedRoomCode) {
+          defBar.hidden = false;
+          sumBar.hidden = true;
+          return;
+        }
+        const room = SETTINGS.rooms.find(function (r) { return r.code === state.selectedRoomCode; });
+        const nights = Math.max(1, diffDaysISO(state.checkIn, state.checkOut));
+        const p = calculatePricing(room, nights, state.roomCount, state.extraMattress, state.breakfastPeople);
+
+        defBar.hidden = true;
+        sumBar.hidden = false;
+        document.getElementById("mobile-bar-key-tag").innerHTML = keyTagSVG(room.code);
+        document.getElementById("mobile-bar-room-name").textContent = state.roomCount + " \u00D7 " + room.name;
+        document.getElementById("mobile-bar-total").textContent =
+          formatINR(p.grandTotal) + " \u00B7 " + nights + (nights === 1 ? " night" : " nights");
+      }
+
+      // Calendar Rendering & Keyboard Support
+      function renderCalendar() {
+        const y = state.calMonthYear.year;
+        const m = state.calMonthYear.month;
+        const monthName = new Intl.DateTimeFormat("en-IN", { month: "long", year: "numeric" }).format(new Date(y, m, 1));
+        document.getElementById("cal-month-title").textContent = monthName;
+
+        // Disable prev month if already at current month in IST
+        const prevBtn = document.getElementById("cal-prev-month");
+        prevBtn.disabled = (y === todayIST.year && m <= todayIST.month) || (y < todayIST.year);
+
+        const firstWeekday = new Date(y, m, 1).getDay();
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        const grid = document.getElementById("cal-days");
+        grid.innerHTML = "";
+
+        for (let i = 0; i < firstWeekday; i++) {
+          const empty = document.createElement("span");
+          grid.appendChild(empty);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = toISO(y, m, d);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cal-day";
+          btn.textContent = String(d);
+          btn.setAttribute("data-iso", iso);
+          btn.setAttribute("aria-label", formatDisplayDate(iso));
+
+          const isPast = iso < todayIST.iso;
+          if (isPast) {
+            btn.disabled = true;
+            btn.setAttribute("aria-disabled", "true");
+          }
+
+          if (iso === state.checkIn) {
+            btn.classList.add("selected-start");
+            btn.setAttribute("aria-pressed", "true");
+          } else if (iso === state.checkOut) {
+            btn.classList.add("selected-end");
+            btn.setAttribute("aria-pressed", "true");
+          } else if (iso > state.checkIn && iso < state.checkOut) {
+            btn.classList.add("in-range");
+          }
+
+          btn.addEventListener("click", function () {
+            handleCalendarDayClick(iso);
+          });
+
+          grid.appendChild(btn);
+        }
+
+        document.getElementById("cal-hint").textContent = state.calPickingStep === "in"
+          ? "Tap a check-in date."
+          : "Now tap a check-out date (after " + formatDisplayDate(state.checkIn) + ", max 30 nights).";
+      }
+
+      function handleCalendarDayClick(iso) {
+        const errEl = document.getElementById("picker-error");
+        errEl.hidden = true;
+
+        if (iso < todayIST.iso) {
+          errEl.textContent = "Past dates cannot be picked.";
+          errEl.hidden = false;
+          return;
+        }
+
+        if (state.calPickingStep === "in") {
+          state.checkIn = iso;
+          if (state.checkOut <= state.checkIn) {
+            state.checkOut = addDaysISO(state.checkIn, 1);
+          }
+          state.calPickingStep = "out";
+          updateDateDisplay();
+          renderCalendar();
+          renderRooms();
+          const picked = document.querySelector('.cal-day[data-iso="' + iso + '"]');
+          if (picked) picked.focus({ preventScroll: true });
+        } else {
+          if (iso <= state.checkIn) {
+            errEl.textContent = "Check-out must be after check-in. Pick a later date or tap check-in to restart.";
+            errEl.hidden = false;
+            return;
+          }
+          const nights = diffDaysISO(state.checkIn, iso);
+          if (nights > 30) {
+            errEl.textContent = "Longest stay is 30 nights. For longer stays, see Groups and long stays below.";
+            errEl.hidden = false;
+            return;
+          }
+          state.checkOut = iso;
+          state.calPickingStep = "in";
+          updateDateDisplay();
+          renderCalendar();
+          renderRooms();
+          closeCalendar();
+          document.getElementById("btn-open-cal-out").focus({ preventScroll: true });
+        }
+      }
+
+      function updateDateDisplay() {
+        document.getElementById("val-checkin").textContent = formatDisplayDate(state.checkIn);
+        document.getElementById("val-checkout").textContent = formatDisplayDate(state.checkOut);
+        const nights = diffDaysISO(state.checkIn, state.checkOut);
+        document.getElementById("nights-display").textContent = nights + (nights === 1 ? " night" : " nights");
+      }
+
+      function openCalendar(step) {
+        state.calPickingStep = step || "in";
+        const shown = parseISO(state.calPickingStep === "out" ? state.checkOut : state.checkIn);
+        state.calMonthYear = { year: shown.year, month: shown.month };
+        const panel = document.getElementById("calendar-panel");
+        panel.hidden = false;
+        document.getElementById("btn-open-cal-in").setAttribute("aria-expanded", "true");
+        document.getElementById("btn-open-cal-out").setAttribute("aria-expanded", "true");
+        renderCalendar();
+        const firstEnabled = panel.querySelector(state.calPickingStep === "out" ? ".selected-end" : ".selected-start") || panel.querySelector(".cal-day:not(:disabled)");
+        if (firstEnabled) firstEnabled.focus();
+      }
+
+      function closeCalendar() {
+        const panel = document.getElementById("calendar-panel");
+        panel.hidden = true;
+        document.getElementById("btn-open-cal-in").setAttribute("aria-expanded", "false");
+        document.getElementById("btn-open-cal-out").setAttribute("aria-expanded", "false");
+      }
+
+      // Room Plan Modal
+      let lastFocusBeforeModal = null;
+
+      function renderPlanSVG(code, showMattress) {
+        const container = document.getElementById("plan-svg-container");
+        const desc = document.getElementById("plan-sr-desc");
+        const toggleBtn = document.getElementById("plan-toggle-mattress-btn");
+        const room = SETTINGS.rooms.find(function (r) { return r.code === code; });
+
+        toggleBtn.hidden = !room.extraMattressAllowed;
+        toggleBtn.textContent = showMattress ? "Remove extra mattress from plan" : "Show extra mattress in plan";
+
+        let bedsSvg = "";
+        let textDesc = "";
+
+        if (code === "S") {
+          bedsSvg = '<rect x="110" y="34" width="120" height="105" rx="3" fill="#E3EEEC" stroke="#12454B" stroke-width="2"/>' +
+            '<rect x="122" y="42" width="42" height="22" rx="2" fill="#FFFFFF" stroke="#12454B" stroke-width="1.5"/>' +
+            '<rect x="176" y="42" width="42" height="22" rx="2" fill="#FFFFFF" stroke="#12454B" stroke-width="1.5"/>' +
+            '<text x="170" y="102" text-anchor="middle" font-family="Hind, sans-serif" font-size="13" fill="#12454B">Double bed</text>';
+          textDesc = "Simple top-down plan of Standard, fan room (130 sq ft): one double bed in the centre, window on top wall, cupboard on left, attached bathroom at bottom left.";
+        } else if (code === "D") {
+          bedsSvg = '<rect x="105" y="34" width="120" height="108" rx="3" fill="#E3EEEC" stroke="#12454B" stroke-width="2"/>' +
+            '<rect x="117" y="42" width="42" height="22" rx="2" fill="#FFFFFF" stroke="#12454B" stroke-width="1.5"/>' +
+            '<rect x="171" y="42" width="42" height="22" rx="2" fill="#FFFFFF" stroke="#12454B" stroke-width="1.5"/>' +
+            '<text x="165" y="104" text-anchor="middle" font-family="Hind, sans-serif" font-size="13" fill="#12454B">Double / 2 single beds</text>' +
+            '<g class="plan-mattress-group ' + (showMattress ? '' : 'is-hidden') + '">' +
+              '<rect x="242" y="46" width="58" height="92" rx="3" fill="#FDF2EE" stroke="#B8462B" stroke-width="2"/>' +
+              '<text x="271" y="96" text-anchor="middle" font-family="Hind, sans-serif" font-size="11" font-weight="700" fill="#B8462B">Mattress</text>' +
+            '</g>';
+          textDesc = "Simple top-down plan of Double, AC room (170 sq ft): double bed or two single beds, window on top wall, cupboard on left, attached bathroom at bottom left" +
+            (showMattress ? ", and one extra mattress placed along the right wall." : ".");
+        } else {
+          bedsSvg = '<rect x="92" y="34" width="96" height="105" rx="3" fill="#E3EEEC" stroke="#12454B" stroke-width="2"/>' +
+            '<text x="140" y="95" text-anchor="middle" font-family="Hind, sans-serif" font-size="12" fill="#12454B">Double bed 1</text>' +
+            '<rect x="200" y="34" width="96" height="105" rx="3" fill="#E3EEEC" stroke="#12454B" stroke-width="2"/>' +
+            '<text x="248" y="95" text-anchor="middle" font-family="Hind, sans-serif" font-size="12" fill="#12454B">Double bed 2</text>' +
+            '<g class="plan-mattress-group ' + (showMattress ? '' : 'is-hidden') + '">' +
+              '<rect x="198" y="156" width="98" height="54" rx="3" fill="#FDF2EE" stroke="#B8462B" stroke-width="2"/>' +
+              '<text x="247" y="187" text-anchor="middle" font-family="Hind, sans-serif" font-size="11" font-weight="700" fill="#B8462B">Extra mattress</text>' +
+            '</g>';
+          textDesc = "Simple top-down plan of Family, AC room (260 sq ft): two double beds side by side, window on top wall, cupboard on left, attached bathroom at bottom left" +
+            (showMattress ? ", and one extra mattress in the open floor space." : ".");
+        }
+
+        container.innerHTML = '<svg viewBox="0 0 340 240" role="img" aria-label="' + textDesc + '">' +
+          '<rect x="12" y="16" width="316" height="208" fill="#FFFFFF" stroke="#12454B" stroke-width="3"/>' +
+          '<!-- Window -->' +
+          '<line x1="130" y1="16" x2="210" y2="16" stroke="#B8462B" stroke-width="5"/>' +
+          '<text x="170" y="11" text-anchor="middle" font-family="Hind, sans-serif" font-size="10" fill="#45595C">Window</text>' +
+          '<!-- Cupboard -->' +
+          '<rect x="18" y="36" width="34" height="68" fill="#E3EEEC" stroke="#12454B" stroke-width="1.5"/>' +
+          '<text x="35" y="74" text-anchor="middle" font-family="Hind, sans-serif" font-size="9" fill="#12454B" transform="rotate(-90 35 74)">Cupboard</text>' +
+          '<!-- Bathroom -->' +
+          '<rect x="12" y="154" width="98" height="70" fill="#F4F9F8" stroke="#12454B" stroke-width="2"/>' +
+          '<text x="61" y="194" text-anchor="middle" font-family="Hind, sans-serif" font-size="12" fill="#12454B">Bathroom</text>' +
+          '<!-- Door -->' +
+          '<line x1="135" y1="224" x2="175" y2="224" stroke="#FFFFFF" stroke-width="5"/>' +
+          '<path d="M135 224 Q135 190 175 190" fill="none" stroke="#45595C" stroke-width="1.2" stroke-dasharray="3 3"/>' +
+          '<text x="155" y="236" text-anchor="middle" font-family="Hind, sans-serif" font-size="10" fill="#45595C">Door</text>' +
+          bedsSvg +
+        '</svg>';
+
+        desc.textContent = textDesc;
+      }
+
+      function openPlanModal(code, triggerEl) {
+        lastFocusBeforeModal = triggerEl;
+        state.planModalCode = code;
+        state.planModalMattress = (state.selectedRoomCode === code && state.extraMattress > 0);
+        const room = SETTINGS.rooms.find(function (r) { return r.code === code; });
+        const nights = Math.max(1, diffDaysISO(state.checkIn, state.checkOut));
+        const basePricing = calculatePricing(room, nights, 1, 0, 0);
+
+        document.getElementById("plan-modal-key-tag").innerHTML = keyTagSVG(room.code);
+        document.getElementById("plan-modal-title").textContent = room.name;
+        const photoEl = document.getElementById("plan-room-photo");
+        photoEl.src = room.photo;
+        photoEl.alt = room.alt;
+        document.getElementById("plan-room-suits").textContent = getRoomSuitText(room);
+        document.getElementById("plan-room-specs").innerHTML =
+          "<li>" + room.bedLabel + "</li>" +
+          "<li>" + room.sizeSqFt + " sq ft</li>" +
+          "<li>" + room.cooling + "</li>" +
+          "<li>Attached bathroom</li>" +
+          "<li>" + (room.extraMattressAllowed ? "Extra mattress: &#8377;400/night" : "No extra mattress") + "</li>";
+        document.getElementById("plan-room-price").textContent =
+          formatINR(room.pricePerNight) + " / night + GST (" + formatINR(basePricing.grandTotal) + " for " + nights + (nights === 1 ? " night)" : " nights)");
+
+        renderPlanSVG(code, state.planModalMattress);
+        const modal = document.getElementById("plan-modal");
+        modal.hidden = false;
+        document.getElementById("plan-close-btn").focus();
+      }
+
+      function closePlanModal() {
+        document.getElementById("plan-modal").hidden = true;
+        if (lastFocusBeforeModal) lastFocusBeforeModal.focus();
+      }
+
+      // Gallery Lightbox
+      const GALLERY_ITEMS = [
+        { src: "images/room_double.webp", title: "Room", alt: "Sample double AC room with white sheets and tiled floor" },
+        { src: "images/bathroom.webp", title: "Bathroom", alt: "Clean tiled bathroom with Western toilet, washbasin, and geyser" },
+        { src: "images/reception.webp", title: "Reception", alt: "Simple wooden reception counter with room key rack behind" },
+        { src: "images/corridor.webp", title: "Corridor", alt: "Well-lit corridor with clean tiled floor and numbered room doors" },
+        { src: "images/dining.webp", title: "Dining area", alt: "Tidy dining area with wooden tables and chairs in daylight" },
+        { src: "images/outside.webp", title: "Outside of the building", alt: "Modest three-storey hotel building exterior with entrance and parking" }
+      ];
+
+      function renderLightbox() {
+        const item = GALLERY_ITEMS[state.galleryIndex];
+        document.getElementById("lightbox-title").textContent = item.title;
+        const img = document.getElementById("lightbox-img");
+        img.src = item.src;
+        img.alt = item.alt;
+        document.getElementById("lightbox-counter").textContent = (state.galleryIndex + 1) + " of " + GALLERY_ITEMS.length;
+      }
+
+      function openLightbox(idx, triggerEl) {
+        lastFocusBeforeModal = triggerEl;
+        state.galleryIndex = idx;
+        renderLightbox();
+        document.getElementById("lightbox-modal").hidden = false;
+        document.getElementById("lightbox-close-btn").focus();
+      }
+
+      function closeLightbox() {
+        document.getElementById("lightbox-modal").hidden = true;
+        if (lastFocusBeforeModal) lastFocusBeforeModal.focus();
+      }
+
+      // WhatsApp Booking Message Builder
+      function buildWhatsAppMessage() {
+        const activeCode = state.selectedRoomCode || "D";
+        const room = SETTINGS.rooms.find(function (r) { return r.code === activeCode; });
+        const nights = Math.max(1, diffDaysISO(state.checkIn, state.checkOut));
+        const p = calculatePricing(room, nights, state.roomCount, state.extraMattress, state.breakfastPeople);
+        const arrival = document.getElementById("guest-arrival").value;
+        const name = document.getElementById("guest-name").value.trim();
+        const note = document.getElementById("guest-note").value.trim();
+
+        const mattressPart = (room.extraMattressAllowed && state.extraMattress > 0)
+          ? ", " + (state.extraMattress * state.roomCount) + " extra mattress"
+          : "";
+
+        const breakfastPart = state.breakfastPeople > 0
+          ? state.breakfastPeople + (state.breakfastPeople === 1 ? " person" : " people") + " (" + nights + " days)"
+          : "no";
+
+        const lines = [
+          "[Test booking from the sample " + term("hotel") + " website]",
+          "Hi " + SETTINGS.name + "! I want to book:",
+          "Check-in: " + formatDisplayDate(state.checkIn) + ", " + arrival,
+          "Check-out: " + formatDisplayDate(state.checkOut) + " (" + nights + (nights === 1 ? " night)" : " nights)"),
+          "Guests: " + formatGuestSummary(),
+          "Room: " + state.roomCount + " x " + room.name + ", " + state.bedType.toLowerCase() + mattressPart,
+          "Breakfast: " + breakfastPart,
+          "Estimated total with GST: " + formatINR(p.grandTotal),
+          "Name: " + name
+        ];
+        if (note) {
+          lines.push("Note: " + note);
+        }
+        lines.push("Please confirm if the room is free.");
+        return lines.join("\n");
+      }
+
+      // Wire Up Event Listeners
+      function initEvents() {
+        // Calendar open/close/nav
+        document.getElementById("btn-open-cal-in").addEventListener("click", function () {
+          openCalendar("in");
+        });
+        document.getElementById("btn-open-cal-out").addEventListener("click", function () {
+          openCalendar("out");
+        });
+        document.getElementById("cal-close-btn").addEventListener("click", closeCalendar);
+        document.getElementById("cal-prev-month").addEventListener("click", function () {
+          state.calMonthYear.month -= 1;
+          if (state.calMonthYear.month < 0) {
+            state.calMonthYear.month = 11;
+            state.calMonthYear.year -= 1;
+          }
+          renderCalendar();
+        });
+        document.getElementById("cal-next-month").addEventListener("click", function () {
+          state.calMonthYear.month += 1;
+          if (state.calMonthYear.month > 11) {
+            state.calMonthYear.month = 0;
+            state.calMonthYear.year += 1;
+          }
+          renderCalendar();
+        });
+
+        // Guest steppers
+        function syncGuestUI() {
+          document.getElementById("adults-val").textContent = String(state.adults);
+          document.getElementById("c612-val").textContent = String(state.children6to12);
+          document.getElementById("cu6-val").textContent = String(state.childrenUnder6);
+
+          document.getElementById("adults-dec").disabled = state.adults <= 1;
+          document.getElementById("adults-inc").disabled = state.adults >= 12;
+
+          const totalChildren = state.children6to12 + state.childrenUnder6;
+          document.getElementById("c612-dec").disabled = state.children6to12 <= 0;
+          document.getElementById("c612-inc").disabled = totalChildren >= 6;
+          document.getElementById("cu6-dec").disabled = state.childrenUnder6 <= 0;
+          document.getElementById("cu6-inc").disabled = totalChildren >= 6;
+
+          renderRooms();
+        }
+
+        document.getElementById("adults-dec").addEventListener("click", function () {
+          if (state.adults > 1) { state.adults--; syncGuestUI(); }
+        });
+        document.getElementById("adults-inc").addEventListener("click", function () {
+          if (state.adults < 12) { state.adults++; syncGuestUI(); }
+        });
+        document.getElementById("c612-dec").addEventListener("click", function () {
+          if (state.children6to12 > 0) { state.children6to12--; syncGuestUI(); }
+        });
+        document.getElementById("c612-inc").addEventListener("click", function () {
+          if (state.children6to12 + state.childrenUnder6 < 6) { state.children6to12++; syncGuestUI(); }
+        });
+        document.getElementById("cu6-dec").addEventListener("click", function () {
+          if (state.childrenUnder6 > 0) { state.childrenUnder6--; syncGuestUI(); }
+        });
+        document.getElementById("cu6-inc").addEventListener("click", function () {
+          if (state.children6to12 + state.childrenUnder6 < 6) { state.childrenUnder6++; syncGuestUI(); }
+        });
+
+        // Suggestion button
+        document.getElementById("apply-suggestion-btn").addEventListener("click", function () {
+          const s = getSuggestion();
+          state.roomCount = s.count;
+          state.extraMattress = s.mattress;
+          selectRoom(s.roomCode, false);
+        });
+
+        // Room filter buttons
+        document.querySelectorAll(".room-filter-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            document.querySelectorAll(".room-filter-btn").forEach(function (b) {
+              b.setAttribute("aria-pressed", "false");
+            });
+            btn.setAttribute("aria-pressed", "true");
+            state.roomFilter = btn.getAttribute("data-room-filter");
+            renderRooms();
+          });
+        });
+
+        // Booking options
+        document.getElementById("opt-room-count").addEventListener("change", function (e) {
+          state.roomCount = Number(e.target.value);
+          if (!state.selectedRoomCode) state.selectedRoomCode = "D";
+          renderRooms();
+        });
+        document.getElementById("opt-bed-type").addEventListener("change", function (e) {
+          state.bedType = e.target.value;
+        });
+        document.getElementById("opt-mattress").addEventListener("change", function (e) {
+          state.extraMattress = Number(e.target.value);
+          if (!state.selectedRoomCode) state.selectedRoomCode = "D";
+          updateBookingPanel(state.selectedRoomCode);
+        });
+        document.getElementById("opt-breakfast").addEventListener("change", function (e) {
+          state.breakfastPeople = Number(e.target.value);
+          if (!state.selectedRoomCode) state.selectedRoomCode = "D";
+          updateBookingPanel(state.selectedRoomCode);
+        });
+
+        // Send on WhatsApp & show confirmation state
+        document.getElementById("whatsapp-send-btn").addEventListener("click", function () {
+          const nameInput = document.getElementById("guest-name");
+          const errEl = document.getElementById("booking-form-error");
+          errEl.hidden = true;
+
+          if (!nameInput.value.trim()) {
+            errEl.textContent = "Please enter your name before sending the booking request.";
+            errEl.hidden = false;
+            nameInput.focus();
+            return;
+          }
+
+          if (!state.selectedRoomCode) {
+            state.selectedRoomCode = "D";
+            renderRooms();
+          }
+
+          const msg = buildWhatsAppMessage();
+          const url = "https://wa.me/" + SETTINGS.whatsappNumber + "?text=" + encodeURIComponent(msg);
+
+          document.getElementById("wa-msg-preview").textContent = msg;
+          document.getElementById("wa-open-again-link").href = url;
+          document.getElementById("booking-form-body").hidden = true;
+          document.getElementById("wa-confirmation-state").hidden = false;
+          document.getElementById("wa-copy-msg-btn").textContent = "Copy message";
+
+          window.open(url, "_blank", "noopener,noreferrer");
+        });
+
+        document.getElementById("wa-copy-msg-btn").addEventListener("click", function () {
+          const btn = this;
+          const text = document.getElementById("wa-msg-preview").textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              btn.textContent = "Copied";
+            });
+          } else {
+            btn.textContent = "Select text above to copy";
+          }
+        });
+
+        document.getElementById("wa-edit-back-btn").addEventListener("click", function () {
+          document.getElementById("wa-confirmation-state").hidden = true;
+          document.getElementById("booking-form-body").hidden = false;
+          document.getElementById("guest-name").focus();
+        });
+
+        // Mobile Menu
+        const menuPanel = document.getElementById("mobile-menu");
+        const menuOpenBtn = document.getElementById("menu-open-btn");
+        const menuCloseBtn = document.getElementById("menu-close-btn");
+
+        function closeMobileMenu() {
+          menuPanel.hidden = true;
+          menuOpenBtn.setAttribute("aria-expanded", "false");
+          menuOpenBtn.focus();
+        }
+
+        menuOpenBtn.addEventListener("click", function () {
+          menuPanel.hidden = false;
+          menuOpenBtn.setAttribute("aria-expanded", "true");
+          menuCloseBtn.focus();
+        });
+        menuCloseBtn.addEventListener("click", closeMobileMenu);
+        menuPanel.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            menuPanel.hidden = true;
+            menuOpenBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+
+        // Plan Modal
+        document.getElementById("plan-close-btn").addEventListener("click", closePlanModal);
+        document.getElementById("plan-toggle-mattress-btn").addEventListener("click", function () {
+          state.planModalMattress = !state.planModalMattress;
+          renderPlanSVG(state.planModalCode, state.planModalMattress);
+        });
+        document.getElementById("plan-choose-room-btn").addEventListener("click", function () {
+          const code = state.planModalCode;
+          if (state.planModalMattress) {
+            state.extraMattress = 1;
+          }
+          closePlanModal();
+          selectRoom(code, true);
+        });
+        document.getElementById("plan-modal").addEventListener("click", function (e) {
+          if (e.target === this) closePlanModal();
+        });
+
+        // Gallery Lightbox
+        document.querySelectorAll(".gallery-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openLightbox(Number(btn.getAttribute("data-gallery-idx")), btn);
+          });
+        });
+        document.getElementById("lightbox-close-btn").addEventListener("click", closeLightbox);
+        document.getElementById("lightbox-prev-btn").addEventListener("click", function () {
+          state.galleryIndex = (state.galleryIndex - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
+          renderLightbox();
+        });
+        document.getElementById("lightbox-next-btn").addEventListener("click", function () {
+          state.galleryIndex = (state.galleryIndex + 1) % GALLERY_ITEMS.length;
+          renderLightbox();
+        });
+        document.getElementById("lightbox-modal").addEventListener("click", function (e) {
+          if (e.target === this) closeLightbox();
+        });
+
+        // Keep the Tab key inside an open window
+        document.addEventListener("keydown", function (e) {
+          if (e.key !== "Tab") return;
+          const box = ["plan-modal", "lightbox-modal", "mobile-menu"].map(function (id) { return document.getElementById(id); })
+            .find(function (el) { return el && !el.hidden; });
+          if (!box) return;
+          const list = Array.from(box.querySelectorAll("a[href], button:not([disabled])")).filter(function (el) { return el.offsetParent !== null || el.getClientRects().length; });
+          if (!list.length) return;
+          const first = list[0], last = list[list.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        });
+
+        // Keyboard handler for menus, lightbox & modals
+        document.addEventListener("keydown", function (e) {
+          const lightbox = document.getElementById("lightbox-modal");
+          if (e.key === "Escape") {
+            if (!menuPanel.hidden) closeMobileMenu();
+            if (!document.getElementById("plan-modal").hidden) closePlanModal();
+            if (!lightbox.hidden) closeLightbox();
+            if (!document.getElementById("calendar-panel").hidden) closeCalendar();
+          } else if (!lightbox.hidden) {
+            if (e.key === "ArrowLeft") {
+              state.galleryIndex = (state.galleryIndex - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
+              renderLightbox();
+            } else if (e.key === "ArrowRight") {
+              state.galleryIndex = (state.galleryIndex + 1) % GALLERY_ITEMS.length;
+              renderLightbox();
+            }
+          }
+        });
+
+        // Group stay inquiry form
+        function updateGroupWhatsAppLink() {
+          const activeChip = document.querySelector(".group-chip[aria-pressed='true']");
+          const type = activeChip ? activeChip.getAttribute("data-group-type") : "Wedding guests";
+          const roomsNeeded = document.getElementById("group-rooms-count").value;
+          const datesText = document.getElementById("group-dates-text").value.trim();
+          const contactName = document.getElementById("group-contact-name").value.trim();
+
+          const lines = [
+            "[Test enquiry from the sample " + term("hotel") + " website]",
+            "Hi " + SETTINGS.name + "! I want to ask for a group price:",
+            "Type: " + type,
+            "Rooms needed: " + roomsNeeded
+          ];
+          if (datesText) lines.push("Dates: " + datesText);
+          if (contactName) lines.push("Name: " + contactName);
+
+          document.getElementById("group-wa-btn").href =
+            "https://wa.me/" + SETTINGS.whatsappNumber + "?text=" + encodeURIComponent(lines.join("\n"));
+        }
+
+        document.querySelectorAll(".group-chip").forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            document.querySelectorAll(".group-chip").forEach(function (c) {
+              c.setAttribute("aria-pressed", "false");
+            });
+            chip.setAttribute("aria-pressed", "true");
+            updateGroupWhatsAppLink();
+          });
+        });
+        document.getElementById("group-rooms-count").addEventListener("change", updateGroupWhatsAppLink);
+        document.getElementById("group-dates-text").addEventListener("input", updateGroupWhatsAppLink);
+        document.getElementById("group-contact-name").addEventListener("input", updateGroupWhatsAppLink);
+        updateGroupWhatsAppLink();
+
+        // FAQ Accordion
+        document.querySelectorAll(".faq-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const expanded = btn.getAttribute("aria-expanded") === "true";
+            const ans = document.getElementById(btn.getAttribute("aria-controls"));
+            const item = btn.closest(".faq-item");
+            btn.setAttribute("aria-expanded", String(!expanded));
+            btn.lastElementChild.textContent = expanded ? "+" : "\u2212";
+            ans.hidden = expanded;
+            if (item) item.setAttribute("data-expanded", String(!expanded));
+          });
+        });
+
+        // Active Section Highlighting
+        if ("IntersectionObserver" in window) {
+          const sections = document.querySelectorAll("section[id]");
+          const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                const id = entry.target.id;
+                document.querySelectorAll("[data-nav-section]").forEach(function (link) {
+                  if (link.getAttribute("data-nav-section") === id) {
+                    link.setAttribute("aria-current", "location");
+                  } else {
+                    link.removeAttribute("aria-current");
+                  }
+                });
+              }
+            });
+          }, { rootMargin: "-30% 0px -55% 0px" });
+          sections.forEach(function (sec) { observer.observe(sec); });
+        }
+      }
+
+      // Initialize
+      applyLodgeSetting();
+      updateDateDisplay();
+      renderRules();
+      renderRooms();
+      initEvents();
+    })();
+  </script>
+
+
+</body></html>

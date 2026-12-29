@@ -1,0 +1,3467 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="claude:search" content="Sample family restaurant website. Browse the menu, build a thali, order food or book a table on WhatsApp.">
+  <title>Hing &amp; Dhania: family restaurant demo</title>
+  <meta name="description" content="Sample one-page website for an Indian family restaurant. View the menu with clear prices, build your own thali, and send food orders or table requests on WhatsApp.">
+  <meta property="og:title" content="Hing &amp; Dhania: family restaurant demo">
+  <meta property="og:description" content="See the menu, build a thali, and order or book a table on WhatsApp in under two minutes.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://santan1025.github.io/bakery-demo/restaurant/images/share.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <!--
+    Image sources:
+    All WebP photographs in images/ (hero_table.webp, inside_*.webp, and dish photos)
+    were generated specifically for this sample website using free-licence AI image
+    generation. No external or third-party restaurant photos are used.
+  -->
+  <style>
+    :root {
+      --green: #1F4D36;
+      --green-dark: #163827;
+      --white: #FFFFFF;
+      --steel: #E9EEF0;
+      --steel-border: #C9D4D8;
+      --turmeric: #F2B21B;
+      --turmeric-hover: #E0A10E;
+      --chilli: #B3261E;
+      --ink: #1A241F;
+      --muted: #4A5A52;
+      --header-h: 60px;
+      --container: 1160px;
+      --space-section: 48px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 120px;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Mukta', sans-serif;
+      font-weight: 400;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--white);
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+      padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0 0 12px;
+      font-family: 'Mukta', sans-serif;
+      font-weight: 800;
+      line-height: 1.18;
+      color: var(--green);
+      text-align: left;
+    }
+
+    h1 { font-size: clamp(1.75rem, 4.5vw, 2.65rem); }
+    h2 { font-size: clamp(1.45rem, 3vw, 2rem); }
+    h3 { font-size: 1.2rem; }
+
+    p {
+      margin: 0 0 12px;
+      text-align: left;
+    }
+
+    a {
+      color: var(--green);
+      text-underline-offset: 3px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--turmeric);
+      outline-offset: 2px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 17px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .section {
+      padding: var(--space-section) 0;
+    }
+
+    .section--steel {
+      background: var(--steel);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      font-weight: 700;
+      font-size: 17px;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn--primary {
+      background: var(--turmeric);
+      color: var(--ink);
+    }
+    .btn--primary:hover {
+      background: var(--turmeric-hover);
+    }
+
+    .btn--secondary {
+      background: var(--white);
+      color: var(--green);
+      border-color: var(--green);
+    }
+    .btn--secondary:hover {
+      background: var(--steel);
+    }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--green);
+      border-color: var(--steel-border);
+    }
+    .btn--ghost:hover {
+      background: var(--steel);
+    }
+
+    /* Example tag */
+    .example-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      border: 1px solid var(--steel-border);
+    }
+
+    .photo-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 6px;
+      background: var(--steel);
+    }
+
+    .photo-wrap .example-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 1;
+    }
+
+    /* Veg / Non-veg / Egg indicator */
+    .diet-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .diet-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      border: 1.5px solid var(--green);
+      flex-shrink: 0;
+    }
+    .diet-mark::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .diet-mark--nonveg {
+      border-color: var(--chilli);
+    }
+    .diet-mark--nonveg::after {
+      width: 0;
+      height: 0;
+      border-radius: 0;
+      background: transparent;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-bottom: 9px solid var(--chilli);
+    }
+    .diet-mark--egg {
+      border-color: #9A5B00;
+    }
+    .diet-mark--egg::after {
+      background: #9A5B00;
+    }
+
+    /* Top demo notice bar */
+    .demo-bar {
+      background: var(--ink);
+      color: var(--white);
+      font-size: 14px;
+      line-height: 1.35;
+      padding: 8px 0;
+    }
+    .demo-bar__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+    .demo-bar a {
+      color: var(--turmeric);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--green);
+      color: var(--white);
+      height: var(--header-h);
+      border-bottom: 2px solid var(--green-dark);
+    }
+    .site-header__inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--white);
+      min-width: 0;
+    }
+    .brand__name {
+      font-weight: 800;
+      font-size: 1.2rem;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand__sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--turmeric);
+      line-height: 1.1;
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-desktop a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 6px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .nav-desktop a:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .nav-desktop a.is-active {
+      background: var(--turmeric);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .header-order-btn {
+      min-height: 44px;
+      padding: 6px 14px;
+      font-size: 15px;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--green);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+    }
+    .mobile-nav__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      margin-bottom: 16px;
+    }
+    .mobile-nav__close {
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 6px;
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .mobile-nav__links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mobile-nav__links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1.35rem;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 6px;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+    }
+    .mobile-nav__links a.is-active {
+      background: var(--turmeric);
+      color: var(--ink);
+    }
+
+    /* 1. Hero */
+    .hero {
+      padding: 20px 0 36px;
+    }
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .hero__lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero__photo img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    /* 2. Quick facts strip */
+    .facts-strip {
+      background: var(--steel);
+      border-top: 1px solid var(--steel-border);
+      border-bottom: 1px solid var(--steel-border);
+      padding: 18px 0;
+    }
+    .facts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .fact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .fact-item__icon {
+      color: var(--green);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .fact-item__title {
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .fact-item__sub {
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .status-pill--open {
+      background: var(--green);
+      color: var(--white);
+    }
+    .status-pill--closed {
+      background: var(--chilli);
+      color: var(--white);
+    }
+
+    /* 3. Popular today */
+    .popular-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .popular-card {
+      border: 1px solid var(--steel-border);
+      border-radius: 6px;
+      background: var(--white);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .popular-card__img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .popular-card__body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .popular-card__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .price-text {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Quantity stepper (fixed width so row never jumps) */
+    .qty-slot {
+      width: 112px;
+      display: flex;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+    .btn-add {
+      width: 112px;
+      min-height: 44px;
+      padding: 8px 12px;
+    }
+    .stepper {
+      width: 112px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 2px solid var(--green);
+      border-radius: 6px;
+      background: var(--white);
+      overflow: hidden;
+    }
+    .stepper button {
+      width: 38px;
+      height: 40px;
+      border: 0;
+      background: transparent;
+      color: var(--green);
+      font-weight: 800;
+      font-size: 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stepper button:hover {
+      background: var(--steel);
+    }
+    .stepper span {
+      font-weight: 800;
+      font-size: 16px;
+      min-width: 24px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 4. Menu */
+    .menu-notice {
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .cat-bar {
+      position: sticky;
+      top: var(--header-h);
+      z-index: 30;
+      background: var(--white);
+      border-top: 1px solid var(--steel-border);
+      border-bottom: 1px solid var(--steel-border);
+      margin: 0 -16px 16px;
+      padding: 8px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    .cat-tab {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--steel-border);
+      background: var(--white);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .cat-tab.is-active {
+      background: var(--turmeric);
+      border-color: var(--turmeric);
+      color: var(--ink);
+    }
+
+    .menu-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--steel-border);
+      background: var(--white);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .filter-chip[aria-pressed="true"] {
+      background: var(--turmeric);
+      border-color: var(--turmeric);
+      font-weight: 700;
+    }
+
+    .search-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 420px;
+    }
+    .search-field label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .search-field input {
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--steel-border);
+      border-radius: 6px;
+      background: var(--white);
+    }
+
+    .menu-group {
+      margin-top: 28px;
+      scroll-margin-top: 38px;
+    }
+    .menu-group__title {
+      font-size: 1.3rem;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--green);
+      margin-bottom: 0;
+    }
+    .menu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .menu-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--steel-border);
+      align-items: start;
+    }
+    .menu-row__info {
+      min-width: 0;
+    }
+    .menu-row__name-btn {
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      margin: 2px 0;
+      text-align: left;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--green);
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: rgba(31, 77, 54, 0.35);
+      text-underline-offset: 3px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .menu-row__desc {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+    .menu-row__price {
+      font-weight: 800;
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .menu-row__aside {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .menu-row__thumb {
+      width: 84px;
+      height: 84px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--steel);
+      position: relative;
+    }
+    .menu-row__thumb img {
+      width: 84px;
+      height: 84px;
+      object-fit: cover;
+      transition: transform 200ms ease;
+    }
+    .menu-row__thumb .example-tag {
+      top: 4px;
+      left: 4px;
+      font-size: 10px;
+      padding: 1px 4px;
+    }
+    .sold-out-tag {
+      display: inline-block;
+      min-height: 44px;
+      line-height: 44px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--chilli);
+      text-align: right;
+    }
+
+    /* 5. Thali Builder */
+    .thali-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .thali-stage {
+      background: var(--white);
+      border: 1px solid var(--steel-border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .thali-svg-wrap {
+      max-width: 340px;
+      margin: 0 auto 14px;
+    }
+    .thali-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .thali-bowl-fill {
+      transition: opacity 250ms ease, transform 250ms ease;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+    .thali-summary-text {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .thali-diet-text {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .thali-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-top: 1px solid var(--steel-border);
+      padding-top: 12px;
+      margin-bottom: 14px;
+    }
+    .thali-price-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--green);
+      font-variant-numeric: tabular-nums;
+      display: inline-block;
+    }
+    .price-slide {
+      animation: priceSlide 200ms ease;
+    }
+    @keyframes priceSlide {
+      from { opacity: 0.4; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .thali-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .thali-step {
+      background: var(--white);
+      border: 1px solid var(--steel-border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .thali-step__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .thali-step__title {
+      font-weight: 800;
+      color: var(--green);
+    }
+    .thali-step__hint {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .option-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .opt-btn {
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--steel-border);
+      border-radius: 6px;
+      background: var(--white);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      font-weight: 600;
+    }
+    .opt-btn[aria-pressed="true"] {
+      background: var(--turmeric);
+      border-color: var(--turmeric);
+      font-weight: 700;
+    }
+    .opt-btn__left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .opt-btn__price {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .thali-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Basket & Order Section */
+    .order-box {
+      background: var(--white);
+      border: 1.5px solid var(--green);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .basket-list {
+      list-style: none;
+      margin: 0 0 16px;
+      padding: 0;
+    }
+    .basket-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--steel-border);
+    }
+    .basket-item__info {
+      flex: 1 1 200px;
+    }
+    .basket-item__name {
+      font-weight: 700;
+    }
+    .basket-item__meta {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .basket-item__actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .link-btn {
+      background: none;
+      border: 0;
+      padding: 8px 6px;
+      min-height: 44px;
+      color: var(--green);
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .link-btn--danger {
+      color: var(--chilli);
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field label, .field legend {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      padding: 0;
+    }
+    .field fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+    .field input, .field select, .field textarea {
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--steel-border);
+      border-radius: 6px;
+      background: var(--white);
+      color: var(--ink);
+      width: 100%;
+    }
+    .radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .radio-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .radio-pill input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+    .radio-pill span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1.5px solid var(--steel-border);
+      border-radius: 6px;
+      background: var(--white);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .radio-pill input:checked + span {
+      background: var(--turmeric);
+      border-color: var(--turmeric);
+      font-weight: 700;
+    }
+    .radio-pill input:focus-visible + span {
+      outline: 3px solid var(--turmeric);
+      outline-offset: 2px;
+    }
+
+    .error-msg {
+      color: var(--chilli);
+      font-weight: 700;
+      font-size: 15px;
+      margin-top: 4px;
+    }
+    .info-box {
+      background: var(--steel);
+      border-left: 4px solid var(--green);
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 15px;
+      margin: 8px 0;
+    }
+    .total-summary {
+      background: var(--steel);
+      padding: 14px;
+      border-radius: 6px;
+      margin: 14px 0;
+    }
+    .total-summary__row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    .note-small {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Party grid */
+    .party-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .party-card {
+      background: var(--white);
+      border: 1px solid var(--steel-border);
+      border-radius: 6px;
+      padding: 16px;
+    }
+
+    /* Look inside */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .gallery-card figcaption {
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* Visit us */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .visit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .map-box {
+      border: 1px solid var(--steel-border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--white);
+      position: relative;
+    }
+
+    /* FAQ */
+    .faq-list {
+      border-top: 1px solid var(--steel-border);
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--steel-border);
+    }
+    .faq-item summary {
+      list-style: none;
+      min-height: 48px;
+      padding: 14px 0;
+      font-weight: 700;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--green);
+    }
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    .faq-item__body {
+      padding: 0 0 16px;
+      color: var(--ink);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--green);
+      color: var(--white);
+      padding: 36px 0;
+    }
+    .site-footer a {
+      color: var(--turmeric);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    /* Mobile sticky bottom basket bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: var(--green);
+      color: var(--white);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+      border-top: 2px solid var(--turmeric);
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.14);
+      transform: translateY(0);
+      transition: transform 250ms ease;
+    }
+    .bottom-bar__inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .bottom-bar__text {
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 25, 20, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal {
+      background: var(--white);
+      color: var(--ink);
+      width: 100%;
+      max-width: 520px;
+      max-height: 795px;
+      overflow-y: auto;
+      border-radius: 8px;
+      padding: 20px;
+      position: relative;
+    }
+    .modal__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .modal__close {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--steel-border);
+      background: var(--white);
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .modal__img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    /* Responsive breakpoints: 768, 1366, 1920 */
+    @media (min-width: 768px) {
+      .facts-grid { grid-template-columns: repeat(2, 1fr); }
+      .popular-grid { grid-template-columns: repeat(3, 1fr); }
+      .option-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-grid--2 { grid-template-columns: repeat(2, 1fr); }
+      .party-grid { grid-template-columns: repeat(3, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .visit-grid { grid-template-columns: 1.1fr 1fr; }
+      .footer-grid { grid-template-columns: 1.2fr 1fr 1fr; }
+      .menu-controls {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      body {
+        padding-bottom: 0;
+      }
+      .nav-desktop { display: flex; }
+      .menu-toggle { display: none; }
+      .hero { padding: 40px 0 48px; }
+      .hero__grid { grid-template-columns: 1.05fr 1fr; gap: 36px; }
+      .facts-grid { grid-template-columns: repeat(4, 1fr); }
+      .thali-layout { grid-template-columns: 380px 1fr; }
+      .thali-stage { position: sticky; top: 84px; }
+      .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+      .menu-row__thumb:hover img {
+        transform: scale(1.03);
+      }
+      .bottom-bar {
+        display: none !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    .stepper button { min-width: 44px; min-height: 44px; }
+    @media (min-width: 2200px) { body { zoom: 1.5; } }
+  </style>
+</head>
+<body>
+  <!-- Live region for screen readers -->
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Top honesty bar -->
+  <div class="demo-bar">
+    <div class="container demo-bar__inner">
+      <span>Example website. Hing &amp; Dhania is not a real restaurant.</span>
+      <a id="demo-bar-cta" href="https://wa.me/918454886933?text=Hi%2C%20I%20saw%20the%20Hing%20%26%20Dhania%20sample%20website%20and%20want%20one%20for%20my%20restaurant." target="_blank" rel="noopener noreferrer">Get one for your restaurant</a>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand">
+        <span class="brand__name" id="header-name">Hing &amp; Dhania</span>
+        <span class="brand__sub" id="pure-veg-badge" hidden>Pure veg kitchen</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <a href="#menu" data-nav="menu">Menu</a>
+        <a href="#thali" data-nav="thali">Make a thali</a>
+        <a href="#book-table" data-nav="book-table">Book a table</a>
+        <a href="#visit-us" data-nav="visit-us">Visit us</a>
+        <a href="#questions" data-nav="questions">Questions</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="menu-toggle" id="prefs-open-btn" aria-label="Your preferences" title="Your preferences" style="border-color:rgba(255,255,255,0.35);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"></path>
+          </svg>
+        </button>
+        <a href="#order-basket" class="btn btn--primary header-order-btn" id="header-order-btn">Order food</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile full-width navigation panel -->
+  <div id="mobile-nav" class="mobile-nav" role="dialog" aria-modal="true" aria-label="Site navigation" hidden>
+    <div class="mobile-nav__top">
+      <span class="brand__name" id="mobile-nav-brand">Hing &amp; Dhania</span>
+      <button type="button" class="mobile-nav__close" id="mobile-nav-close" aria-label="Close menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-nav__links" aria-label="Mobile navigation">
+      <a href="#menu" data-nav="menu">Menu</a>
+      <a href="#thali" data-nav="thali">Make a thali</a>
+      <a href="#order-basket" data-nav="order-basket">Your order</a>
+      <a href="#book-table" data-nav="book-table">Book a table</a>
+      <a href="#visit-us" data-nav="visit-us">Visit us</a>
+      <a href="#questions" data-nav="questions">Questions</a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <!-- 1. First screen -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <h1>Hot food, clear prices, no waiting on the phone.</h1>
+          <p class="hero__lead" id="hero-lead">See the menu, order for pick-up or home, or book a table. All on WhatsApp.</p>
+          <div class="hero__actions">
+            <a href="#menu" class="btn btn--primary">See the menu</a>
+            <a href="#book-table" class="btn btn--secondary">Book a table</a>
+          </div>
+        </div>
+        <div class="photo-wrap hero__photo">
+          <span class="example-tag">Example</span>
+          <img src="images/hero_table.webp" alt="Family restaurant table with steel plates of dal, paneer curry, butter naan, jeera rice and fresh coriander" width="960" height="540">
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Quick facts strip -->
+    <section class="facts-strip" aria-label="Quick restaurant facts">
+      <div class="container facts-grid">
+        <div class="fact-item">
+          <svg class="fact-item__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15 14"></polyline>
+          </svg>
+          <div>
+            <div class="fact-item__title">
+              <span id="open-status-pill" class="status-pill status-pill--open">Open now</span>
+            </div>
+            <div class="fact-item__sub" id="open-status-detail">Lunch 12 PM – 3:30 PM · Dinner 7 PM – 11 PM</div>
+          </div>
+        </div>
+
+        <div class="fact-item">
+          <svg class="fact-item__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 12h16"></path>
+            <path d="M6 12a6 6 0 0 0 12 0"></path>
+            <path d="M9 5v3M15 5v3"></path>
+          </svg>
+          <div>
+            <div class="fact-item__title">
+              <span id="kitchen-fact-title">Veg and non-veg cooked separately</span>
+              <span class="example-tag" id="kitchen-fact-example">Example</span>
+            </div>
+            <div class="fact-item__sub" id="kitchen-fact-sub">Separate pans and ladles</div>
+          </div>
+        </div>
+
+        <div class="fact-item">
+          <svg class="fact-item__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 8h12l1 12H5L6 8z"></path>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <div>
+            <div class="fact-item__title" id="fulfilment-fact-title">Pick-up or delivery</div>
+            <div class="fact-item__sub" id="fulfilment-fact-sub">UPI, card or cash</div>
+          </div>
+        </div>
+
+        <div class="fact-item">
+          <svg class="fact-item__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="4" y="10" width="16" height="4" rx="1"></rect>
+            <path d="M6 14v5M18 14v5M8 6h8"></path>
+          </svg>
+          <div>
+            <div class="fact-item__title">Family seating</div>
+            <div class="fact-item__sub">Groups of 1 to 12 by request</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Popular today -->
+    <section class="section" aria-labelledby="popular-heading">
+      <div class="container">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+          <h2 id="popular-heading" style="margin:0;">Popular today</h2>
+          <span class="example-tag">Example picks</span>
+        </div>
+        <p class="menu-notice">Quick picks to start your order. Tap Add or browse the full menu below.</p>
+        <div class="popular-grid" id="popular-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. Menu -->
+    <section id="menu" class="section section--steel" aria-labelledby="menu-heading">
+      <div class="container">
+        <h2 id="menu-heading">Menu</h2>
+        <p class="menu-notice">Sample menu and prices. Your real ones go here.</p>
+
+        <nav class="cat-bar" id="cat-bar" aria-label="Menu categories"></nav>
+
+        <div class="menu-controls">
+          <div class="filter-row" role="group" aria-label="Menu filters" id="filter-row">
+            <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-chip" data-filter="veg" aria-pressed="false" id="filter-veg">Veg</button>
+            <button type="button" class="filter-chip" data-filter="nonveg" aria-pressed="false" id="filter-nonveg">Non-veg</button>
+            <button type="button" class="filter-chip" data-filter="jain" aria-pressed="false">Jain on request</button>
+            <button type="button" class="filter-chip" data-filter="lessSpicy" aria-pressed="false">Less spicy</button>
+          </div>
+
+          <div class="search-field">
+            <label for="menu-search">Search dishes</label>
+            <input type="search" id="menu-search" placeholder="e.g. paneer, biryani, naan">
+          </div>
+        </div>
+
+        <div id="menu-container"></div>
+        <p id="menu-empty" class="info-box" hidden>No dishes match that search right now. Try another word or switch back to All.</p>
+      </div>
+    </section>
+
+    <!-- 5. Make your own thali -->
+    <section id="thali" class="section" aria-labelledby="thali-heading">
+      <div class="container">
+        <h2 id="thali-heading">Make your own thali</h2>
+        <p class="menu-notice">Pick what goes on your steel plate. Each choice fills a bowl right away.</p>
+
+        <div class="thali-layout">
+          <div class="thali-stage">
+            <div class="thali-svg-wrap">
+              <!-- Drawn steel thali seen from above -->
+              <svg viewBox="0 0 320 320" role="img" aria-label="Steel thali plate showing your selected bowls and rotis">
+                <!-- Outer steel rim -->
+                <circle cx="160" cy="160" r="152" fill="#E9EEF0" stroke="#9AAAB0" stroke-width="4"></circle>
+                <circle cx="160" cy="160" r="142" fill="#F4F7F8" stroke="#C9D4D8" stroke-width="2"></circle>
+
+                <!-- Rice + Salad + Pickle + Papad (always included) -->
+                <g>
+                  <ellipse cx="160" cy="162" rx="48" ry="34" fill="#FFFFFF" stroke="#B4C1C6" stroke-width="1.5"></ellipse>
+                  <circle cx="145" cy="160" r="22" fill="#F7F5EE"></circle>
+                  <text x="160" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#1A241F">Rice &amp; Salad</text>
+                  <!-- Papad -->
+                  <circle cx="226" cy="233" r="25" fill="#F4DFB0" stroke="#D1B272" stroke-width="1.5"></circle>
+                  <text x="226" y="237" text-anchor="middle" font-size="10" font-weight="700" fill="#1A241F">Papad</text>
+                  <!-- Pickle -->
+                  <circle cx="95" cy="229" r="16" fill="#C94A29" stroke="#9AAAB0" stroke-width="1.5"></circle>
+                  <text x="95" y="258" text-anchor="middle" font-size="10" font-weight="700" fill="#4A5A52">Pickle</text>
+                </g>
+
+                <!-- Curry Bowl 1 -->
+                <g id="plate-curry-1">
+                  <circle cx="85" cy="94" r="30" fill="#E9EEF0" stroke="#9AAAB0" stroke-width="2"></circle>
+                  <circle id="plate-curry-1-fill" class="thali-bowl-fill" cx="85" cy="94" r="25" fill="#D97A2B" opacity="0"></circle>
+                  <text id="plate-curry-1-label" x="85" y="98" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1A241F">Curry 1</text>
+                </g>
+
+                <!-- Curry Bowl 2 -->
+                <g id="plate-curry-2">
+                  <circle cx="160" cy="60" r="30" fill="#E9EEF0" stroke="#9AAAB0" stroke-width="2"></circle>
+                  <circle id="plate-curry-2-fill" class="thali-bowl-fill" cx="160" cy="60" r="25" fill="#D97A2B" opacity="0"></circle>
+                  <text id="plate-curry-2-label" x="160" y="64" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1A241F">Curry 2</text>
+                </g>
+
+                <!-- Curry Bowl 3 -->
+                <g id="plate-curry-3">
+                  <circle cx="235" cy="94" r="30" fill="#E9EEF0" stroke="#9AAAB0" stroke-width="2"></circle>
+                  <circle id="plate-curry-3-fill" class="thali-bowl-fill" cx="235" cy="94" r="25" fill="#D97A2B" opacity="0"></circle>
+                  <text id="plate-curry-3-label" x="235" y="98" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1A241F">Curry 3</text>
+                </g>
+
+                <!-- Dal Bowl -->
+                <g id="plate-dal">
+                  <circle cx="61" cy="172" r="28" fill="#E9EEF0" stroke="#9AAAB0" stroke-width="2"></circle>
+                  <circle id="plate-dal-fill" class="thali-bowl-fill" cx="61" cy="172" r="23" fill="#F2B21B" opacity="0"></circle>
+                  <text id="plate-dal-label" x="61" y="176" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1A241F">Dal</text>
+                </g>
+
+                <!-- Rotis spot -->
+                <g id="plate-roti">
+                  <circle cx="160" cy="260" r="30" fill="#E9EEF0" stroke="#9AAAB0" stroke-width="2" stroke-dasharray="4 3"></circle>
+                  <circle id="plate-roti-fill" class="thali-bowl-fill" cx="160" cy="260" r="25" fill="#E2C391" opacity="0"></circle>
+                  <text id="plate-roti-label" x="160" y="264" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1A241F">0 rotis</text>
+                </g>
+
+                <!-- Sweet bowl -->
+                <g id="plate-sweet">
+                  <circle cx="259" cy="172" r="26" fill="#E9EEF0" stroke="#9AAAB0" stroke-width="2"></circle>
+                  <circle id="plate-sweet-fill" class="thali-bowl-fill" cx="259" cy="172" r="21" fill="#A45A2A" opacity="0"></circle>
+                  <text id="plate-sweet-label" x="259" y="176" text-anchor="middle" font-size="9" font-weight="700" fill="#1A241F">Sweet</text>
+                </g>
+
+                <!-- Drink tumbler beside plate -->
+                <g id="plate-drink">
+                  <circle cx="278" cy="276" r="26" fill="#E9EEF0" stroke="#9AAAB0" stroke-width="2"></circle>
+                  <circle id="plate-drink-fill" class="thali-bowl-fill" cx="278" cy="276" r="21" fill="#F9F6E8" opacity="0"></circle>
+                  <text id="plate-drink-label" x="278" y="280" text-anchor="middle" font-size="9" font-weight="700" fill="#1A241F">Drink</text>
+                </g>
+              </svg>
+            </div>
+
+            <p id="thali-summary" class="thali-summary-text">Thali with rice, salad, pickle and papad</p>
+            <p id="thali-diet" class="thali-diet-text">This thali is veg</p>
+
+            <div class="thali-price-row">
+              <span>Thali price</span>
+              <span id="thali-price" class="thali-price-val">₹120</span>
+            </div>
+
+            <p id="thali-error" class="error-msg" hidden>Please pick at least 1 curry.</p>
+
+            <div class="thali-actions">
+              <button type="button" class="btn btn--primary" id="thali-add-btn">Add this thali</button>
+              <button type="button" class="btn btn--ghost" id="thali-reset-btn">Start again</button>
+            </div>
+          </div>
+
+          <div class="thali-controls">
+            <div class="thali-step">
+              <div class="thali-step__head">
+                <span class="thali-step__title">1. Base plate (included)</span>
+                <span class="thali-step__hint">₹120</span>
+              </div>
+              <p style="margin:0;font-size:15px;color:var(--muted);">Steamed rice, fresh salad, pickle and papad are already on your plate.</p>
+            </div>
+
+            <div class="thali-step">
+              <div class="thali-step__head">
+                <span class="thali-step__title">2. Curries (pick 1 to 3)</span>
+                <span class="thali-step__hint" id="thali-curry-count">0 of 3 picked</span>
+              </div>
+              <div class="option-grid" id="thali-curries-list"></div>
+            </div>
+
+            <div class="thali-step">
+              <div class="thali-step__head">
+                <span class="thali-step__title">3. Dal</span>
+                <span class="thali-step__hint">Optional</span>
+              </div>
+              <div class="option-grid" id="thali-dal-list"></div>
+            </div>
+
+            <div class="thali-step">
+              <div class="thali-step__head">
+                <span class="thali-step__title">4. Rotis (0 to 6)</span>
+                <span class="thali-step__hint" id="thali-roti-hint">+₹12 each</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div class="stepper">
+                  <button type="button" id="thali-roti-minus" aria-label="Remove one roti">−</button>
+                  <span id="thali-roti-val">0</span>
+                  <button type="button" id="thali-roti-plus" aria-label="Add one roti">+</button>
+                </div>
+                <span id="thali-roti-cost" style="font-weight:700;">₹0</span>
+              </div>
+            </div>
+
+            <div class="thali-step">
+              <div class="thali-step__head">
+                <span class="thali-step__title">5. Sweet</span>
+                <span class="thali-step__hint">Optional</span>
+              </div>
+              <div class="option-grid" id="thali-sweet-list"></div>
+            </div>
+
+            <div class="thali-step">
+              <div class="thali-step__head">
+                <span class="thali-step__title">6. Drink</span>
+                <span class="thali-step__hint">Optional</span>
+              </div>
+              <div class="option-grid" id="thali-drink-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order basket & WhatsApp checkout -->
+    <section id="order-basket" class="section section--steel" aria-labelledby="basket-heading">
+      <div class="container">
+        <h2 id="basket-heading">Your order</h2>
+        <div class="order-box">
+          <div id="basket-empty">
+            <p style="margin:0;">Your order is empty. Add dishes from the menu or build a thali above.</p>
+          </div>
+
+          <div id="basket-filled" hidden>
+            <ul class="basket-list" id="basket-list"></ul>
+
+            <form id="order-form" novalidate>
+              <div class="form-grid form-grid--2">
+                <div class="field" id="order-type-field">
+                  <fieldset>
+                    <legend>Order type</legend>
+                    <div class="radio-row" id="order-type-radios">
+                      <label class="radio-pill">
+                        <input type="radio" name="orderType" value="Pick-up" checked>
+                        <span>Pick-up</span>
+                      </label>
+                      <label class="radio-pill" id="delivery-radio-wrap">
+                        <input type="radio" name="orderType" value="Delivery">
+                        <span>Delivery</span>
+                      </label>
+                    </div>
+                  </fieldset>
+                  <p id="delivery-charge-note" class="note-small" hidden>Delivery charge: We will tell you after checking your address.</p>
+                </div>
+
+                <div class="field">
+                  <label for="order-name">Your name</label>
+                  <input type="text" id="order-name" name="orderName" autocomplete="name" required placeholder="e.g. Rajesh Sharma">
+                  <p id="order-name-error" class="error-msg" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="order-time">When do you want it?</label>
+                  <select id="order-time" name="orderTime"></select>
+                  <p id="order-closed-note" class="note-small" hidden></p>
+                </div>
+
+                <div class="field" id="order-address-field" hidden>
+                  <label for="order-address">Delivery address</label>
+                  <input type="text" id="order-address" name="orderAddress" autocomplete="street-address" placeholder="House/flat no., building, road">
+                  <p id="order-address-error" class="error-msg" hidden></p>
+                </div>
+
+                <div class="field" style="grid-column: 1 / -1;">
+                  <label for="order-note">Note for the kitchen (optional)</label>
+                  <input type="text" id="order-note" name="orderNote" placeholder="e.g. less oil, no onion/garlic">
+                </div>
+              </div>
+
+              <div class="total-summary">
+                <div class="total-summary__row">
+                  <span>Estimated total</span>
+                  <span id="basket-total">₹0</span>
+                </div>
+                <p class="note-small" style="margin-bottom:0;">Prices include taxes. No service charge added.</p>
+              </div>
+
+              <button type="submit" class="btn btn--primary">Send order on WhatsApp</button>
+              <p class="note-small">This is a request. We start cooking after we confirm on WhatsApp.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Book a table -->
+    <section id="book-table" class="section" aria-labelledby="table-heading">
+      <div class="container">
+        <h2 id="table-heading">Book a table</h2>
+        <p class="menu-notice">Family seating for groups of 1 to 12. Pick a slot and send your request on WhatsApp.</p>
+
+        <div class="order-box">
+          <form id="table-form" novalidate>
+            <div class="form-grid form-grid--2">
+              <div class="field">
+                <label for="table-people">Number of people (1 to 12)</label>
+                <select id="table-people" name="people"></select>
+                <p class="note-small">For bigger groups: <a href="#parties">Message us for a party</a></p>
+              </div>
+
+              <div class="field">
+                <label for="table-date">Date</label>
+                <select id="table-date" name="date"></select>
+              </div>
+
+              <div class="field">
+                <fieldset>
+                  <legend>Meal</legend>
+                  <div class="radio-row">
+                    <label class="radio-pill">
+                      <input type="radio" name="meal" value="lunch" checked>
+                      <span>Lunch</span>
+                    </label>
+                    <label class="radio-pill">
+                      <input type="radio" name="meal" value="dinner">
+                      <span>Dinner</span>
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="field">
+                <label for="table-slot">Time slot</label>
+                <select id="table-slot" name="slot"></select>
+                <p id="table-slot-error" class="error-msg" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="table-seating">Seating</label>
+                <select id="table-seating" name="seating">
+                  <option value="family section">Family section</option>
+                  <option value="near the window">Near the window</option>
+                  <option value="any">Any</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <fieldset>
+                  <legend>High chair needed?</legend>
+                  <div class="radio-row">
+                    <label class="radio-pill">
+                      <input type="radio" name="highChair" value="no" checked>
+                      <span>No</span>
+                    </label>
+                    <label class="radio-pill">
+                      <input type="radio" name="highChair" value="yes">
+                      <span>Yes</span>
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="field">
+                <label for="table-occasion">Occasion (optional)</label>
+                <input type="text" id="table-occasion" name="occasion" placeholder="e.g. birthday, family dinner">
+              </div>
+
+              <div class="field">
+                <label for="table-name">Your name</label>
+                <input type="text" id="table-name" name="tableName" autocomplete="name" required placeholder="e.g. Priya Nair">
+                <p id="table-name-error" class="error-msg" hidden></p>
+              </div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <button type="submit" class="btn btn--primary">Send table request on WhatsApp</button>
+              <p class="note-small">Your table is booked only after we confirm on WhatsApp.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Party and bulk orders -->
+    <section id="parties" class="section section--steel" aria-labelledby="party-heading">
+      <div class="container">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+          <h2 id="party-heading" style="margin:0;">Party and bulk orders</h2>
+          <span class="example-tag">Example</span>
+        </div>
+        <p class="menu-notice">Need food for more than 12 people? Tell us the occasion on WhatsApp.</p>
+
+        <div class="party-grid">
+          <div class="party-card">
+            <h3>Birthday</h3>
+            <p style="margin:0;color:var(--muted);">Family dinner tables or packed meal boxes for guests.</p>
+          </div>
+          <div class="party-card">
+            <h3>Office lunch</h3>
+            <p style="margin:0;color:var(--muted);">Thali trays and bulk curries with rotis and rice.</p>
+          </div>
+          <div class="party-card">
+            <h3>Home function</h3>
+            <p style="margin:0;color:var(--muted);">Bulk pots of dal, biryani and sweets packed hot.</p>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:end;gap:12px;">
+          <div class="field" style="min-width:220px;">
+            <label for="party-occasion">Occasion</label>
+            <select id="party-occasion">
+              <option value="Birthday">Birthday</option>
+              <option value="Office lunch">Office lunch</option>
+              <option value="Home function">Home function</option>
+            </select>
+          </div>
+          <a id="party-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Ask for a party price</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Look inside -->
+    <section class="section" aria-labelledby="inside-heading">
+      <div class="container">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+          <h2 id="inside-heading" style="margin:0;">Look inside</h2>
+          <span class="example-tag">Example</span>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-card" style="margin:0;">
+            <div class="photo-wrap">
+              <span class="example-tag">Example</span>
+              <img src="images/inside_seating.webp" alt="Clean family restaurant seating area with wooden tables and steel tumblers" width="600" height="450" loading="lazy">
+            </div>
+            <figcaption>Seating</figcaption>
+          </figure>
+          <figure class="gallery-card" style="margin:0;">
+            <div class="photo-wrap">
+              <span class="example-tag">Example</span>
+              <img src="images/inside_kitchen.webp" alt="Clean stainless steel restaurant kitchen with fresh coriander and cooking pots" width="600" height="450" loading="lazy">
+            </div>
+            <figcaption>Kitchen</figcaption>
+          </figure>
+          <figure class="gallery-card" style="margin:0;">
+            <div class="photo-wrap">
+              <span class="example-tag">Example</span>
+              <img src="images/inside_family.webp" alt="Family sharing dinner together at a clean table with steel thalis" width="600" height="450" loading="lazy">
+            </div>
+            <figcaption>Family table</figcaption>
+          </figure>
+          <figure class="gallery-card" style="margin:0;">
+            <div class="photo-wrap">
+              <span class="example-tag">Example</span>
+              <img src="images/inside_outside.webp" alt="Clean ground-floor restaurant shopfront lit warmly in the evening" width="600" height="450" loading="lazy">
+            </div>
+            <figcaption>Outside of the shop</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Visit us -->
+    <section id="visit-us" class="section section--steel" aria-labelledby="visit-heading">
+      <div class="container">
+        <h2 id="visit-heading">Visit us</h2>
+        <div class="visit-grid">
+          <div>
+            <p><strong>Timings (every day):</strong><br>
+              Lunch: 12:00 PM to 3:30 PM<br>
+              Dinner: 7:00 PM to 11:00 PM<br>
+              Last order 30 minutes before closing.</p>
+
+            <p><strong>Address:</strong><br>
+              Shop 5, Sample Building, your road, your area</p>
+
+            <p><strong>Payment:</strong> UPI, card or cash</p>
+
+            <p><strong>Parking:</strong> Two-wheeler and car parking available on the road outside. <span class="example-tag">Example</span></p>
+
+            <div class="visit-actions">
+              <a href="tel:+918454886933" class="btn btn--primary">Call</a>
+              <a href="https://maps.google.com/?q=Shop+5+Sample+Building" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">Get directions</a>
+            </div>
+          </div>
+
+          <div class="map-box">
+            <span class="example-tag" style="position:absolute;top:10px;left:10px;">Example</span>
+            <svg viewBox="0 0 420 260" role="img" aria-label="Sample street map showing Shop 5 on Your Road" style="width:100%;height:auto;display:block;background:#F6F8F9;">
+              <rect x="0" y="0" width="420" height="260" fill="#F2F6F7"></rect>
+              <!-- Roads -->
+              <path d="M0 140 L420 140" stroke="#FFFFFF" stroke-width="26"></path>
+              <path d="M0 140 L420 140" stroke="#C9D4D8" stroke-width="2" stroke-dasharray="6 6"></path>
+              <path d="M160 0 L160 260" stroke="#FFFFFF" stroke-width="20"></path>
+              <path d="M320 0 L320 260" stroke="#E0E7EA" stroke-width="14"></path>
+              <!-- Road labels -->
+              <text x="240" y="144" font-size="12" font-weight="700" fill="#4A5A52">Your Road</text>
+              <text x="166" y="42" font-size="11" font-weight="600" fill="#4A5A52">Cross Lane</text>
+              <!-- Shop marker -->
+              <rect x="188" y="88" width="96" height="36" rx="4" fill="#1F4D36"></rect>
+              <text x="236" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Hing &amp; Dhania</text>
+              <circle cx="210" cy="128" r="6" fill="#F2B21B" stroke="#1A241F" stroke-width="2"></circle>
+              <text x="236" y="176" text-anchor="middle" font-size="11" font-weight="600" fill="#4A5A52">Shop 5, Sample Building</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Questions -->
+    <section id="questions" class="section" aria-labelledby="faq-heading">
+      <div class="container">
+        <h2 id="faq-heading">Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Is there a pure veg option? <span aria-hidden="true">+</span></summary>
+            <div class="faq-item__body">
+              <p id="faq-veg-answer">Yes. Veg and non-veg dishes are cooked in separate pans with separate ladles. You can also filter the menu to show only Veg dishes.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>How spicy is the food? <span aria-hidden="true">+</span></summary>
+            <div class="faq-item__body">
+              <p>Our regular dishes are medium spiced for family dining. Tap any dish name to pick Less, Medium, or Spicy before adding it.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Do you have Jain food? <span aria-hidden="true">+</span></summary>
+            <div class="faq-item__body">
+              <p>Yes, several veg dishes can be made without onion and garlic on request. Use the &#34;Jain on request&#34; filter in the menu and mention it in your kitchen note.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>How long does an order take? <span aria-hidden="true">+</span></summary>
+            <div class="faq-item__body">
+              <p>We start cooking only after confirming your order on WhatsApp, and we share the exact pick-up or dispatch time in our reply.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I change or cancel an order? <span aria-hidden="true">+</span></summary>
+            <div class="faq-item__body">
+              <p>Yes. Message us or call on +91 84548 86933 right away on WhatsApp before the kitchen starts cooking.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Do you take party bookings? <span aria-hidden="true">+</span></summary>
+            <div class="faq-item__body">
+              <p>Yes, for birthdays, office lunches and home functions. Use the &#34;Ask for a party price&#34; button above to message us on WhatsApp.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 style="color:#FFFFFF;margin-bottom:6px;" id="footer-name">Hing &amp; Dhania</h3>
+        <p style="margin:0;">Lunch: 12:00 PM – 3:30 PM · Dinner: 7:00 PM – 11:00 PM (every day)</p>
+      </div>
+      <div>
+        <p style="margin:0 0 6px;">Phone &amp; WhatsApp: <a href="tel:+918454886933">+91 84548 86933</a></p>
+        <p style="margin:0;">FSSAI licence no. goes here</p>
+      </div>
+      <div>
+        <p style="margin:0;">Example website by <a href="https://yatharthayaenterprise.com" target="_blank" rel="noopener noreferrer">Yatharthaya Enterprises</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile bottom basket bar -->
+  <div id="bottom-bar" class="bottom-bar" hidden>
+    <div class="bottom-bar__inner">
+      <span id="bottom-bar-text" class="bottom-bar__text">0 items, ₹0</span>
+      <a href="#order-basket" class="btn btn--primary" id="bottom-bar-btn" style="min-height:44px;padding:8px 16px;">Continue</a>
+    </div>
+  </div>
+
+  <!-- Dish detail modal -->
+  <div id="dish-modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-dish-name">
+      <div class="modal__head">
+        <div>
+          <div id="modal-diet"></div>
+          <h3 id="modal-dish-name" style="margin:4px 0 0;">Dish name</h3>
+        </div>
+        <button type="button" class="modal__close" id="modal-close" aria-label="Close dish details">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="photo-wrap" style="margin-bottom:12px;">
+        <span class="example-tag">Example</span>
+        <img id="modal-dish-img" class="modal__img" src="images/paneer-tikka.webp" alt width="360" height="360">
+      </div>
+
+      <p id="modal-dish-desc"></p>
+      <p style="font-size:15px;"><strong>Allergens:</strong> <span id="modal-dish-allergens">None</span></p>
+      <p class="price-text" id="modal-dish-price"></p>
+
+      <div id="modal-add-controls">
+        <div class="field" style="margin-bottom:12px;">
+          <fieldset>
+            <legend>Spice level</legend>
+            <div class="radio-row">
+              <label class="radio-pill"><input type="radio" name="modalSpice" value="less spicy"><span>Less</span></label>
+              <label class="radio-pill"><input type="radio" name="modalSpice" value="medium" checked><span>Medium</span></label>
+              <label class="radio-pill"><input type="radio" name="modalSpice" value="spicy"><span>Spicy</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="field" style="margin-bottom:14px;">
+          <label for="modal-note">Short note (optional)</label>
+          <input type="text" id="modal-note" placeholder="e.g. less oil, extra chutney">
+        </div>
+
+        <button type="button" class="btn btn--primary" id="modal-add-btn" style="width:100%;">Add to order</button>
+      </div>
+      <p id="modal-sold-out" class="error-msg" hidden>Sold out today</p>
+    </div>
+  </div>
+
+  <!-- WhatsApp confirmation screen -->
+  <div id="wa-confirm-backdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="wa-confirm-title">
+      <div class="modal__head">
+        <div>
+          <span class="status-pill status-pill--open" style="margin-bottom:6px;">Ready for WhatsApp</span>
+          <h3 id="wa-confirm-title" style="margin:0;">Confirm your message</h3>
+        </div>
+        <button type="button" class="modal__close" id="wa-confirm-close" aria-label="Close confirmation">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <p id="wa-confirm-note" style="font-size:15px;color:var(--muted);"></p>
+
+      <pre id="wa-confirm-preview" style="background:var(--steel);border:1px solid var(--steel-border);border-radius:6px;padding:12px;font-family:inherit;font-size:15px;white-space:pre-wrap;word-break:break-word;margin:0 0 16px;"></pre>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a id="wa-confirm-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary" style="flex:1 1 200px;">Open WhatsApp</a>
+        <button type="button" id="wa-confirm-copy" class="btn btn--secondary">Copy message</button>
+        <button type="button" id="wa-confirm-back" class="btn btn--ghost">Back to edit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Session Preferences modal (in-memory only, never saved or sent) -->
+  <div id="prefs-modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="prefs-title">
+      <div class="modal__head">
+        <div>
+          <h3 id="prefs-title" style="margin:0;">Your preferences</h3>
+          <p style="margin:4px 0 0;font-size:14px;color:var(--muted);">Pre-fills your forms for this visit only. Nothing is saved.</p>
+        </div>
+        <button type="button" class="modal__close" id="prefs-close" aria-label="Close preferences">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="prefs-form" class="form-grid" novalidate>
+        <div class="field">
+          <label for="prefs-name">Your name</label>
+          <input type="text" id="prefs-name" placeholder="e.g. Rajesh Sharma">
+        </div>
+        <div class="field" id="prefs-address-field">
+          <label for="prefs-address">Delivery address</label>
+          <input type="text" id="prefs-address" placeholder="House/flat no., building, road">
+        </div>
+        <div class="field">
+          <label for="prefs-diet">Menu filter</label>
+          <select id="prefs-diet">
+            <option value="all">All dishes</option>
+            <option value="veg" id="prefs-diet-veg">Veg only</option>
+            <option value="jain">Jain on request</option>
+            <option value="lessSpicy">Less spicy</option>
+          </select>
+        </div>
+        <div class="field">
+          <fieldset>
+            <legend>Default spice level</legend>
+            <div class="radio-row">
+              <label class="radio-pill"><input type="radio" name="prefsSpice" value="less spicy"><span>Less</span></label>
+              <label class="radio-pill"><input type="radio" name="prefsSpice" value="medium" checked><span>Medium</span></label>
+              <label class="radio-pill"><input type="radio" name="prefsSpice" value="spicy"><span>Spicy</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">
+          <button type="submit" class="btn btn--primary" style="flex:1 1 160px;">Apply for this visit</button>
+          <button type="button" id="prefs-clear" class="btn btn--ghost">Clear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CLIENT CONFIGURATION BLOCK — Edit only this object for a new restaurant
+    // =========================================================================
+    const CONFIG = {
+      name: "Hing & Dhania",
+      pureVeg: false,
+      delivery: true,
+      deliveryChargeNote: "We will tell you after checking your address",
+      phoneDisplay: "+91 84548 86933",
+      whatsappNumber: "918454886933",
+      address: "Shop 5, Sample Building, your road, your area",
+      madeBy: "Yatharthaya Enterprises",
+      madeByUrl: "https://yatharthayaenterprise.com",
+      timings: {
+        lunchStart: 12 * 60,       // 12:00 PM
+        lunchEnd: 15 * 60 + 30,    // 3:30 PM
+        lunchLastOrder: 15 * 60,   // 3:00 PM
+        dinnerStart: 19 * 60,      // 7:00 PM
+        dinnerEnd: 23 * 60,        // 11:00 PM
+        dinnerLastOrder: 22 * 60 + 30 // 10:30 PM
+      },
+      tableMaxPeople: 12,
+      slots: {
+        lunch: [
+          { label: "12:00 PM to 12:30 PM", short: "12 PM", startMin: 12 * 60 },
+          { label: "12:30 PM to 1:00 PM", short: "12:30 PM", startMin: 12 * 60 + 30 },
+          { label: "1:00 PM to 1:30 PM", short: "1 PM", startMin: 13 * 60 },
+          { label: "1:30 PM to 2:00 PM", short: "1:30 PM", startMin: 13 * 60 + 30 },
+          { label: "2:00 PM to 2:30 PM", short: "2 PM", startMin: 14 * 60 },
+          { label: "2:30 PM to 3:00 PM", short: "2:30 PM", startMin: 14 * 60 + 30 }
+        ],
+        dinner: [
+          { label: "7:00 PM to 7:30 PM", short: "7 PM", startMin: 19 * 60 },
+          { label: "7:30 PM to 8:00 PM", short: "7:30 PM", startMin: 19 * 60 + 30 },
+          { label: "8:00 PM to 8:30 PM", short: "8 PM", startMin: 20 * 60 },
+          { label: "8:30 PM to 9:00 PM", short: "8:30 PM", startMin: 20 * 60 + 30 },
+          { label: "9:00 PM to 9:30 PM", short: "9 PM", startMin: 21 * 60 },
+          { label: "9:30 PM to 10:00 PM", short: "9:30 PM", startMin: 21 * 60 + 30 },
+          { label: "10:00 PM to 10:30 PM", short: "10 PM", startMin: 22 * 60 }
+        ]
+      },
+      thali: {
+        basePrice: 120,
+        rotiPrice: 12,
+        maxRotis: 6,
+        curries: [
+          { id: "aloo-gobi", name: "aloo gobi", label: "Aloo gobi", price: 50, type: "veg", color: "#D99B26" },
+          { id: "mix-veg", name: "mix veg", label: "Mix veg", price: 50, type: "veg", color: "#6E9B3B" },
+          { id: "paneer-butter-masala", name: "paneer butter masala", label: "Paneer butter masala", price: 80, type: "veg", color: "#D9602B" },
+          { id: "egg-curry", name: "egg curry", label: "Egg curry", price: 60, type: "egg", color: "#C87D28" },
+          { id: "chicken-curry", name: "chicken curry", label: "Chicken curry", price: 110, type: "nonveg", color: "#B3431E" }
+        ],
+        dal: { id: "dal-tadka", name: "dal tadka", label: "Dal tadka", price: 40, type: "veg", color: "#E8B923" },
+        sweet: { id: "gulab-jamun", name: "gulab jamun", label: "Gulab jamun", price: 40, type: "veg", color: "#8C431C" },
+        drink: { id: "masala-chaas", name: "masala chaas", label: "Masala chaas", price: 25, type: "veg", color: "#F4EEDC" }
+      },
+      popularIds: ["paneer-tikka", "butter-chicken", "chicken-biryani"],
+      categories: [
+        { id: "starters", name: "Starters" },
+        { id: "mains", name: "Main dishes" },
+        { id: "rice", name: "Rice and biryani" },
+        { id: "breads", name: "Breads" },
+        { id: "sweets", name: "Sweets and drinks" }
+      ],
+      menu: [
+        // Starters
+        { id: "paneer-tikka", category: "starters", name: "Paneer tikka", price: 240, type: "veg", desc: "Charred cottage cheese cubes marinated in curd and spices.", allergens: "milk", jain: false, lessSpicy: true, soldOut: false, img: "images/paneer-tikka.webp" },
+        { id: "hara-bhara-kabab", category: "starters", name: "Hara bhara kabab", price: 180, type: "veg", desc: "Crisp spinach, green pea and potato patties with mint chutney.", allergens: "none", jain: false, lessSpicy: true, soldOut: false, img: "images/hara-bhara-kabab.webp" },
+        { id: "chicken-65", category: "starters", name: "Chicken 65", price: 260, type: "nonveg", desc: "Crisp fried boneless chicken tossed with curry leaves and chilli.", allergens: "soy", jain: false, lessSpicy: false, soldOut: false, img: "images/chicken-65.webp" },
+        { id: "tandoori-chicken", category: "starters", name: "Tandoori chicken half", price: 280, type: "nonveg", desc: "Half chicken roasted in the clay tandoor with lemon and onion.", allergens: "milk", jain: false, lessSpicy: true, soldOut: false, img: "images/tandoori-chicken.webp" },
+
+        // Main dishes
+        { id: "dal-tadka", category: "mains", name: "Dal tadka", price: 160, type: "veg", desc: "Yellow lentils tempered with cumin, garlic and red chilli.", allergens: "milk", jain: true, lessSpicy: true, soldOut: false, img: "images/dal-tadka.webp" },
+        { id: "paneer-butter-masala", category: "mains", name: "Paneer butter masala", price: 250, type: "veg", desc: "Soft paneer cubes in a smooth tomato and butter gravy.", allergens: "milk, nuts", jain: true, lessSpicy: true, soldOut: false, img: "images/paneer-butter-masala.webp" },
+        { id: "aloo-gobi", category: "mains", name: "Aloo gobi", price: 170, type: "veg", desc: "Homestyle cauliflower and potato cooked with turmeric and coriander.", allergens: "none", jain: false, lessSpicy: true, soldOut: false, img: "images/aloo-gobi.webp" },
+        { id: "mix-veg", category: "mains", name: "Mix veg", price: 180, type: "veg", desc: "Seasonal vegetables cooked in a mild spiced onion-tomato masala.", allergens: "milk", jain: true, lessSpicy: true, soldOut: false, img: "images/mix-veg.webp" },
+        { id: "egg-curry", category: "mains", name: "Egg curry", price: 170, type: "egg", desc: "Two boiled eggs simmered in homestyle onion and tomato gravy.", allergens: "egg", jain: false, lessSpicy: true, soldOut: false, img: "images/egg-curry.webp" },
+        { id: "butter-chicken", category: "mains", name: "Butter chicken", price: 320, type: "nonveg", desc: "Tandoor-roasted chicken in a rich tomato and butter gravy.", allergens: "milk, nuts", jain: false, lessSpicy: true, soldOut: false, img: "images/butter-chicken.webp" },
+        { id: "mutton-curry", category: "mains", name: "Mutton curry", price: 380, type: "nonveg", desc: "Slow-cooked bone-in mutton in whole spice gravy.", allergens: "none", jain: false, lessSpicy: false, soldOut: false, img: "images/mutton-curry.webp" },
+
+        // Rice and biryani
+        { id: "jeera-rice", category: "rice", name: "Jeera rice", price: 130, type: "veg", desc: "Fragrant basmati rice tossed with roasted cumin seeds.", allergens: "milk", jain: true, lessSpicy: true, soldOut: false, img: "images/jeera-rice.webp" },
+        { id: "veg-biryani", category: "rice", name: "Veg biryani", price: 200, type: "veg", desc: "Layered basmati rice and vegetables served with raita.", allergens: "milk, nuts", jain: true, lessSpicy: true, soldOut: false, img: "images/veg-biryani.webp" },
+        { id: "egg-biryani", category: "rice", name: "Egg biryani", price: 210, type: "egg", desc: "Spiced basmati rice cooked with boiled eggs and raita.", allergens: "egg, milk", jain: false, lessSpicy: true, soldOut: false, img: "images/egg-biryani.webp" },
+        { id: "chicken-biryani", category: "rice", name: "Chicken biryani", price: 260, type: "nonveg", desc: "Aromatic basmati rice layered with spiced chicken and raita.", allergens: "milk, nuts", jain: false, lessSpicy: true, soldOut: false, img: "images/chicken-biryani.webp" },
+
+        // Breads
+        { id: "roti", category: "breads", name: "Roti", price: 15, type: "veg", desc: "Whole wheat flatbread baked fresh in the tandoor.", allergens: "wheat", jain: true, lessSpicy: true, soldOut: false, img: "images/roti.webp" },
+        { id: "butter-roti", category: "breads", name: "Butter roti", price: 20, type: "veg", desc: "Whole wheat tandoori roti brushed with butter.", allergens: "wheat, milk", jain: true, lessSpicy: true, soldOut: false, img: "images/butter-roti.webp" },
+        { id: "butter-naan", category: "breads", name: "Butter naan", price: 45, type: "veg", desc: "Soft leavened flatbread brushed with melted butter.", allergens: "wheat, milk", jain: true, lessSpicy: true, soldOut: false, img: "images/butter-naan.webp" },
+        { id: "garlic-naan", category: "breads", name: "Garlic naan", price: 60, type: "veg", desc: "Tandoori naan topped with chopped garlic and fresh coriander.", allergens: "wheat, milk", jain: false, lessSpicy: true, soldOut: false, img: "images/garlic-naan.webp" },
+
+        // Sweets and drinks
+        { id: "gulab-jamun", category: "sweets", name: "Gulab jamun 2 pieces", price: 60, type: "veg", desc: "Warm milk-solid dumplings soaked in cardamom syrup.", allergens: "milk, wheat", jain: true, lessSpicy: true, soldOut: false, img: "images/gulab-jamun.webp" },
+        { id: "kheer", category: "sweets", name: "Kheer", price: 80, type: "veg", desc: "Slow-simmered rice pudding with cardamom and almonds.", allergens: "milk, nuts", jain: true, lessSpicy: true, soldOut: true, img: "images/kheer.webp" },
+        { id: "sweet-lassi", category: "sweets", name: "Sweet lassi", price: 70, type: "veg", desc: "Chilled whisked curd drink lightly sweetened.", allergens: "milk", jain: true, lessSpicy: true, soldOut: false, img: "images/sweet-lassi.webp" },
+        { id: "masala-chaas", category: "sweets", name: "Masala chaas", price: 40, type: "veg", desc: "Chilled buttermilk with roasted cumin and fresh coriander.", allergens: "milk", jain: true, lessSpicy: true, soldOut: false, img: "images/masala-chaas.webp" },
+        { id: "water-bottle", category: "sweets", name: "Water bottle", price: 20, type: "veg", desc: "1 litre sealed drinking water bottle.", allergens: "none", jain: true, lessSpicy: true, soldOut: false, img: "images/water-bottle.webp" }
+      ]
+    };
+
+    // Optional query overrides for verification (pureVeg=1, delivery=0, testTime=16:00)
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("pureVeg") === "1") CONFIG.pureVeg = true;
+    if (params.get("delivery") === "0") CONFIG.delivery = false;
+
+    // =========================================================================
+    // HELPERS: IST Time, Currency, Accessibility Announcer
+    // =========================================================================
+    function formatINR(num) {
+      return "₹" + Number(num).toLocaleString("en-IN");
+    }
+
+    function esc(t) {
+      return t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    }
+
+    // Redrawing a list must not lose the keyboard position
+    function keepFocus(draw) {
+      const a = document.activeElement;
+      const box = a && a.closest("#popular-grid, #menu-container, #basket-list, #thali");
+      const row = box && box.id !== "thali" && box.id !== "basket-list" ? a.dataset.id : null;
+      const attr = a && Array.from(a.attributes || []).find(x => /^data-(thali|basket)/.test(x.name));
+      draw();
+      if (!box || document.contains(a)) return;
+      const next = row
+        ? box.querySelector(`[data-action="${a.dataset.action}"][data-id="${row}"]`) || box.querySelector(`[data-action="inc-dish"][data-id="${row}"], [data-action="add-dish"][data-id="${row}"]`)
+        : attr && box.querySelector(`[${attr.name}="${attr.value}"]`);
+      if (next) next.focus({ preventScroll: true });
+      else if (box.id === "basket-list") {
+        const h = document.querySelector("#basket-heading");
+        if (h) { h.tabIndex = h.tabIndex < 0 ? -1 : h.tabIndex; h.focus({ preventScroll: true }); }
+      }
+    }
+
+    function announce(msg) {
+      const el = document.getElementById("live-announcer");
+      el.textContent = "";
+      setTimeout(() => { el.textContent = msg; }, 30);
+    }
+
+    function getISTNow() {
+      const now = new Date();
+      const istStr = now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" });
+      const ist = new Date(istStr);
+      const testTime = params.get("testTime");
+      if (testTime && /^\d{1,2}:\d{2}$/.test(testTime)) {
+        const [hh, mm] = testTime.split(":").map(Number);
+        ist.setHours(hh, mm, 0, 0);
+      }
+      return ist;
+    }
+
+    function getISTMinutes(dateObj) {
+      return dateObj.getHours() * 60 + dateObj.getMinutes();
+    }
+
+    function formatShortDate(dateObj) {
+      return dateObj.toLocaleDateString("en-GB", {
+        weekday: "short",
+        day: "numeric",
+        month: "short"
+      }).replace(",", "");
+    }
+
+    function formatDateLabel(dateObj, offset) {
+      const base = dateObj.toLocaleDateString("en-GB", {
+        weekday: "short",
+        day: "numeric",
+        month: "short"
+      });
+      if (offset === 0) return `Today (${base})`;
+      if (offset === 1) return `Tomorrow (${base})`;
+      return base;
+    }
+
+    function getKitchenStatus(istDate) {
+      const mins = getISTMinutes(istDate);
+      const t = CONFIG.timings;
+      if (mins >= t.lunchStart && mins < t.lunchEnd) {
+        return {
+          open: true,
+          period: "lunch",
+          lastOrderPassed: mins >= t.lunchLastOrder,
+          detail: "Lunch open till 3:30 PM (last order 3:00 PM)"
+        };
+      }
+      if (mins >= t.dinnerStart && mins < t.dinnerEnd) {
+        return {
+          open: true,
+          period: "dinner",
+          lastOrderPassed: mins >= t.dinnerLastOrder,
+          detail: "Dinner open till 11:00 PM (last order 10:30 PM)"
+        };
+      }
+      if (mins < t.lunchStart) {
+        return { open: false, nextPeriod: "lunch", nextDayOffset: 0, detail: "Opens at 12:00 PM for lunch" };
+      }
+      if (mins >= t.lunchEnd && mins < t.dinnerStart) {
+        return { open: false, nextPeriod: "dinner", nextDayOffset: 0, detail: "Opens at 7:00 PM for dinner" };
+      }
+      return { open: false, nextPeriod: "lunch", nextDayOffset: 1, detail: "Opens tomorrow at 12:00 PM" };
+    }
+
+    function dietInfo(type) {
+      if (type === "nonveg") return { label: "Non-veg", cls: "diet-mark--nonveg" };
+      if (type === "egg") return { label: "Contains egg", cls: "diet-mark--egg" };
+      return { label: "Veg", cls: "" };
+    }
+
+    function dietBadgeHTML(type) {
+      const d = dietInfo(type);
+      return `<span class="diet-badge"><span class="diet-mark ${d.cls}" aria-hidden="true"></span><span>${d.label}</span></span>`;
+    }
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    const state = {
+      filter: "all",
+      search: "",
+      basket: [], // { uid, kind: 'dish'|'thali', dishId, name, price, qty, spice, note, thaliData }
+      editingThaliUid: null,
+      thali: {
+        curries: [],
+        dal: false,
+        rotis: 0,
+        sweet: false,
+        drink: false
+      },
+      modalDishId: null,
+      spice: "medium"
+    };
+
+    function getVisibleMenu() {
+      return CONFIG.menu.filter(d => !CONFIG.pureVeg || d.type === "veg");
+    }
+
+    // =========================================================================
+    // INIT SETTINGS (pureVeg, delivery, status)
+    // =========================================================================
+    function applyConfigFlags() {
+      document.getElementById("header-name").textContent = CONFIG.name;
+      document.getElementById("mobile-nav-brand").textContent = CONFIG.name;
+      document.getElementById("footer-name").textContent = CONFIG.name;
+
+      if (CONFIG.pureVeg) {
+        document.getElementById("pure-veg-badge").hidden = false;
+        document.getElementById("kitchen-fact-title").textContent = "Pure veg kitchen";
+        document.getElementById("kitchen-fact-sub").textContent = "100% vegetarian cooking";
+        document.getElementById("kitchen-fact-example").hidden = true;
+        document.getElementById("filter-veg").hidden = true;
+        document.getElementById("filter-nonveg").hidden = true;
+        document.getElementById("faq-veg-answer").textContent = "Yes. Hing & Dhania is a pure veg kitchen.";
+      }
+
+      if (!CONFIG.delivery) {
+        document.getElementById("hero-lead").textContent = "See the menu, order for pick-up, or book a table. All on WhatsApp.";
+        document.getElementById("fulfilment-fact-title").textContent = "Dine-in or pick-up";
+        document.getElementById("delivery-radio-wrap").hidden = true;
+        document.getElementById("delivery-charge-note").hidden = true;
+        document.getElementById("order-address-field").hidden = true;
+      }
+
+      const ist = getISTNow();
+      const status = getKitchenStatus(ist);
+      const pill = document.getElementById("open-status-pill");
+      const detail = document.getElementById("open-status-detail");
+      if (status.open) {
+        pill.textContent = "Open now";
+        pill.className = "status-pill status-pill--open";
+      } else {
+        pill.textContent = "Closed now";
+        pill.className = "status-pill status-pill--closed";
+      }
+      detail.textContent = status.detail;
+    }
+
+    // =========================================================================
+    // POPULAR TODAY
+    // =========================================================================
+    function renderPopular() {
+      const grid = document.getElementById("popular-grid");
+      const available = getVisibleMenu().filter(d => !d.soldOut);
+      let picks = CONFIG.popularIds
+        .map(id => available.find(d => d.id === id))
+        .filter(Boolean);
+
+      if (picks.length < 3) {
+        for (const d of available) {
+          if (!picks.some(p => p.id === d.id)) picks.push(d);
+          if (picks.length === 3) break;
+        }
+      }
+
+      grid.innerHTML = picks.map(d => {
+        const qty = getDishQty(d.id);
+        return `
+          <article class="popular-card">
+            <div class="photo-wrap">
+              <span class="example-tag">Example</span>
+              <img class="popular-card__img" src="${d.img}" alt="${d.name}" width="360" height="360" loading="lazy">
+            </div>
+            <div class="popular-card__body">
+              ${dietBadgeHTML(d.type)}
+              <h3 style="margin:0;">${d.name}</h3>
+              <p style="margin:0;font-size:15px;color:var(--muted);">${d.desc}</p>
+              <div class="popular-card__row">
+                <span class="price-text">${formatINR(d.price)}</span>
+                <div class="qty-slot">${renderQtyControl(d.id, qty, d.name)}</div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // MENU RENDERING & FILTERING
+    // =========================================================================
+    function renderCategoryTabs() {
+      const bar = document.getElementById("cat-bar");
+      bar.innerHTML = CONFIG.categories.map((c, idx) =>
+        `<a href="#cat-${c.id}" class="cat-tab${idx === 0 ? " is-active" : ""}" data-cat="${c.id}">${c.name}</a>`
+      ).join("");
+    }
+
+    function getDishQty(dishId) {
+      return state.basket
+        .filter(item => item.kind === "dish" && item.dishId === dishId)
+        .reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function renderQtyControl(dishId, qty, dishName) {
+      if (qty > 0) {
+        return `
+          <div class="stepper">
+            <button type="button" data-action="dec-dish" data-id="${dishId}" aria-label="Remove one ${dishName}">−</button>
+            <span>${qty}</span>
+            <button type="button" data-action="inc-dish" data-id="${dishId}" aria-label="Add one more ${dishName}">+</button>
+          </div>
+        `;
+      }
+      return `<button type="button" class="btn btn--primary btn-add" data-action="add-dish" data-id="${dishId}" aria-label="Add ${dishName}">Add</button>`;
+    }
+
+    function renderMenu() {
+      const container = document.getElementById("menu-container");
+      const emptyEl = document.getElementById("menu-empty");
+      const q = state.search.trim().toLowerCase();
+
+      const filtered = getVisibleMenu().filter(d => {
+        if (state.filter === "veg" && d.type !== "veg") return false;
+        if (state.filter === "nonveg" && d.type === "veg") return false;
+        if (state.filter === "jain" && !d.jain) return false;
+        if (state.filter === "lessSpicy" && !d.lessSpicy) return false;
+        if (q && !d.name.toLowerCase().includes(q) && !d.desc.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = "";
+        emptyEl.hidden = false;
+        return;
+      }
+      emptyEl.hidden = true;
+
+      container.innerHTML = CONFIG.categories.map(cat => {
+        const items = filtered.filter(d => d.category === cat.id);
+        if (!items.length) return "";
+        return `
+          <div class="menu-group" id="cat-${cat.id}">
+            <h3 class="menu-group__title">${cat.name}</h3>
+            <ul class="menu-list">
+              ${items.map(d => {
+                const qty = getDishQty(d.id);
+                return `
+                  <li class="menu-row">
+                    <div class="menu-row__info">
+                      ${dietBadgeHTML(d.type)}
+                      <div>
+                        <button type="button" class="menu-row__name-btn" data-action="open-dish" data-id="${d.id}">${d.name}</button>
+                      </div>
+                      <p class="menu-row__desc">${d.desc}</p>
+                      <div class="menu-row__price">${formatINR(d.price)}</div>
+                    </div>
+                    <div class="menu-row__aside">
+                      <div class="menu-row__thumb">
+                        <span class="example-tag">Example</span>
+                        <img src="${d.img}" alt="${d.name}" width="84" height="84" loading="lazy">
+                      </div>
+                      <div class="qty-slot">
+                        ${d.soldOut
+                          ? `<span class="sold-out-tag">Sold out today</span>`
+                          : renderQtyControl(d.id, qty, d.name)}
+                      </div>
+                    </div>
+                  </li>
+                `;
+              }).join("")}
+            </ul>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // THALI BUILDER
+    // =========================================================================
+    function getVisibleCurries() {
+      return CONFIG.thali.curries.filter(c => !CONFIG.pureVeg || c.type === "veg");
+    }
+
+    function calculateThaliPrice() {
+      let total = CONFIG.thali.basePrice;
+      for (const id of state.thali.curries) {
+        const c = CONFIG.thali.curries.find(x => x.id === id);
+        if (c) total += c.price;
+      }
+      if (state.thali.dal) total += CONFIG.thali.dal.price;
+      total += state.thali.rotis * CONFIG.thali.rotiPrice;
+      if (state.thali.sweet) total += CONFIG.thali.sweet.price;
+      if (state.thali.drink) total += CONFIG.thali.drink.price;
+      return total;
+    }
+
+    function getThaliDescription() {
+      const parts = [];
+      state.thali.curries.forEach(id => {
+        const c = CONFIG.thali.curries.find(x => x.id === id);
+        if (c) parts.push(c.name);
+      });
+      if (state.thali.dal) parts.push(CONFIG.thali.dal.name);
+      if (state.thali.rotis > 0) parts.push(`${state.thali.rotis} ${state.thali.rotis === 1 ? "roti" : "rotis"}`);
+      if (state.thali.sweet) parts.push(CONFIG.thali.sweet.name);
+      if (state.thali.drink) parts.push(CONFIG.thali.drink.name);
+      if (parts.length === 0) return "Thali with rice, salad, pickle and papad";
+      return "Thali with " + parts.join(", ");
+    }
+
+    function getThaliDietStatus() {
+      const nonVeg = [];
+      const egg = [];
+      state.thali.curries.forEach(id => {
+        const c = CONFIG.thali.curries.find(x => x.id === id);
+        if (c && c.type === "nonveg") nonVeg.push(c.name);
+        if (c && c.type === "egg") egg.push(c.name);
+      });
+      if (nonVeg.length) return { veg: false, text: `Non-veg (${nonVeg.join(", ")})` };
+      if (egg.length) return { veg: false, text: `Contains egg (${egg.join(", ")})` };
+      return { veg: true, text: "This thali is veg" };
+    }
+
+    function renderThaliControls() {
+      keepFocus(drawThaliControls);
+    }
+
+    function drawThaliControls() {
+      const curriesWrap = document.getElementById("thali-curries-list");
+      curriesWrap.innerHTML = getVisibleCurries().map(c => {
+        const active = state.thali.curries.includes(c.id);
+        return `
+          <button type="button" class="opt-btn" data-thali-curry="${c.id}" aria-pressed="${active}">
+            <span class="opt-btn__left">
+              ${dietBadgeHTML(c.type)}
+              <span>${c.label}</span>
+            </span>
+            <span class="opt-btn__price">+${formatINR(c.price)}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("thali-curry-count").textContent = `${state.thali.curries.length} of 3 picked`;
+
+      document.getElementById("thali-dal-list").innerHTML = `
+        <button type="button" class="opt-btn" data-thali-dal="0" aria-pressed="${!state.thali.dal}">
+          <span>None</span>
+          <span class="opt-btn__price">₹0</span>
+        </button>
+        <button type="button" class="opt-btn" data-thali-dal="1" aria-pressed="${state.thali.dal}">
+          <span class="opt-btn__left">${dietBadgeHTML("veg")}<span>${CONFIG.thali.dal.label}</span></span>
+          <span class="opt-btn__price">+${formatINR(CONFIG.thali.dal.price)}</span>
+        </button>
+      `;
+
+      document.getElementById("thali-roti-val").textContent = String(state.thali.rotis);
+      document.getElementById("thali-roti-cost").textContent = formatINR(state.thali.rotis * CONFIG.thali.rotiPrice);
+
+      document.getElementById("thali-sweet-list").innerHTML = `
+        <button type="button" class="opt-btn" data-thali-sweet="0" aria-pressed="${!state.thali.sweet}">
+          <span>None</span>
+          <span class="opt-btn__price">₹0</span>
+        </button>
+        <button type="button" class="opt-btn" data-thali-sweet="1" aria-pressed="${state.thali.sweet}">
+          <span class="opt-btn__left">${dietBadgeHTML("veg")}<span>${CONFIG.thali.sweet.label}</span></span>
+          <span class="opt-btn__price">+${formatINR(CONFIG.thali.sweet.price)}</span>
+        </button>
+      `;
+
+      document.getElementById("thali-drink-list").innerHTML = `
+        <button type="button" class="opt-btn" data-thali-drink="0" aria-pressed="${!state.thali.drink}">
+          <span>None</span>
+          <span class="opt-btn__price">₹0</span>
+        </button>
+        <button type="button" class="opt-btn" data-thali-drink="1" aria-pressed="${state.thali.drink}">
+          <span class="opt-btn__left">${dietBadgeHTML("veg")}<span>${CONFIG.thali.drink.label}</span></span>
+          <span class="opt-btn__price">+${formatINR(CONFIG.thali.drink.price)}</span>
+        </button>
+      `;
+
+      updateThaliPlate();
+    }
+
+    function updateThaliPlate() {
+      // Update SVG bowls
+      for (let i = 0; i < 3; i++) {
+        const fill = document.getElementById(`plate-curry-${i + 1}-fill`);
+        const lbl = document.getElementById(`plate-curry-${i + 1}-label`);
+        const id = state.thali.curries[i];
+        const c = id ? CONFIG.thali.curries.find(x => x.id === id) : null;
+        if (c) {
+          fill.setAttribute("fill", c.color);
+          fill.setAttribute("opacity", "1");
+          lbl.textContent = c.label.split(" ")[0];
+          lbl.setAttribute("fill", "#FFFFFF");
+        } else {
+          fill.setAttribute("opacity", "0");
+          lbl.textContent = `Curry ${i + 1}`;
+          lbl.setAttribute("fill", "#1A241F");
+        }
+      }
+
+      const dalFill = document.getElementById("plate-dal-fill");
+      const dalLbl = document.getElementById("plate-dal-label");
+      dalFill.setAttribute("opacity", state.thali.dal ? "1" : "0");
+      dalLbl.textContent = state.thali.dal ? "Dal tadka" : "Dal";
+
+      const rotiFill = document.getElementById("plate-roti-fill");
+      const rotiLbl = document.getElementById("plate-roti-label");
+      rotiFill.setAttribute("opacity", state.thali.rotis > 0 ? "1" : "0");
+      rotiLbl.textContent = `${state.thali.rotis} ${state.thali.rotis === 1 ? "roti" : "rotis"}`;
+
+      const sweetFill = document.getElementById("plate-sweet-fill");
+      const sweetLbl = document.getElementById("plate-sweet-label");
+      sweetFill.setAttribute("opacity", state.thali.sweet ? "1" : "0");
+      sweetLbl.setAttribute("fill", state.thali.sweet ? "#FFFFFF" : "#1A241F");
+      sweetLbl.textContent = state.thali.sweet ? "Jamun" : "Sweet";
+
+      const drinkFill = document.getElementById("plate-drink-fill");
+      const drinkLbl = document.getElementById("plate-drink-label");
+      drinkFill.setAttribute("opacity", state.thali.drink ? "1" : "0");
+      drinkLbl.textContent = state.thali.drink ? "Chaas" : "Drink";
+
+      // Update summary & price
+      document.getElementById("thali-summary").textContent = getThaliDescription();
+      const diet = getThaliDietStatus();
+      const dietEl = document.getElementById("thali-diet");
+      dietEl.textContent = diet.text;
+      dietEl.style.color = diet.veg ? "var(--green)" : "var(--chilli)";
+
+      const priceEl = document.getElementById("thali-price");
+      const newPrice = formatINR(calculateThaliPrice());
+      if (priceEl.textContent !== newPrice) {
+        priceEl.textContent = newPrice;
+        priceEl.classList.remove("price-slide");
+        void priceEl.offsetWidth;
+        priceEl.classList.add("price-slide");
+      }
+
+      const addBtn = document.getElementById("thali-add-btn");
+      addBtn.textContent = state.editingThaliUid ? "Save thali changes" : "Add this thali";
+      if (state.thali.curries.length > 0) {
+        document.getElementById("thali-error").hidden = true;
+      }
+    }
+
+    // =========================================================================
+    // BASKET & ORDER LOGIC
+    // =========================================================================
+    function addDishToBasket(dishId, spice = state.spice, note = "") {
+      const dish = CONFIG.menu.find(d => d.id === dishId);
+      if (!dish || dish.soldOut) return;
+      const cleanNote = note.trim();
+      const existing = state.basket.find(
+        i => i.kind === "dish" && i.dishId === dishId && i.spice === spice && i.note === cleanNote
+      );
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.basket.push({
+          uid: "d_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          kind: "dish",
+          dishId: dish.id,
+          name: dish.name,
+          price: dish.price,
+          qty: 1,
+          spice,
+          note: cleanNote
+        });
+      }
+      refreshOrderUI();
+      announce(`${dish.name} added. Total ${formatINR(getBasketTotal())}.`);
+    }
+
+    function changeDishQty(dishId, delta) {
+      const idx = state.basket.findLastIndex(i => i.kind === "dish" && i.dishId === dishId);
+      if (idx === -1) return;
+      state.basket[idx].qty += delta;
+      if (state.basket[idx].qty <= 0) {
+        state.basket.splice(idx, 1);
+      }
+      refreshOrderUI();
+      announce(`Updated order. Total ${formatINR(getBasketTotal())}.`);
+    }
+
+    function getBasketTotal() {
+      return state.basket.reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+
+    function getBasketCount() {
+      return state.basket.reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function refreshOrderUI() {
+      keepFocus(() => {
+        renderPopular();
+        renderMenu();
+        renderBasket();
+      });
+      updateBottomBar();
+      populateOrderTimes();
+    }
+
+    // An edited thali that was removed is added as a new one
+    function dropEdit() {
+      if (state.editingThaliUid && !state.basket.some(i => i.uid === state.editingThaliUid)) {
+        state.editingThaliUid = null;
+        updateThaliPlate();
+      }
+    }
+
+    function renderBasket() {
+      const emptyEl = document.getElementById("basket-empty");
+      const filledEl = document.getElementById("basket-filled");
+      const listEl = document.getElementById("basket-list");
+      const total = getBasketTotal();
+      const count = getBasketCount();
+
+      const headerBtn = document.getElementById("header-order-btn");
+      headerBtn.textContent = count > 0 ? `Order (${count})` : "Order food";
+
+      if (state.basket.length === 0) {
+        emptyEl.hidden = false;
+        filledEl.hidden = true;
+        return;
+      }
+      emptyEl.hidden = true;
+      filledEl.hidden = false;
+
+      listEl.innerHTML = state.basket.map(item => {
+        const metaParts = [];
+        if (item.kind === "dish") {
+          if (item.spice && item.spice !== "medium") metaParts.push(item.spice);
+          if (item.note) metaParts.push(esc(item.note));
+        } else {
+          metaParts.push(item.desc);
+        }
+        return `
+          <li class="basket-item">
+            <div class="basket-item__info">
+              <div class="basket-item__name">${item.name}</div>
+              ${metaParts.length ? `<div class="basket-item__meta">${metaParts.join(" · ")}</div>` : ""}
+              <div class="price-text" style="font-size:1rem;">${formatINR(item.price * item.qty)}</div>
+            </div>
+            <div class="basket-item__actions">
+              ${item.kind === "thali" ? `<button type="button" class="link-btn" data-basket-edit="${item.uid}">Edit</button>` : ""}
+              <div class="stepper">
+                <button type="button" data-basket-dec="${item.uid}" aria-label="Decrease ${item.name}">−</button>
+                <span>${item.qty}</span>
+                <button type="button" data-basket-inc="${item.uid}" aria-label="Increase ${item.name}">+</button>
+              </div>
+              <button type="button" class="link-btn link-btn--danger" data-basket-remove="${item.uid}" aria-label="Remove ${item.name}">Remove</button>
+            </div>
+          </li>
+        `;
+      }).join("");
+
+      document.getElementById("basket-total").textContent = formatINR(total);
+    }
+
+    function updateBottomBar() {
+      const bar = document.getElementById("bottom-bar");
+      const count = getBasketCount();
+      const total = getBasketTotal();
+      if (count === 0) {
+        bar.hidden = true;
+        return;
+      }
+      bar.hidden = false;
+      document.getElementById("bottom-bar-text").textContent =
+        `${count} ${count === 1 ? "item" : "items"}, ${formatINR(total)}`;
+    }
+
+    function populateOrderTimes() {
+      const ist = getISTNow();
+      const status = getKitchenStatus(ist);
+      const mins = getISTMinutes(ist);
+      const select = document.getElementById("order-time");
+      const closedNote = document.getElementById("order-closed-note");
+      const options = [];
+
+      if (status.open && !status.lastOrderPassed) {
+        const dayStr = formatShortDate(ist);
+        options.push(`<option value="As soon as possible">As soon as possible</option>`);
+        const slotList = status.period === "lunch" ? CONFIG.slots.lunch : CONFIG.slots.dinner;
+        slotList.forEach(s => {
+          if (s.startMin > mins) {
+            options.push(`<option value="${dayStr}, ${s.label}">${dayStr}, ${s.label}</option>`);
+          }
+        });
+        if (status.period === "lunch") {
+          CONFIG.slots.dinner.forEach(s => {
+            options.push(`<option value="${dayStr}, ${s.label}">${dayStr}, ${s.label}</option>`);
+          });
+        }
+        closedNote.hidden = true;
+      } else {
+        const targetDate = new Date(ist);
+        if (!status.open && status.nextDayOffset === 1) {
+          targetDate.setDate(targetDate.getDate() + 1);
+        } else if (status.open && status.period === "dinner" && status.lastOrderPassed) {
+          targetDate.setDate(targetDate.getDate() + 1);
+        }
+        const dayStr = formatShortDate(targetDate);
+        const nextSlots = (status.nextPeriod === "dinner" || (status.open && status.period === "lunch"))
+          ? CONFIG.slots.dinner
+          : CONFIG.slots.lunch;
+
+        nextSlots.forEach(s => {
+          options.push(`<option value="${dayStr}, ${s.label}">${dayStr}, ${s.label}</option>`);
+        });
+        closedNote.hidden = false;
+        closedNote.textContent = status.open
+          ? "Last order time has passed for this session. Showing next opening slots."
+          : `Kitchen is closed right now. ${status.detail}. Showing slots from next opening.`;
+      }
+
+      const picked = select.value;
+      select.innerHTML = options.join("");
+      if (Array.from(select.options).some(o => o.value === picked)) select.value = picked;
+    }
+
+    // =========================================================================
+    // TABLE BOOKING
+    // =========================================================================
+    function initTableBooking() {
+      const peopleSel = document.getElementById("table-people");
+      let pHtml = "";
+      for (let i = 1; i <= CONFIG.tableMaxPeople; i++) {
+        pHtml += `<option value="${i}"${i === 2 ? " selected" : ""}>${i} ${i === 1 ? "person" : "people"}</option>`;
+      }
+      peopleSel.innerHTML = pHtml;
+
+      const ist = getISTNow();
+      const dateSel = document.getElementById("table-date");
+      let dHtml = "";
+      for (let offset = 0; offset <= 30; offset++) {
+        const d = new Date(ist);
+        d.setDate(ist.getDate() + offset);
+        const val = formatShortDate(d);
+        dHtml += `<option value="${val}" data-offset="${offset}">${formatDateLabel(d, offset)}</option>`;
+      }
+      dateSel.innerHTML = dHtml;
+
+      // Default meal to dinner if lunch has ended
+      const mins = getISTMinutes(ist);
+      if (mins >= CONFIG.timings.lunchLastOrder && mins < CONFIG.timings.dinnerLastOrder) {
+        const dinnerRadio = document.querySelector('input[name="meal"][value="dinner"]');
+        if (dinnerRadio) dinnerRadio.checked = true;
+      }
+      if (mins >= CONFIG.slots.dinner[CONFIG.slots.dinner.length - 1].startMin) {
+        dateSel.selectedIndex = 1;
+      }
+      updateTableSlots();
+    }
+
+    function updateTableSlots() {
+      const dateSel = document.getElementById("table-date");
+      const selectedOpt = dateSel.options[dateSel.selectedIndex];
+      const offset = Number(selectedOpt ? selectedOpt.dataset.offset : 0);
+      const meal = document.querySelector('input[name="meal"]:checked').value;
+      const slotSel = document.getElementById("table-slot");
+      const slotErr = document.getElementById("table-slot-error");
+
+      const ist = getISTNow();
+      const nowMins = getISTMinutes(ist);
+      const allSlots = meal === "lunch" ? CONFIG.slots.lunch : CONFIG.slots.dinner;
+      const available = offset === 0 ? allSlots.filter(s => s.startMin > nowMins) : allSlots;
+
+      if (available.length === 0) {
+        slotSel.innerHTML = `<option value="">No slots left today for ${meal}</option>`;
+        slotErr.hidden = false;
+        slotErr.textContent = `All ${meal} slots for today have passed. Please pick Dinner or tomorrow's date.`;
+      } else {
+        slotErr.hidden = true;
+        slotSel.innerHTML = available.map(s => `<option value="${s.short}">${s.short}</option>`).join("");
+      }
+    }
+
+    // =========================================================================
+    // PARTY WHATSAPP LINK
+    // =========================================================================
+    function updatePartyLink() {
+      const occasion = document.getElementById("party-occasion").value;
+      const msg = `[Test party enquiry from the sample restaurant website]\nHi ${CONFIG.name}! I want to ask about a party / bulk order for: ${occasion}.`;
+      document.getElementById("party-wa-btn").href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    }
+
+    // =========================================================================
+    // MODAL & MOBILE NAV FOCUS MANAGEMENT
+    // =========================================================================
+    let lastFocusedEl = null;
+
+    function openDishModal(dishId, triggerEl) {
+      const dish = CONFIG.menu.find(d => d.id === dishId);
+      if (!dish) return;
+      lastFocusedEl = triggerEl || document.activeElement;
+      state.modalDishId = dishId;
+
+      document.getElementById("modal-diet").innerHTML = dietBadgeHTML(dish.type);
+      document.getElementById("modal-dish-name").textContent = dish.name;
+      const img = document.getElementById("modal-dish-img");
+      img.src = dish.img;
+      img.alt = dish.name;
+      document.getElementById("modal-dish-desc").textContent = dish.desc;
+      document.getElementById("modal-dish-allergens").textContent = dish.allergens;
+      document.getElementById("modal-dish-price").textContent = formatINR(dish.price);
+      document.getElementById("modal-note").value = "";
+      document.querySelector(`input[name="modalSpice"][value="${state.spice}"]`).checked = true;
+
+      document.getElementById("modal-add-controls").hidden = dish.soldOut;
+      document.getElementById("modal-sold-out").hidden = !dish.soldOut;
+
+      const backdrop = document.getElementById("dish-modal-backdrop");
+      backdrop.hidden = false;
+      document.getElementById("modal-close").focus();
+    }
+
+    function closeDishModal() {
+      const backdrop = document.getElementById("dish-modal-backdrop");
+      if (backdrop.hidden) return;
+      backdrop.hidden = true;
+      state.modalDishId = null;
+      if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+        lastFocusedEl.focus();
+      }
+    }
+
+    function openMobileNav() {
+      lastFocusedEl = document.activeElement;
+      const nav = document.getElementById("mobile-nav");
+      nav.hidden = false;
+      document.getElementById("menu-toggle").setAttribute("aria-expanded", "true");
+      document.getElementById("mobile-nav-close").focus();
+    }
+
+    function closeMobileNav() {
+      const nav = document.getElementById("mobile-nav");
+      if (nav.hidden) return;
+      nav.hidden = true;
+      document.getElementById("menu-toggle").setAttribute("aria-expanded", "false");
+      if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+        lastFocusedEl.focus();
+      }
+    }
+
+    function trapFocus(container, e) {
+      if (e.key !== "Tab") return;
+      const focusables = container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      const list = Array.from(focusables).filter(el => el.offsetParent !== null);
+      if (!list.length) return;
+      const first = list[0];
+      const last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    function bindEvents() {
+      // Mobile nav
+      document.getElementById("menu-toggle").addEventListener("click", openMobileNav);
+      document.getElementById("mobile-nav-close").addEventListener("click", closeMobileNav);
+      document.getElementById("mobile-nav").addEventListener("click", e => {
+        if (e.target.closest("a")) closeMobileNav();
+      });
+      document.getElementById("mobile-nav").addEventListener("keydown", e => {
+        if (e.key === "Escape") closeMobileNav();
+        else trapFocus(e.currentTarget, e);
+      });
+
+      // Modal
+      document.getElementById("modal-close").addEventListener("click", closeDishModal);
+      document.getElementById("dish-modal-backdrop").addEventListener("click", e => {
+        if (e.target === e.currentTarget) closeDishModal();
+      });
+      document.getElementById("dish-modal-backdrop").addEventListener("keydown", e => {
+        if (e.key === "Escape") closeDishModal();
+        else trapFocus(e.currentTarget.querySelector(".modal"), e);
+      });
+      document.getElementById("modal-add-btn").addEventListener("click", () => {
+        if (!state.modalDishId) return;
+        const spice = document.querySelector('input[name="modalSpice"]:checked').value;
+        const note = document.getElementById("modal-note").value;
+        addDishToBasket(state.modalDishId, spice, note);
+        closeDishModal();
+      });
+
+      // Delegated clicks for Popular + Menu
+      document.addEventListener("click", e => {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+        if (action === "add-dish") addDishToBasket(id);
+        if (action === "inc-dish") changeDishQty(id, 1);
+        if (action === "dec-dish") changeDishQty(id, -1);
+        if (action === "open-dish") openDishModal(id, btn);
+      });
+
+      // Filters & search
+      document.getElementById("filter-row").addEventListener("click", e => {
+        const chip = e.target.closest(".filter-chip");
+        if (!chip) return;
+        state.filter = chip.dataset.filter;
+        document.querySelectorAll(".filter-chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+        renderMenu();
+      });
+
+      document.getElementById("menu-search").addEventListener("input", e => {
+        state.search = e.target.value;
+        renderMenu();
+      });
+
+      // Category tab highlight on click
+      document.getElementById("cat-bar").addEventListener("click", e => {
+        const tab = e.target.closest(".cat-tab");
+        if (!tab) return;
+        document.querySelectorAll(".cat-tab").forEach(t => t.classList.toggle("is-active", t === tab));
+      });
+
+      // Thali controls
+      document.getElementById("thali-curries-list").addEventListener("click", e => {
+        const btn = e.target.closest("[data-thali-curry]");
+        if (!btn) return;
+        const id = btn.dataset.thaliCurry;
+        const idx = state.thali.curries.indexOf(id);
+        if (idx >= 0) {
+          state.thali.curries.splice(idx, 1);
+        } else if (state.thali.curries.length < 3) {
+          state.thali.curries.push(id);
+        } else {
+          announce("You can pick up to 3 curries in one thali.");
+          return;
+        }
+        renderThaliControls();
+        announce(`Thali updated. ${formatINR(calculateThaliPrice())}.`);
+      });
+
+      document.getElementById("thali-dal-list").addEventListener("click", e => {
+        const btn = e.target.closest("[data-thali-dal]");
+        if (!btn) return;
+        state.thali.dal = btn.dataset.thaliDal === "1";
+        renderThaliControls();
+        announce(`Thali updated. ${formatINR(calculateThaliPrice())}.`);
+      });
+
+      document.getElementById("thali-sweet-list").addEventListener("click", e => {
+        const btn = e.target.closest("[data-thali-sweet]");
+        if (!btn) return;
+        state.thali.sweet = btn.dataset.thaliSweet === "1";
+        renderThaliControls();
+        announce(`Thali updated. ${formatINR(calculateThaliPrice())}.`);
+      });
+
+      document.getElementById("thali-drink-list").addEventListener("click", e => {
+        const btn = e.target.closest("[data-thali-drink]");
+        if (!btn) return;
+        state.thali.drink = btn.dataset.thaliDrink === "1";
+        renderThaliControls();
+        announce(`Thali updated. ${formatINR(calculateThaliPrice())}.`);
+      });
+
+      document.getElementById("thali-roti-minus").addEventListener("click", () => {
+        if (state.thali.rotis > 0) {
+          state.thali.rotis -= 1;
+          renderThaliControls();
+          announce(`${state.thali.rotis} rotis. ${formatINR(calculateThaliPrice())}.`);
+        }
+      });
+
+      document.getElementById("thali-roti-plus").addEventListener("click", () => {
+        if (state.thali.rotis < CONFIG.thali.maxRotis) {
+          state.thali.rotis += 1;
+          renderThaliControls();
+          announce(`${state.thali.rotis} rotis. ${formatINR(calculateThaliPrice())}.`);
+        }
+      });
+
+      document.getElementById("thali-reset-btn").addEventListener("click", () => {
+        state.thali = { curries: [], dal: false, rotis: 0, sweet: false, drink: false };
+        state.editingThaliUid = null;
+        renderThaliControls();
+        announce("Thali reset.");
+      });
+
+      document.getElementById("thali-add-btn").addEventListener("click", () => {
+        if (state.thali.curries.length === 0) {
+          document.getElementById("thali-error").hidden = false;
+          announce("Please pick at least 1 curry.");
+          return;
+        }
+        const price = calculateThaliPrice();
+        const descParts = [];
+        state.thali.curries.forEach(id => {
+          const c = CONFIG.thali.curries.find(x => x.id === id);
+          if (c) descParts.push(c.name);
+        });
+        if (state.thali.dal) descParts.push(CONFIG.thali.dal.name);
+        if (state.thali.rotis > 0) descParts.push(`${state.thali.rotis} ${state.thali.rotis === 1 ? "roti" : "rotis"}`);
+        if (state.thali.sweet) descParts.push(CONFIG.thali.sweet.name);
+        if (state.thali.drink) descParts.push(CONFIG.thali.drink.name);
+        const desc = descParts.join(", ");
+
+        if (state.editingThaliUid) {
+          const item = state.basket.find(i => i.uid === state.editingThaliUid);
+          if (item) {
+            item.price = price;
+            item.desc = desc;
+            item.thaliData = JSON.parse(JSON.stringify(state.thali));
+          }
+          state.editingThaliUid = null;
+        } else {
+          state.basket.push({
+            uid: "t_" + Date.now(),
+            kind: "thali",
+            name: "My thali",
+            desc,
+            price,
+            qty: 1,
+            thaliData: JSON.parse(JSON.stringify(state.thali))
+          });
+        }
+
+        state.thali = { curries: [], dal: false, rotis: 0, sweet: false, drink: false };
+        renderThaliControls();
+        refreshOrderUI();
+        announce(`Thali added to order. Total ${formatINR(getBasketTotal())}.`);
+      });
+
+      // Basket item actions
+      document.getElementById("basket-list").addEventListener("click", e => {
+        const inc = e.target.closest("[data-basket-inc]");
+        const dec = e.target.closest("[data-basket-dec]");
+        const rem = e.target.closest("[data-basket-remove]");
+        const edit = e.target.closest("[data-basket-edit]");
+
+        if (inc) {
+          const item = state.basket.find(i => i.uid === inc.dataset.basketInc);
+          if (item) item.qty += 1;
+          refreshOrderUI();
+        } else if (dec) {
+          const idx = state.basket.findIndex(i => i.uid === dec.dataset.basketDec);
+          if (idx >= 0) {
+            state.basket[idx].qty -= 1;
+            if (state.basket[idx].qty <= 0) state.basket.splice(idx, 1);
+            dropEdit();
+          }
+          refreshOrderUI();
+        } else if (rem) {
+          state.basket = state.basket.filter(i => i.uid !== rem.dataset.basketRemove);
+          dropEdit();
+          refreshOrderUI();
+        } else if (edit) {
+          const item = state.basket.find(i => i.uid === edit.dataset.basketEdit);
+          if (item && item.thaliData) {
+            state.thali = JSON.parse(JSON.stringify(item.thaliData));
+            state.editingThaliUid = item.uid;
+            renderThaliControls();
+            document.getElementById("thali").scrollIntoView({ behavior: "smooth" });
+          }
+        }
+      });
+
+      // Order type toggle (Pick-up vs Delivery)
+      document.getElementById("order-type-radios").addEventListener("change", () => {
+        const type = document.querySelector('input[name="orderType"]:checked').value;
+        const isDelivery = type === "Delivery" && CONFIG.delivery;
+        document.getElementById("order-address-field").hidden = !isDelivery;
+        document.getElementById("delivery-charge-note").hidden = !isDelivery;
+        document.getElementById("order-address-error").hidden = true;
+      });
+
+      // Order form submit
+      document.getElementById("order-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const nameInput = document.getElementById("order-name");
+        const nameErr = document.getElementById("order-name-error");
+        const addrInput = document.getElementById("order-address");
+        const addrErr = document.getElementById("order-address-error");
+        const orderType = document.querySelector('input[name="orderType"]:checked').value;
+        const isDelivery = orderType === "Delivery" && CONFIG.delivery;
+
+        let valid = true;
+        if (!nameInput.value.trim()) {
+          nameErr.textContent = "Please enter your name so we know who the order is for.";
+          nameErr.hidden = false;
+          valid = false;
+        } else {
+          nameErr.hidden = true;
+        }
+
+        if (isDelivery && !addrInput.value.trim()) {
+          addrErr.textContent = "Please enter your delivery address.";
+          addrErr.hidden = false;
+          valid = false;
+        } else {
+          addrErr.hidden = true;
+        }
+
+        if (!valid) {
+          if (!nameInput.value.trim()) nameInput.focus();
+          else addrInput.focus();
+          return;
+        }
+
+        const lines = state.basket.map((item, idx) => {
+          const lineTotal = formatINR(item.price * item.qty);
+          if (item.kind === "thali") {
+            return `${idx + 1}. ${item.name} x ${item.qty}: ${item.desc}, ${lineTotal}`;
+          }
+          const extras = [];
+          if (item.spice && item.spice !== "medium") extras.push(item.spice);
+          if (item.note) extras.push(item.note);
+          const extraStr = extras.length ? ` (${extras.join(", ")})` : "";
+          return `${idx + 1}. ${item.name} x ${item.qty}${extraStr}, ${lineTotal}`;
+        });
+
+        const timeVal = document.getElementById("order-time").value;
+        const noteVal = document.getElementById("order-note").value.trim();
+
+        const msgParts = [
+          `[Test order from the sample restaurant website]`,
+          `Hi ${CONFIG.name}! I want to order:`,
+          ...lines,
+          `Estimated total: ${formatINR(getBasketTotal())}`,
+          `${orderType}: ${timeVal}`
+        ];
+        if (isDelivery) msgParts.push(`Address: ${addrInput.value.trim()}`);
+        msgParts.push(`Name: ${nameInput.value.trim()}`);
+        if (noteVal) msgParts.push(`Note: ${noteVal}`);
+        msgParts.push(`Please confirm the price and time.`);
+
+        const msgText = msgParts.join("\n");
+        const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msgText)}`;
+        openWaConfirm(
+          "Review your order request",
+          "This is a request. We start cooking after we confirm on WhatsApp.",
+          msgText,
+          url,
+          e.submitter || document.querySelector("#order-form button[type=submit]")
+        );
+      });
+
+      // Table form events
+      document.getElementById("table-date").addEventListener("change", updateTableSlots);
+      document.querySelectorAll('input[name="meal"]').forEach(r => r.addEventListener("change", updateTableSlots));
+
+      document.getElementById("table-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const nameInput = document.getElementById("table-name");
+        const nameErr = document.getElementById("table-name-error");
+        const slotVal = document.getElementById("table-slot").value;
+        const slotErr = document.getElementById("table-slot-error");
+
+        let valid = true;
+        if (!slotVal) {
+          slotErr.hidden = false;
+          valid = false;
+        }
+        if (!nameInput.value.trim()) {
+          nameErr.textContent = "Please enter your name for the table request.";
+          nameErr.hidden = false;
+          valid = false;
+        } else {
+          nameErr.hidden = true;
+        }
+        if (!valid) {
+          if (!nameInput.value.trim()) nameInput.focus();
+          return;
+        }
+
+        const people = document.getElementById("table-people").value;
+        const dateVal = document.getElementById("table-date").value;
+        const meal = document.querySelector('input[name="meal"]:checked').value;
+        const seating = document.getElementById("table-seating").value;
+        const highChair = document.querySelector('input[name="highChair"]:checked').value;
+        const occasion = document.getElementById("table-occasion").value.trim();
+
+        const msgLines = [
+          `[Test table request from the sample restaurant website]`,
+          `Hi ${CONFIG.name}! I want to book a table:`,
+          `People: ${people}`,
+          `Date: ${dateVal}, ${meal}, ${slotVal}`,
+          `Seating: ${seating}`,
+          `High chair: ${highChair}`
+        ];
+        if (occasion) msgLines.push(`Occasion: ${occasion}`);
+        msgLines.push(`Name: ${nameInput.value.trim()}`);
+        msgLines.push(`Please confirm if the table is free.`);
+
+        const msgText = msgLines.join("\n");
+        const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msgText)}`;
+        openWaConfirm(
+          "Review your table request",
+          "Your table is booked only after we confirm on WhatsApp.",
+          msgText,
+          url,
+          e.submitter || document.querySelector("#table-form button[type=submit]")
+        );
+      });
+
+      // WhatsApp confirmation modal events
+      function openWaConfirm(title, note, msgText, url, triggerEl) {
+        lastFocusedEl = triggerEl || document.activeElement;
+        document.getElementById("wa-confirm-title").textContent = title;
+        document.getElementById("wa-confirm-note").textContent = note;
+        document.getElementById("wa-confirm-preview").textContent = msgText;
+        document.getElementById("wa-confirm-link").href = url;
+        document.getElementById("wa-confirm-copy").textContent = "Copy message";
+        document.getElementById("wa-confirm-backdrop").hidden = false;
+        document.getElementById("wa-confirm-link").focus();
+      }
+
+      function closeWaConfirm() {
+        const backdrop = document.getElementById("wa-confirm-backdrop");
+        if (backdrop.hidden) return;
+        backdrop.hidden = true;
+        if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+          lastFocusedEl.focus();
+        }
+      }
+
+      document.getElementById("wa-confirm-close").addEventListener("click", closeWaConfirm);
+      document.getElementById("wa-confirm-back").addEventListener("click", closeWaConfirm);
+      document.getElementById("wa-confirm-backdrop").addEventListener("click", e => {
+        if (e.target === e.currentTarget) closeWaConfirm();
+      });
+      document.getElementById("wa-confirm-backdrop").addEventListener("keydown", e => {
+        if (e.key === "Escape") closeWaConfirm();
+        else trapFocus(e.currentTarget.querySelector(".modal"), e);
+      });
+      document.getElementById("wa-confirm-copy").addEventListener("click", async () => {
+        const text = document.getElementById("wa-confirm-preview").textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          document.getElementById("wa-confirm-copy").textContent = "Copied";
+          announce("Message copied.");
+        } catch {
+          announce("Copy failed. Use Open WhatsApp directly.");
+        }
+      });
+
+      // Party occasion
+      document.getElementById("party-occasion").addEventListener("change", updatePartyLink);
+
+      // Session preferences modal (in-memory only)
+      function openPrefsModal(triggerEl) {
+        lastFocusedEl = triggerEl || document.activeElement;
+        document.getElementById("prefs-address-field").hidden = !CONFIG.delivery;
+        document.getElementById("prefs-diet-veg").hidden = CONFIG.pureVeg;
+        document.getElementById("prefs-modal-backdrop").hidden = false;
+        document.getElementById("prefs-name").focus();
+      }
+      function closePrefsModal() {
+        const b = document.getElementById("prefs-modal-backdrop");
+        if (b.hidden) return;
+        b.hidden = true;
+        if (lastFocusedEl && typeof lastFocusedEl.focus === "function") lastFocusedEl.focus();
+      }
+      document.getElementById("prefs-open-btn").addEventListener("click", e => openPrefsModal(e.currentTarget));
+      document.getElementById("prefs-close").addEventListener("click", closePrefsModal);
+      document.getElementById("prefs-modal-backdrop").addEventListener("click", e => {
+        if (e.target === e.currentTarget) closePrefsModal();
+      });
+      document.getElementById("prefs-modal-backdrop").addEventListener("keydown", e => {
+        if (e.key === "Escape") closePrefsModal();
+        else trapFocus(e.currentTarget.querySelector(".modal"), e);
+      });
+      document.getElementById("prefs-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("prefs-name").value.trim();
+        const addr = document.getElementById("prefs-address").value.trim();
+        const diet = document.getElementById("prefs-diet").value;
+        const spice = document.querySelector('input[name="prefsSpice"]:checked').value;
+
+        if (name) {
+          document.getElementById("order-name").value = name;
+          document.getElementById("table-name").value = name;
+        }
+        if (addr && CONFIG.delivery) {
+          document.getElementById("order-address").value = addr;
+        }
+        state.filter = diet;
+        document.querySelectorAll(".filter-chip").forEach(c => {
+          c.setAttribute("aria-pressed", String(c.dataset.filter === diet));
+        });
+        renderMenu();
+
+        state.spice = spice;
+
+        closePrefsModal();
+        announce("Preferences applied for this visit.");
+      });
+      document.getElementById("prefs-clear").addEventListener("click", () => {
+        document.getElementById("prefs-name").value = "";
+        document.getElementById("prefs-address").value = "";
+        document.getElementById("prefs-diet").value = "all";
+        document.querySelector('input[name="prefsSpice"][value="medium"]').checked = true;
+        state.spice = "medium";
+        state.filter = "all";
+        document.querySelectorAll(".filter-chip").forEach(c => {
+          c.setAttribute("aria-pressed", String(c.dataset.filter === "all"));
+        });
+        renderMenu();
+        closePrefsModal();
+      });
+
+      // Section highlight in header nav
+      const navSections = ["menu", "thali", "book-table", "visit-us", "questions"];
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            document.querySelectorAll("[data-nav]").forEach(link => {
+              link.classList.toggle("is-active", link.dataset.nav === id);
+            });
+          }
+        });
+      }, { rootMargin: "-35% 0px -55% 0px" });
+
+      let tick = false;
+      window.addEventListener("scroll", () => {
+        if (tick) return;
+        tick = true;
+        requestAnimationFrame(() => {
+          tick = false;
+          const line = document.getElementById("cat-bar").getBoundingClientRect().bottom + 90;
+          let cur = null;
+          document.querySelectorAll(".menu-group").forEach(g => { if (g.getBoundingClientRect().top <= line) cur = g.id; });
+          if (!cur) return;
+          const bar = document.getElementById("cat-bar");
+          bar.querySelectorAll(".cat-tab").forEach(t => {
+            const on = t.getAttribute("href") === "#" + cur;
+            if (on && !t.classList.contains("is-active")) bar.scrollTo({ left: t.offsetLeft - 16 });
+            t.classList.toggle("is-active", on);
+          });
+        });
+      }, { passive: true });
+
+      navSections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    }
+
+    // =========================================================================
+    // BOOT
+    // =========================================================================
+    applyConfigFlags();
+    renderCategoryTabs();
+    renderPopular();
+    renderMenu();
+    renderThaliControls();
+    renderBasket();
+    populateOrderTimes();
+    initTableBooking();
+    updatePartyLink();
+    bindEvents();
+  </script>
+
+
+</body></html>
