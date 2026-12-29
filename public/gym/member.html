@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Loha Gym — Member Dashboard (Example)</title>
+  <meta name="description" content="Sample member dashboard with active workout tracker and class schedule for Loha Gym.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --chalk: #F4F5F2;
+      --iron: #14181C;
+      --iron-muted: #434B54;
+      --white: #FFFFFF;
+      --yellow: #FFC400;
+      --yellow-press: #E5B000;
+      --line: rgba(20, 24, 28, 0.16);
+      --line-dark: rgba(244, 245, 242, 0.2);
+      --container: 1160px;
+      --radius: 4px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Hind', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--iron);
+      background: var(--chalk);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 768px) {
+      body { font-size: 18px; }
+    }
+
+    h1, h2, h3 {
+      font-family: 'Teko', sans-serif;
+      margin: 0;
+      line-height: 0.96;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    p { margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+    button { font-family: inherit; font-size: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--iron);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 5px var(--yellow);
+    }
+
+    .top-notice :focus-visible,
+    .site-header :focus-visible {
+      outline: 3px solid var(--yellow);
+      box-shadow: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 768px) {
+      .container { padding: 0 24px; }
+    }
+
+    .example-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      background: var(--chalk);
+      color: var(--iron);
+      border: 1px solid var(--iron);
+      border-radius: 2px;
+      line-height: 1.4;
+      vertical-align: middle;
+    }
+
+    .top-notice {
+      background: var(--iron);
+      color: var(--chalk);
+      border-bottom: 1px solid var(--line-dark);
+      font-size: 14px;
+      line-height: 1.35;
+      padding: 7px 0;
+    }
+
+    .top-notice-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px 16px;
+    }
+
+    .top-notice a {
+      color: var(--yellow);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .site-header {
+      background: var(--iron);
+      color: var(--chalk);
+      height: 58px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: 'Teko', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--chalk);
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .back-link {
+      color: var(--yellow);
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .main-wrap {
+      padding: 28px 0 56px;
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .dash-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 32px;
+        align-items: start;
+      }
+    }
+
+    .panel-box {
+      background: var(--white);
+      border: 1.5px solid var(--iron);
+      padding: 20px;
+    }
+
+    .pass-strip {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 14px 18px;
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 24px;
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      background: var(--white);
+      color: var(--iron);
+      border: 1.5px solid var(--iron);
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .choice-btn:active { transform: translateY(1px); }
+
+    .choice-btn[aria-pressed="true"] {
+      background: var(--yellow);
+      color: var(--iron);
+      box-shadow: inset 0 0 0 1px var(--iron);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 16px;
+      border: 1.5px solid var(--iron);
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--iron);
+      background: var(--white);
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--yellow);
+      border-color: var(--iron);
+    }
+
+    .btn-primary:hover { background: var(--yellow-press); }
+
+    .timer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--chalk);
+      border: 1px solid var(--line);
+      margin: 14px 0;
+    }
+
+    .timer-readout {
+      font-family: 'Teko', sans-serif;
+      font-size: 36px;
+      line-height: 1;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--chalk);
+      border: 1px solid var(--iron);
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--yellow);
+      transition: width 180ms ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .progress-fill { transition: none; }
+    }
+
+    .lined-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .lined-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .exercise-meta {
+      font-size: 14px;
+      color: var(--iron-muted);
+    }
+
+    .set-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .form-note {
+      font-size: 14px;
+      color: var(--iron-muted);
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-notice">
+    <div class="container top-notice-inner">
+      <span>Example website. Loha Gym is not a real gym.</span>
+      <a href="https://wa.me/918454886933?text=Hi%20Yatharthaya%20Enterprises%2C%20I%20want%20a%20website%20like%20Loha%20Gym%20for%20my%20gym." target="_blank" rel="noopener">Get one for your gym</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Loha Gym</a>
+      <a class="back-link" href="index.html">Back to gym page</a>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div class="container">
+      <p><span class="example-tag">Example</span> <strong>Sample member view. Nothing is saved when you close this page.</strong></p>
+      <h1 style="font-size:clamp(2.4rem,8vw,3.6rem);margin-bottom:6px;">Member dashboard</h1>
+
+      <div class="pass-strip">
+        <div>
+          <span style="font-size:14px;color:var(--iron-muted);display:block;">Sample plan</span>
+          <strong>3 months · Full day · Floor trainer</strong>
+        </div>
+        <div>
+          <span style="font-size:14px;color:var(--iron-muted);display:block;">Floor hours</span>
+          <strong>Mon–Sat 5:30 AM – 10:30 PM</strong>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <!-- Active Workout Tracker -->
+        <section class="panel-box" aria-labelledby="trackerHeading">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+            <h2 id="trackerHeading" style="font-size:30px;">Active workout tracker</h2>
+            <span class="example-tag">Example</span>
+          </div>
+
+          <div class="choice-row" id="sessionPicker" role="group" aria-label="Choose sample workout">
+            <button type="button" class="choice-btn" data-session="starter" aria-pressed="true">Starter full body</button>
+            <button type="button" class="choice-btn" data-session="upper" aria-pressed="false">Upper &amp; core</button>
+          </div>
+
+          <div class="timer-bar">
+            <div>
+              <span style="font-size:13px;color:var(--iron-muted);display:block;">Session timer</span>
+              <span class="timer-readout" id="timerDisplay" aria-live="off">00:00</span>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-primary" id="timerToggleBtn">Start</button>
+              <button type="button" class="btn" id="timerResetBtn">Reset</button>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong id="workoutProgressText" aria-live="polite">0 of 4 exercises done</strong>
+            <button type="button" class="btn" id="workoutResetBtn" style="min-height:38px;padding:4px 10px;font-size:14px;">Clear sets</button>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="workoutProgressFill"></div>
+          </div>
+
+          <ul class="lined-list" id="activeExerciseList"></ul>
+
+          <p class="form-note">If you have a health condition, ask your doctor before you start.</p>
+        </section>
+
+        <!-- Class Schedule -->
+        <section class="panel-box" aria-labelledby="scheduleHeading">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+            <h2 id="scheduleHeading" style="font-size:30px;">Class schedule</h2>
+            <span class="example-tag">Example</span>
+          </div>
+
+          <div class="choice-row" id="dashClassFilter" role="group" aria-label="Filter classes by day" style="margin-bottom:14px;">
+            <button type="button" class="choice-btn" data-daygroup="mwf" aria-pressed="true">Mon / Wed / Fri</button>
+            <button type="button" class="choice-btn" data-daygroup="tts" aria-pressed="false">Tue / Thu / Sat</button>
+            <button type="button" class="choice-btn" data-daygroup="sun" aria-pressed="false">Sunday</button>
+          </div>
+
+          <ul class="lined-list" id="dashClassList" aria-live="polite"></ul>
+
+          <div style="margin-top:16px;">
+            <a class="btn btn-primary" href="index.html#plans" style="width:100%;">Book a free trial or change plan</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var SESSIONS = {
+        starter: [
+          { name: 'Warm-up walk', targetSets: 1, reps: '5 min' },
+          { name: 'Goblet squat', targetSets: 3, reps: '10 reps' },
+          { name: 'Seated chest press', targetSets: 3, reps: '10 reps' },
+          { name: 'Seated cable row', targetSets: 3, reps: '10 reps' }
+        ],
+        upper: [
+          { name: 'Arm circles & warm-up', targetSets: 1, reps: '5 min' },
+          { name: 'Dumbbell shoulder press', targetSets: 3, reps: '10 reps' },
+          { name: 'Lat pulldown', targetSets: 3, reps: '10 reps' },
+          { name: 'Plank hold', targetSets: 3, reps: '30 sec' }
+        ]
+      };
+
+      var CLASSES = {
+        mwf: [
+          { name: 'Yoga', time: '7:00 AM to 8:00 AM', note: 'Beginner friendly · Included' },
+          { name: 'HIIT', time: '7:00 PM to 7:45 PM', note: 'Moderate · ₹400/month extra' }
+        ],
+        tts: [
+          { name: 'Zumba', time: '7:00 PM to 8:00 PM', note: 'All levels · Included' }
+        ],
+        sun: [
+          { name: 'Mobility & Yoga', time: '8:00 AM to 9:00 AM', note: 'All levels · Included' }
+        ]
+      };
+
+      var currentSession = 'starter';
+      var completedSets = {};
+
+      // Timer state (user-started only)
+      var elapsedSec = 0;
+      var timerId = null;
+      var timerDisplay = document.getElementById('timerDisplay');
+      var timerToggleBtn = document.getElementById('timerToggleBtn');
+
+      function formatTime(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      timerToggleBtn.addEventListener('click', function () {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+          timerToggleBtn.textContent = 'Resume';
+        } else {
+          timerToggleBtn.textContent = 'Pause';
+          timerId = setInterval(function () {
+            elapsedSec++;
+            timerDisplay.textContent = formatTime(elapsedSec);
+          }, 1000);
+        }
+      });
+
+      document.getElementById('timerResetBtn').addEventListener('click', function () {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        elapsedSec = 0;
+        timerDisplay.textContent = '00:00';
+        timerToggleBtn.textContent = 'Start';
+      });
+
+      function renderExercises() {
+        var list = document.getElementById('activeExerciseList');
+        var items = SESSIONS[currentSession];
+        list.innerHTML = '';
+        var doneCount = 0;
+
+        items.forEach(function (ex, idx) {
+          var key = currentSession + ':' + idx;
+          var setsDone = completedSets[key] || 0;
+          var isComplete = setsDone >= ex.targetSets;
+          if (isComplete) doneCount++;
+
+          var li = document.createElement('li');
+          li.innerHTML =
+            '<div>' +
+              '<strong>' + ex.name + '</strong>' +
+              '<div class="exercise-meta">' + setsDone + ' / ' + ex.targetSets + ' sets · ' + ex.reps + '</div>' +
+            '</div>' +
+            '<div class="set-controls">' +
+              '<button type="button" class="btn ' + (isComplete ? 'btn-primary' : '') + '">' + (isComplete ? 'Done' : '+1 set') + '</button>' +
+            '</div>';
+
+          li.querySelector('button').addEventListener('click', function () {
+            var next = (completedSets[key] || 0) + 1;
+            completedSets[key] = next > ex.targetSets ? 0 : next;
+            renderExercises();
+          });
+          list.appendChild(li);
+        });
+
+        document.getElementById('workoutProgressText').textContent = doneCount + ' of ' + items.length + ' exercises done';
+        document.getElementById('workoutProgressFill').style.width = Math.round((doneCount / items.length) * 100) + '%';
+      }
+
+      document.getElementById('sessionPicker').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-session]');
+        if (!b) return;
+        currentSession = b.getAttribute('data-session');
+        this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        renderExercises();
+      });
+
+      document.getElementById('workoutResetBtn').addEventListener('click', function () {
+        completedSets = {};
+        renderExercises();
+      });
+
+      function renderClasses(groupKey) {
+        var list = document.getElementById('dashClassList');
+        var items = CLASSES[groupKey] || [];
+        list.innerHTML = '';
+        items.forEach(function (c) {
+          var li = document.createElement('li');
+          li.innerHTML =
+            '<div><strong>' + c.name + '</strong><div class="exercise-meta">' + c.time + ' · ' + c.note + '</div></div>' +
+            '<a class="btn" href="https://wa.me/918454886933?text=' + encodeURIComponent('Hi Loha Gym! I want to join the ' + c.name + ' class (' + c.time + ').') + '" target="_blank" rel="noopener">Ask</a>';
+          list.appendChild(li);
+        });
+      }
+
+      document.getElementById('dashClassFilter').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-daygroup]');
+        if (!b) return;
+        this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        renderClasses(b.getAttribute('data-daygroup'));
+      });
+
+      renderExercises();
+      renderClasses('mwf');
+    })();
+  </script>
+</body>
+</html>

@@ -15,18 +15,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-        env:
-          BASE_PATH: /${{ github.event.repository.name }}
-      - run: touch out/.nojekyll
+      # The demos are plain files in public/, so nothing needs building
+      - run: touch public/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: out
+          path: public
   deploy:
     needs: build
     runs-on: ubuntu-latest

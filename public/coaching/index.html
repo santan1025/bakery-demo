@@ -1,0 +1,2848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Aarambh Classes — Demo Coaching Website (Classes 8 to 12)</title>
+  <meta name="claude:search" content="Sample coaching class website. Parents pick class, board, subject and time to find a batch, see fees, try a small triangle lesson and book a demo class on WhatsApp. White page with blue ink and a red pen tick.">
+  <meta name="description" content="Sample one-page website for a local coaching class (Classes 8 to 12, State board, CBSE, ICSE). Pick a class and subjects to see batch timings, fees and book a free demo on WhatsApp.">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Open Graph / WhatsApp Share Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://santan1025.github.io/bakery-demo/coaching/">
+  <meta property="og:image" content="https://santan1025.github.io/bakery-demo/coaching/share.jpg">
+  <meta property="og:title" content="Aarambh Classes — Find a Batch & Book a Free Demo">
+  <meta property="og:description" content="Sample coaching class website. Pick class 8–12 and subjects to check batch timings, fees and book a demo class on WhatsApp.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Khand:wght@600;700&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!--
+    IMAGE & ILLUSTRATION SOURCES:
+    - All visuals (notebook margin ticks, interactive triangle/parallelogram geometry lesson,
+      and the sample location map) are original inline SVGs created for this template.
+      No external stock photos are used, ensuring fast loading on 4G phones and zero licensing risk.
+  -->
+
+  <style>
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-pale: #EEF3FF;
+      --pen-blue: #1B3FAB;
+      --pen-blue-dark: #132D7D;
+      --ink: #161B2E;
+      --ink-muted: #454D66;
+      --red-pen: #C8102E;
+      --border: #D2DCF5;
+      --border-strong: #B4C4EE;
+      --focus-ring: #1B3FAB;
+      --container-max: 1160px;
+      --section-pad-y: 52px;
+      --header-h: 60px;
+      --bottom-bar-h: 68px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-white);
+      color: var(--ink);
+      font-family: 'Mukta', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      padding-bottom: calc(var(--bottom-bar-h) + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 768px) {
+      body {
+        font-size: 18px;
+        padding-bottom: 0;
+      }
+      :root {
+        --section-pad-y: 72px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: 'Khand', sans-serif;
+      color: var(--pen-blue);
+      line-height: 1.15;
+      margin: 0 0 14px 0;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4.2vw, 2.85rem);
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 3.2vw, 2.2rem);
+    }
+
+    h3 {
+      font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 14px 0;
+    }
+
+    a {
+      color: var(--pen-blue);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--pen-blue-dark);
+    }
+
+    /* Focus outline */
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 9999;
+      background: var(--pen-blue);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 28px;
+      }
+    }
+
+    .section {
+      padding: var(--section-pad-y) 0;
+      background: var(--bg-white);
+    }
+
+    .section--pale {
+      background: var(--bg-pale);
+    }
+
+    /* Notebook Margin (only on First Screen & Sample Lesson) */
+    .notebook-zone {
+      position: relative;
+      padding-left: 22px;
+      border-left: 2px solid var(--red-pen);
+    }
+
+    @media (min-width: 768px) {
+      .notebook-zone {
+        padding-left: 32px;
+      }
+    }
+
+    .red-tick {
+      display: inline-block;
+      vertical-align: middle;
+      color: var(--red-pen);
+      flex-shrink: 0;
+    }
+
+    .red-tick path {
+      stroke-dasharray: 40;
+      stroke-dashoffset: 0;
+    }
+
+    .red-tick.animate-tick path {
+      animation: drawTick 250ms ease-out forwards;
+    }
+
+    @keyframes drawTick {
+      from { stroke-dashoffset: 40; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Example label */
+    .example-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      border: 1px solid var(--border-strong);
+      padding: 1px 7px;
+      border-radius: 3px;
+      background: var(--bg-white);
+      vertical-align: middle;
+      margin-bottom: 6px;
+    }
+
+    /* Buttons (never red!) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 10px 18px;
+      font-family: 'Mukta', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 2px solid var(--pen-blue);
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn--primary {
+      background: var(--pen-blue);
+      color: #FFFFFF;
+    }
+
+    .btn--primary:hover {
+      background: var(--pen-blue-dark);
+      border-color: var(--pen-blue-dark);
+      color: #FFFFFF;
+    }
+
+    .btn--secondary {
+      background: #FFFFFF;
+      color: var(--pen-blue);
+    }
+
+    .btn--secondary:hover {
+      background: var(--bg-pale);
+      color: var(--pen-blue-dark);
+    }
+
+    .btn--sm {
+      min-height: 44px;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+    }
+
+    /* Top Honesty Bar */
+    .demo-banner {
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      line-height: 1.35;
+      padding: 7px 0;
+    }
+
+    .demo-banner__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 16px;
+    }
+
+    .demo-banner a {
+      color: #FFFFFF;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border);
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+    }
+
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .brand {
+      font-family: 'Khand', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--pen-blue);
+      text-decoration: none;
+      white-space: nowrap;
+      line-height: 1;
+      padding: 6px 0;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .desktop-nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 8px 2px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .desktop-nav a:hover {
+      color: var(--pen-blue);
+    }
+
+    .desktop-nav a[aria-current="location"] {
+      color: var(--pen-blue);
+      font-weight: 700;
+      border-bottom-color: var(--pen-blue);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-cta {
+      min-height: 44px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 374px) {
+      .container {
+        padding: 0 12px;
+      }
+      .brand {
+        font-size: 1.08rem;
+      }
+      .header-cta {
+        padding: 6px 8px;
+        font-size: 0.8rem;
+      }
+      .header-actions {
+        gap: 6px;
+      }
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    @media (min-width: 1024px) {
+      .desktop-nav {
+        display: flex;
+      }
+      .menu-toggle {
+        display: none;
+      }
+      .header-cta {
+        padding: 8px 16px;
+        font-size: 1rem;
+      }
+    }
+
+    /* Full-width Mobile Menu Panel */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: var(--bg-white);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 20px 32px;
+      overflow-y: auto;
+    }
+
+    .mobile-menu[hidden] {
+      display: none;
+    }
+
+    .mobile-menu__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu__close {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .mobile-menu__links {
+      list-style: none;
+      margin: 16px 0;
+      padding: 0;
+    }
+
+    .mobile-menu__links li {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu__links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 54px;
+      padding: 12px 4px;
+      font-family: 'Khand', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .mobile-menu__links a[aria-current="location"] {
+      color: var(--pen-blue);
+    }
+
+    /* 1. First Screen (Hero) */
+    .hero {
+      padding: 28px 0 40px;
+      background: var(--bg-white);
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 44px 0 56px;
+      }
+    }
+
+    .hero__sub {
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+      max-width: 62ch;
+    }
+
+    .hero-finder-box {
+      margin-top: 16px;
+    }
+
+    .hero-finder-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Khand', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .class-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 620px;
+    }
+
+    @media (min-width: 540px) {
+      .class-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    .class-btn {
+      min-height: 52px;
+      padding: 10px 12px;
+      font-family: 'Khand', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      background: var(--pen-blue);
+      color: #FFFFFF;
+      border: 2px solid var(--pen-blue);
+      border-radius: 4px;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 150ms ease, transform 120ms ease;
+    }
+
+    .class-btn:hover {
+      background: var(--pen-blue-dark);
+      border-color: var(--pen-blue-dark);
+    }
+
+    .class-btn[aria-pressed="true"] {
+      background: #FFFFFF;
+      color: var(--pen-blue);
+    }
+
+    .hero__see-all {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    /* 2. Quick Facts Strip */
+    .facts-strip {
+      background: var(--bg-pale);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+
+    .facts-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px 24px;
+    }
+
+    @media (min-width: 640px) {
+      .facts-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .facts-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .facts-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--pen-blue);
+      flex-shrink: 0;
+    }
+
+    .status-dot--closed {
+      background: var(--ink-muted);
+    }
+
+    /* 3. Batch Finder & Batches */
+    .finder-panel {
+      border-top: 2px solid var(--pen-blue);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 20px 0 24px;
+      margin: 18px 0 28px;
+    }
+
+    .finder-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .finder-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .finder-step {
+      animation: stepSlideIn 180ms ease-out;
+    }
+
+    @keyframes stepSlideIn {
+      from {
+        opacity: 0;
+        transform: translateX(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .finder-step__title {
+      font-family: 'Khand', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--pen-blue);
+      margin-bottom: 12px;
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .choice-btn {
+      min-height: 46px;
+      padding: 10px 16px;
+      font-family: 'Mukta', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 2px solid var(--border-strong);
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--pen-blue);
+      color: var(--pen-blue);
+    }
+
+    .choice-btn[aria-pressed="true"] {
+      background: var(--pen-blue);
+      border-color: var(--pen-blue);
+      color: #FFFFFF;
+    }
+
+    .finder-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    /* Batch rows (NOT cards) */
+    .batch-list-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .batch-rows {
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .batch-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    @media (min-width: 768px) {
+      .batch-row {
+        grid-template-columns: 2fr 1.6fr 1.4fr auto;
+        align-items: center;
+      }
+    }
+
+    .batch-row__title {
+      font-family: 'Khand', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--pen-blue);
+      margin: 0 0 2px 0;
+    }
+
+    .batch-row__meta {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    .batch-row__fee {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .batch-row__inst {
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+    }
+
+    .closest-note {
+      padding: 14px 16px;
+      background: var(--bg-pale);
+      border-left: 3px solid var(--pen-blue);
+      margin-bottom: 16px;
+    }
+
+    .diff-badge {
+      display: inline-block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--pen-blue);
+      background: var(--bg-pale);
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-top: 4px;
+    }
+
+    /* Demo Booking Panel */
+    .demo-panel {
+      margin: 24px 0 32px;
+      padding: 22px 18px;
+      background: var(--bg-pale);
+      border-top: 3px solid var(--pen-blue);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    @media (min-width: 768px) {
+      .demo-panel {
+        padding: 28px;
+      }
+    }
+
+    .demo-panel__header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      max-width: 680px;
+    }
+
+    @media (min-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .form-field--full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .form-field label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .form-field input,
+    .form-field select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      font-family: 'Mukta', sans-serif;
+      font-size: 1rem;
+      color: var(--ink);
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+    }
+
+    .form-field input[readonly] {
+      background: #F7F9FF;
+      color: var(--ink-muted);
+    }
+
+    .field-error {
+      color: var(--red-pen);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 5px;
+    }
+
+    /* Weekly Timetable */
+    .timetable-wrap {
+      margin-top: 36px;
+    }
+
+    .timetable-desktop {
+      display: none;
+    }
+
+    .timetable-mobile {
+      display: block;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .timetable-day {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timetable-day h4 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .timetable-day ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .timetable-day li {
+      padding: 4px 0;
+      font-size: 0.98rem;
+    }
+
+    @media (min-width: 768px) {
+      .timetable-mobile {
+        display: none;
+      }
+      .timetable-desktop {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+
+    table.plain-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    table.plain-table th,
+    table.plain-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.plain-table th {
+      font-family: 'Khand', sans-serif;
+      font-size: 1.15rem;
+      color: var(--pen-blue);
+      border-bottom: 2px solid var(--pen-blue);
+      font-weight: 700;
+    }
+
+    /* 4. Sample Lesson */
+    .lesson-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 900px) {
+      .lesson-layout {
+        grid-template-columns: 1.2fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .lesson-svg-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      padding: 12px;
+      border-radius: 4px;
+    }
+
+    .lesson-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .lesson-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .lesson-numbers {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .lesson-num-label {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    .lesson-num-val {
+      font-family: 'Khand', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--pen-blue);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .quiz-btn {
+      justify-content: flex-start;
+      text-align: left;
+      font-weight: 500;
+    }
+
+    .quiz-feedback {
+      padding: 12px 14px;
+      background: #FFFFFF;
+      border-left: 3px solid var(--pen-blue);
+      margin-top: 10px;
+    }
+
+    /* Plain Lists (How we teach, For parents, Teachers) */
+    .plain-list {
+      border-top: 1px solid var(--border-strong);
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .plain-list__row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px 24px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 768px) {
+      .plain-list__row {
+        grid-template-columns: 240px 1fr;
+      }
+      .plain-list__row--teacher {
+        grid-template-columns: 220px 1fr auto;
+        align-items: center;
+      }
+    }
+
+    .plain-list__key {
+      font-family: 'Khand', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--pen-blue);
+    }
+
+    /* Visit us */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .visit-grid {
+        grid-template-columns: 1fr 1.1fr;
+        align-items: start;
+      }
+    }
+
+    .map-box {
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      padding: 10px;
+      border-radius: 4px;
+    }
+
+    /* FAQ */
+    .faq-list {
+      border-top: 1px solid var(--border-strong);
+      margin-top: 16px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      min-height: 52px;
+      padding: 14px 4px;
+      font-family: 'Khand', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item[open] summary {
+      color: var(--pen-blue);
+    }
+
+    .faq-item__body {
+      padding: 0 4px 16px;
+      color: var(--ink);
+      max-width: 70ch;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 36px 0;
+    }
+
+    .site-footer a {
+      color: #FFFFFF;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+      }
+    }
+
+    /* Mobile Bottom Bar */
+    .mobile-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 950;
+      background: var(--bg-white);
+      border-top: 1px solid var(--border-strong);
+      padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-bottom-bar__batch {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--pen-blue);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mobile-bottom-bar__btns {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-bottom-bar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Honesty Bar -->
+  <div class="demo-banner" role="region" aria-label="Demo website notice">
+    <div class="container demo-banner__inner">
+      <span>Example website. Aarambh Classes is not a real class.</span>
+      <a id="banner-wa-link" href="https://wa.me/918454886933?text=Hello%20Yatharthaya%20Enterprises%2C%20I%20want%20a%20website%20like%20this%20for%20my%20coaching%20class." target="_blank" rel="noopener noreferrer">Get one for your class</a>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#hero" id="header-brand-name">Aarambh Classes</a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#batches">Batches and fees</a>
+        <a href="#sample-lesson">Sample lesson</a>
+        <a href="#teachers">Teachers</a>
+        <a href="#for-parents">For parents</a>
+        <a href="#visit-us">Visit us</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn--primary header-cta" id="header-demo-btn">Book a demo class</button>
+        <button type="button" class="menu-toggle" id="menu-open-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu-panel">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-width Mobile Menu Panel -->
+  <div class="mobile-menu" id="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+    <div class="mobile-menu__top">
+      <span class="brand" id="menu-brand-name">Aarambh Classes</span>
+      <button type="button" class="mobile-menu__close" id="menu-close-btn" aria-label="Close menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <ul class="mobile-menu__links">
+      <li><a href="#batches">Batches and fees</a></li>
+      <li><a href="#sample-lesson">Sample lesson</a></li>
+      <li><a href="#teachers">Teachers</a></li>
+      <li><a href="#for-parents">For parents</a></li>
+      <li><a href="#visit-us">Visit us</a></li>
+    </ul>
+    <button type="button" class="btn btn--primary" id="menu-demo-btn">Book a demo class</button>
+  </div>
+
+  <main id="main-content">
+    <!-- 1. First Screen -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="notebook-zone">
+          <h1>Find the right batch for your child, with the timing and fee</h1>
+          <p class="hero__sub">For classes 8 to 12 across State board, CBSE and ICSE. Pick your child's class below to see matching batches.</p>
+
+          <div class="hero-finder-box">
+            <div class="hero-finder-label">
+              <span>Which class?</span>
+              <svg class="red-tick" id="hero-tick" style="visibility:hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 13l4 4L19 7"></path>
+              </svg>
+            </div>
+            <div class="class-grid" role="group" aria-label="Choose class">
+              <button type="button" class="class-btn" data-hero-class="8" aria-pressed="false">Class 8</button>
+              <button type="button" class="class-btn" data-hero-class="9" aria-pressed="false">Class 9</button>
+              <button type="button" class="class-btn" data-hero-class="10" aria-pressed="false">Class 10</button>
+              <button type="button" class="class-btn" data-hero-class="11" aria-pressed="false">Class 11</button>
+              <button type="button" class="class-btn" data-hero-class="12" aria-pressed="false">Class 12</button>
+            </div>
+            <a href="#batches" class="hero__see-all" id="see-all-batches-link">See all batches</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Quick Facts Strip -->
+    <section class="facts-strip" aria-label="Quick facts">
+      <div class="container">
+        <ul class="facts-list">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <span>Classes 8 to 12</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <line x1="7" y1="9" x2="17" y2="9"></line>
+              <line x1="7" y1="13" x2="14" y2="13"></line>
+            </svg>
+            <span>State board, CBSE, ICSE</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15 15"></polyline>
+            </svg>
+            <span>One free demo class</span>
+          </li>
+          <li>
+            <span class="status-badge" id="office-status-text">
+              <span class="status-dot" id="office-status-dot" aria-hidden="true"></span>
+              <span>Checking office hours...</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. Batches and Fees -->
+    <section class="section" id="batches">
+      <div class="container">
+        <span class="example-tag">Example</span>
+        <h2>Batches and fees</h2>
+        <p>Sample batches and fees. Your real ones go here.</p>
+
+        <!-- Batch Finder -->
+        <div class="finder-panel" id="batch-finder" aria-label="Batch finder">
+          <div class="finder-summary">
+            <div class="finder-breadcrumb" aria-live="polite" id="finder-breadcrumb">
+              <svg class="red-tick" id="finder-tick" style="display:none" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span id="breadcrumb-text">All classes shown below. Pick a class to filter step by step.</span>
+            </div>
+            <button type="button" class="btn btn--secondary btn--sm" id="finder-reset-btn" hidden>Start over</button>
+          </div>
+
+          <div id="finder-step-container" aria-live="polite"></div>
+        </div>
+
+        <!-- Matching Results -->
+        <div class="batch-list-header">
+          <h3 id="results-heading">All sample batches</h3>
+          <button type="button" class="btn btn--secondary btn--sm" id="clear-filter-btn" hidden>Show all batches</button>
+        </div>
+
+        <div id="batch-results-area" aria-live="polite"></div>
+
+        <!-- Demo Class Panel -->
+        <div class="demo-panel" id="demo-panel" hidden>
+          <div class="demo-panel__header">
+            <div>
+              <span class="example-tag">Example</span>
+              <h3>Book a free demo class</h3>
+              <p id="demo-selected-batch-summary">Selected batch details will appear here.</p>
+            </div>
+            <button type="button" class="btn btn--secondary btn--sm" id="demo-close-btn" aria-label="Close demo class form">Close</button>
+          </div>
+
+          <p><strong>Please fill this in as a parent or guardian.</strong></p>
+
+          <form id="demo-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="parent-name">Parent's name</label>
+                <input type="text" id="parent-name" name="parentName" autocomplete="name" placeholder="Enter your name" required>
+                <div class="field-error" id="parent-name-error" role="alert" hidden></div>
+              </div>
+
+              <div class="form-field">
+                <label for="child-class-display">Child's class</label>
+                <input type="text" id="child-class-display" name="childClass" readonly>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="demo-day-select">Demo day (pick a day when this batch runs)</label>
+                <select id="demo-day-select" name="demoDay"></select>
+                <div class="field-error" id="demo-day-error" role="alert" hidden></div>
+              </div>
+            </div>
+
+            <div class="finder-actions" style="margin-top: 18px;">
+              <button type="submit" class="btn btn--primary" id="send-whatsapp-btn">Send on WhatsApp</button>
+            </div>
+            <p style="margin-top: 12px; margin-bottom: 0; font-size: 0.95rem; color: var(--ink-muted);">
+              This is a request. We will confirm on WhatsApp. The demo is free and you do not have to join.
+            </p>
+          </form>
+        </div>
+
+        <!-- Full Weekly Timetable -->
+        <div class="timetable-wrap" id="weekly-timetable">
+          <span class="example-tag">Example</span>
+          <h3>Weekly timetable</h3>
+          <p>A parent can read the full week below without using the batch finder.</p>
+          <div id="timetable-desktop" class="timetable-desktop"></div>
+          <div id="timetable-mobile" class="timetable-mobile"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Sample Lesson -->
+    <section class="section section--pale" id="sample-lesson">
+      <div class="container">
+        <div class="notebook-zone">
+          <h2>Why is the area of a triangle half of base &times; height?</h2>
+          <p id="lesson-instruction">Move the red point</p>
+
+          <div class="lesson-layout">
+            <div>
+              <div class="lesson-svg-box">
+                <svg class="lesson-svg" id="triangle-svg" viewBox="0 0 420 260" role="group" aria-label="Interactive diagram showing a triangle between two parallel lines with base 6 and height 4.">
+                  <!-- Base and top parallel guide lines -->
+                  <line x1="20" y1="210" x2="400" y2="210" stroke="#B4C4EE" stroke-width="1.5" stroke-dasharray="5 4" />
+                  <line x1="20" y1="70" x2="400" y2="70" stroke="#B4C4EE" stroke-width="1.5" stroke-dasharray="5 4" />
+
+                  <!-- Parallelogram second triangle (hidden until toggled) -->
+                  <polygon id="tri-copy" points="90,210 270,210 180,70" fill="#EEF3FF" stroke="#1B3FAB" stroke-width="2" stroke-dasharray="5 4" opacity="0" />
+
+                  <!-- Main triangle -->
+                  <polygon id="tri-main" points="90,210 270,210 180,70" fill="rgba(27, 63, 171, 0.14)" stroke="#1B3FAB" stroke-width="2.5" stroke-linejoin="round" />
+
+                  <!-- Height line -->
+                  <line id="height-line" x1="180" y1="70" x2="180" y2="210" stroke="#161B2E" stroke-width="1.5" stroke-dasharray="4 3" />
+                  <rect id="right-angle" x="180" y="200" width="10" height="10" fill="none" stroke="#161B2E" stroke-width="1.2" />
+
+                  <!-- Labels -->
+                  <text x="180" y="234" text-anchor="middle" font-family="Mukta, sans-serif" font-size="15" font-weight="600" fill="#161B2E">Base = 6</text>
+                  <text id="height-label" x="190" y="145" font-family="Mukta, sans-serif" font-size="15" font-weight="600" fill="#161B2E">Height = 4</text>
+
+                  <!-- Draggable red vertex -->
+                  <circle id="drag-point" cx="180" cy="70" r="11" fill="#C8102E" stroke="#FFFFFF" stroke-width="2.5" style="cursor: ew-resize;" tabindex="0" role="slider" aria-label="Top vertex horizontal position" aria-valuemin="-3" aria-valuemax="5" aria-valuenow="0" aria-valuetext="Top point at horizontal offset 0, base 6, height 4, area 12" />
+                </svg>
+              </div>
+
+              <div class="lesson-controls">
+                <button type="button" class="btn btn--secondary btn--sm" id="tri-left-btn">Move left</button>
+                <button type="button" class="btn btn--secondary btn--sm" id="tri-right-btn">Move right</button>
+                <button type="button" class="btn btn--primary btn--sm" id="tri-copy-btn" aria-pressed="false">Copy and turn to make a parallelogram</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="lesson-numbers" aria-live="polite" id="lesson-live-numbers">
+                <div>
+                  <span class="lesson-num-label">Base</span>
+                  <span class="lesson-num-val" id="num-base">6</span>
+                </div>
+                <div>
+                  <span class="lesson-num-label">Height</span>
+                  <span class="lesson-num-val" id="num-height">4</span>
+                </div>
+                <div>
+                  <span class="lesson-num-label" id="num-area-label">Triangle area</span>
+                  <span class="lesson-num-val" id="num-area">12</span>
+                </div>
+              </div>
+              <p class="sr-only" id="lesson-sr-summary" aria-live="polite">
+                Triangle with base 6 units and height 4 units has area 12 square units.
+              </p>
+
+              <p id="lesson-explain">
+                Even as the top point slides sideways, the height stays 4. So the triangle area stays <strong>12</strong>.
+              </p>
+
+              <div id="lesson-quiz">
+                <h3>Quick check</h3>
+                <p>If we keep the base at 6 and double the height to 8, what happens to the triangle's area?</p>
+                <div class="quiz-options" role="group" aria-label="Quick check answers">
+                  <button type="button" class="btn btn--secondary quiz-btn" data-quiz="a">It stays 12</button>
+                  <button type="button" class="btn btn--secondary quiz-btn" data-quiz="b">It doubles to 24</button>
+                  <button type="button" class="btn btn--secondary quiz-btn" data-quiz="c">It becomes half (6)</button>
+                </div>
+                <div class="quiz-feedback" id="quiz-feedback" aria-live="polite" hidden></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. How We Teach -->
+    <section class="section" id="how-we-teach">
+      <div class="container">
+        <span class="example-tag">Example</span>
+        <h2>How we teach</h2>
+        <ul class="plain-list">
+          <li class="plain-list__row">
+            <span class="plain-list__key">Students in one batch</span>
+            <span>Up to 25 students in each batch so the teacher can check every notebook.</span>
+          </li>
+          <li class="plain-list__row">
+            <span class="plain-list__key">Doubt-solving hour</span>
+            <span>One dedicated hour every week for students to ask questions from school or homework.</span>
+          </li>
+          <li class="plain-list__row">
+            <span class="plain-list__key">Regular tests</span>
+            <span>A short written test every second Saturday, with checked papers sent home.</span>
+          </li>
+          <li class="plain-list__row">
+            <span class="plain-list__key">Notes provided</span>
+            <span>Printed chapter notes and practice sheets are included in the yearly fee.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. For Parents -->
+    <section class="section section--pale" id="for-parents">
+      <div class="container">
+        <h2>For parents</h2>
+        <ul class="plain-list">
+          <li class="plain-list__row">
+            <span class="plain-list__key">Attendance and marks</span>
+            <span>Parents receive a WhatsApp message if a child is absent, and test marks are shared after every Saturday test.</span>
+          </li>
+          <li class="plain-list__row">
+            <span class="plain-list__key">If a class is missed</span>
+            <span>The student can sit in the parallel batch or attend the weekly doubt-solving hour to cover the topic.</span>
+          </li>
+          <li class="plain-list__row">
+            <span class="plain-list__key">Safety at the centre</span>
+            <span>Entry register at the door, female staff on site during all batches, and batches end by 8 PM for safe travel.</span>
+          </li>
+          <li class="plain-list__row">
+            <span class="plain-list__key">Who to call</span>
+            <span>Call or WhatsApp the centre desk on <a href="tel:+918454886933">+91 84548 86933</a>, Monday to Saturday, 9 AM to 8 PM.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. Teachers -->
+    <section class="section" id="teachers">
+      <div class="container">
+        <span class="example-tag">Example</span>
+        <h2>Teachers</h2>
+        <ul class="plain-list" id="teachers-list"></ul>
+      </div>
+    </section>
+
+    <!-- 8. Fees Explained -->
+    <section class="section section--pale" id="fees-explained">
+      <div class="container">
+        <span class="example-tag">Example</span>
+        <h2>Fees explained</h2>
+        <p>Full yearly fees with no hidden charges. Payment by UPI, bank transfer or cash, in three instalments.</p>
+
+        <div style="overflow-x: auto; max-width: 100%;" tabindex="0" role="region" aria-label="Fees table">
+        <table class="plain-table">
+          <thead>
+            <tr>
+              <th scope="col">Class</th>
+              <th scope="col">Yearly fee</th>
+              <th scope="col">Instalments (3 parts)</th>
+              <th scope="col">What is included</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Class 8</strong></td>
+              <td>₹18,000</td>
+              <td>₹6,000 + ₹6,000 + ₹6,000</td>
+              <td>All batch classes, printed notes, Saturday tests, doubt hour</td>
+            </tr>
+            <tr>
+              <td><strong>Class 9</strong></td>
+              <td>₹22,000</td>
+              <td>₹8,000 + ₹7,000 + ₹7,000</td>
+              <td>All batch classes, printed notes, Saturday tests, doubt hour</td>
+            </tr>
+            <tr>
+              <td><strong>Class 10</strong></td>
+              <td>₹28,000</td>
+              <td>₹10,000 + ₹9,000 + ₹9,000</td>
+              <td>All batch classes, printed notes, board practice papers, doubt hour</td>
+            </tr>
+            <tr>
+              <td><strong>Classes 11 &amp; 12</strong></td>
+              <td>₹22,000 per subject</td>
+              <td>₹8,000 + ₹7,000 + ₹7,000 per subject</td>
+              <td>Subject classes, printed notes, chapter tests, doubt hour</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+
+        <ul class="plain-list" style="margin-top: 20px;">
+          <li class="plain-list__row">
+            <span class="plain-list__key">What is not included</span>
+            <span>School textbooks and stationery.</span>
+          </li>
+          <li class="plain-list__row">
+            <span class="plain-list__key">Instalment dates</span>
+            <span>1st instalment at admission, 2nd after 60 days, 3rd after 120 days.</span>
+          </li>
+          <li class="plain-list__row">
+            <span class="plain-list__key">Refund rule</span>
+            <span>The class's own refund rule goes here.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!--
+      9. RESULTS SECTION (HIDDEN IN DEMO)
+      India's 2024 coaching advertisement guidelines do not allow false selection, rank or job claims.
+      Before switching this section on for a real coaching class:
+      1. Obtain the student's written consent, taken AFTER the result is declared.
+      2. Every student photo MUST appear with the student's name, rank, course taken, and whether it was paid.
+      3. Do not write "100% result", "guaranteed marks", "assured selection", "No. 1" or "toppers' choice".
+    -->
+    <section class="section" id="results" hidden aria-hidden="true">
+      <div class="container">
+        <h2>Results</h2>
+        <p>Verified student results with written consent go here.</p>
+      </div>
+    </section>
+
+    <!-- 10. Visit Us -->
+    <section class="section" id="visit-us">
+      <div class="container">
+        <h2>Visit us</h2>
+        <div class="visit-grid">
+          <div>
+            <p><strong>Address:</strong><br>Shop 2, Sample Building, your road, your area</p>
+            <p><strong>Office timings:</strong><br>Monday to Saturday, 9 AM to 8 PM</p>
+            <p><strong>Phone and WhatsApp:</strong><br><a href="tel:+918454886933">+91 84548 86933</a></p>
+            <div class="finder-actions" style="margin-top: 16px;">
+              <a href="tel:+918454886933" class="btn btn--primary">Call</a>
+              <a href="https://wa.me/918454886933?text=Hello%20Aarambh%20Classes%2C%20please%20share%20your%20location%20pin." target="_blank" rel="noopener noreferrer" class="btn btn--secondary">Get directions</a>
+            </div>
+          </div>
+
+          <div class="map-box">
+            <span class="example-tag">Example</span>
+            <svg viewBox="0 0 420 220" width="100%" height="auto" role="img" aria-label="Example map showing Aarambh Classes at Shop 2, Sample Building on your road.">
+              <rect width="420" height="220" fill="#EEF3FF" />
+              <path d="M0 110 H420" stroke="#FFFFFF" stroke-width="18" />
+              <path d="M160 0 V220" stroke="#FFFFFF" stroke-width="14" />
+              <path d="M0 110 H420" stroke="#B4C4EE" stroke-width="1.5" stroke-dasharray="6 4" />
+              <text x="345" y="102" font-family="Mukta, sans-serif" font-size="13" fill="#454D66">Your road</text>
+              <text x="172" y="40" font-family="Mukta, sans-serif" font-size="13" fill="#454D66">Cross lane</text>
+              <rect x="200" y="62" width="130" height="36" rx="3" fill="#FFFFFF" stroke="#1B3FAB" stroke-width="2" />
+              <text x="265" y="85" text-anchor="middle" font-family="Khand, sans-serif" font-size="15" font-weight="700" fill="#1B3FAB">Aarambh Classes</text>
+              <circle cx="200" cy="80" r="6" fill="#C8102E" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Questions -->
+    <section class="section section--pale" id="faq">
+      <div class="container">
+        <h2>Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Is the demo free?</summary>
+            <div class="faq-item__body">Yes. Every student gets one free demo class in the matching batch. There is no fee and no obligation to join.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Can my child join in the middle of the year?</summary>
+            <div class="faq-item__body">Yes. We check which chapters are already covered and use the weekly doubt-solving hour to help the student catch up.</div>
+          </details>
+          <details class="faq-item">
+            <summary>What if a class is missed?</summary>
+            <div class="faq-item__body">The student can attend the parallel batch for that week or cover the topic during the weekly doubt-solving hour.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Is there a refund?</summary>
+            <div class="faq-item__body">The class's own refund rule goes here.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Do you teach online?</summary>
+            <div class="faq-item__body">All regular batches run in person at the centre so teachers can check notebooks and solve doubts face to face.</div>
+          </details>
+          <details class="faq-item">
+            <summary>How many students are in a batch?</summary>
+            <div class="faq-item__body">Up to 25 students in one batch.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong id="footer-brand-name" style="font-family: 'Khand', sans-serif; font-size: 1.4rem;">Aarambh Classes</strong><br>
+        <span>Monday to Saturday, 9 AM to 8 PM</span><br>
+        <span>Phone &amp; WhatsApp: <a href="tel:+918454886933">+91 84548 86933</a></span>
+      </div>
+      <div>
+        <span>Example website by <a href="https://yatharthayaenterprise.com" target="_blank" rel="noopener noreferrer">Yatharthaya Enterprises</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Bar -->
+  <div class="mobile-bottom-bar" id="mobile-bottom-bar">
+    <div class="mobile-bottom-bar__batch" id="bottom-bar-batch" hidden></div>
+    <div class="mobile-bottom-bar__btns">
+      <a href="tel:+918454886933" class="btn btn--secondary btn--sm">Call</a>
+      <button type="button" class="btn btn--primary btn--sm" id="bottom-demo-btn">Book a demo class</button>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       CLIENT CONFIGURATION BLOCK
+       Edit only this object to set up the page for a new coaching class client.
+       ========================================================================== */
+    const CONFIG = {
+      name: "Aarambh Classes",
+      phoneDisplay: "+91 84548 86933",
+      whatsappNumber: "918454886933",
+      timingsText: "Monday to Saturday, 9 AM to 8 PM",
+      officeOpenHourIST: 9,
+      officeCloseHourIST: 20,
+      officeDaysIST: [1, 2, 3, 4, 5, 6], // Mon=1 .. Sat=6
+      address: "Shop 2, Sample Building, your road, your area",
+      makerName: "Yatharthaya Enterprises",
+      makerUrl: "https://yatharthayaenterprise.com",
+      classes: ["8", "9", "10", "11", "12"],
+      boards: ["State board", "CBSE", "ICSE"],
+      streamsForSenior: ["Science", "Commerce"],
+      feesByClass: {
+        "8": { yearly: 18000, instalmentText: "3 instalments (₹6,000 each)" },
+        "9": { yearly: 22000, instalmentText: "3 instalments (₹8,000 + ₹7,000 + ₹7,000)" },
+        "10": { yearly: 28000, instalmentText: "3 instalments (₹10,000 + ₹9,000 + ₹9,000)" },
+        "11": { perSubject: 22000, instalmentText: "3 instalments (₹8,000 + ₹7,000 + ₹7,000 per subject)" },
+        "12": { perSubject: 22000, instalmentText: "3 instalments (₹8,000 + ₹7,000 + ₹7,000 per subject)" }
+      },
+      teachers: [
+        {
+          id: "t-maths",
+          subject: "Maths",
+          role: "Senior Maths Faculty",
+          qualification: "Qualification goes here",
+          classesTaught: "Classes 8 to 12",
+          filterSubjects: ["Maths"]
+        },
+        {
+          id: "t-science",
+          subject: "Science",
+          role: "Science, Physics & Chemistry Faculty",
+          qualification: "Qualification goes here",
+          classesTaught: "Classes 8 to 12 (Science)",
+          filterSubjects: ["Science", "Physics", "Chemistry"]
+        },
+        {
+          id: "t-english",
+          subject: "English",
+          role: "English Language & Literature Faculty",
+          qualification: "Qualification goes here",
+          classesTaught: "Classes 8 to 12",
+          filterSubjects: ["English"]
+        },
+        {
+          id: "t-accounts",
+          subject: "Accounts",
+          role: "Commerce & Accounts Faculty",
+          qualification: "Qualification goes here",
+          classesTaught: "Classes 11 & 12 (Commerce)",
+          filterSubjects: ["Accounts", "Economics"]
+        }
+      ],
+      // startDate: write a real date like "2027-04-05". Left empty, the sample shows
+      // the first batch day that is at least 10 days away, so it never looks old.
+      batches: [
+        {
+          id: "b1",
+          classLevel: "8",
+          boards: ["State board", "CBSE"],
+          stream: null,
+          subjects: ["Maths", "Science"],
+          daysLabel: "Tue, Thu, Sat",
+          dayNumbers: [2, 4, 6],
+          timeSlot: "Evening",
+          timeText: "4:30 PM to 6:00 PM",
+          startDate: "",
+          medium: "English",
+          maxStudents: 25
+        },
+        {
+          id: "b2",
+          classLevel: "8",
+          boards: ["ICSE"],
+          stream: null,
+          subjects: ["Maths", "Science", "English"],
+          daysLabel: "Mon, Wed, Fri",
+          dayNumbers: [1, 3, 5],
+          timeSlot: "Afternoon",
+          timeText: "4:00 PM to 5:30 PM",
+          startDate: "",
+          medium: "English",
+          maxStudents: 25
+        },
+        {
+          id: "b3",
+          classLevel: "9",
+          boards: ["State board"],
+          stream: null,
+          subjects: ["Maths", "Science"],
+          daysLabel: "Mon, Wed, Fri",
+          dayNumbers: [1, 3, 5],
+          timeSlot: "Evening",
+          timeText: "4:30 PM to 6:00 PM",
+          startDate: "",
+          medium: "Hindi & English",
+          maxStudents: 25
+        },
+        {
+          id: "b4",
+          classLevel: "9",
+          boards: ["CBSE", "ICSE"],
+          stream: null,
+          subjects: ["Maths", "Science", "English"],
+          daysLabel: "Sat, Sun",
+          dayNumbers: [6, 0],
+          timeSlot: "Weekend",
+          timeText: "9:00 AM to 12:00 PM",
+          startDate: "",
+          medium: "English",
+          maxStudents: 25
+        },
+        {
+          id: "b5",
+          classLevel: "10",
+          boards: ["State board"],
+          stream: null,
+          subjects: ["Maths", "Science"],
+          daysLabel: "Mon, Wed, Fri",
+          dayNumbers: [1, 3, 5],
+          timeSlot: "Morning",
+          timeText: "7:00 AM to 8:30 AM",
+          startDate: "",
+          medium: "English",
+          maxStudents: 25
+        },
+        {
+          id: "b6",
+          classLevel: "10",
+          boards: ["CBSE"],
+          stream: null,
+          subjects: ["Maths", "Science"],
+          daysLabel: "Mon, Wed, Fri",
+          dayNumbers: [1, 3, 5],
+          timeSlot: "Evening",
+          timeText: "6:00 PM to 7:30 PM",
+          startDate: "",
+          medium: "English",
+          maxStudents: 25
+        },
+        {
+          id: "b7",
+          classLevel: "10",
+          boards: ["ICSE"],
+          stream: null,
+          subjects: ["Maths", "Science", "English"],
+          daysLabel: "Tue, Thu, Sat",
+          dayNumbers: [2, 4, 6],
+          timeSlot: "Evening",
+          timeText: "6:00 PM to 7:30 PM",
+          startDate: "",
+          medium: "English",
+          maxStudents: 25
+        },
+        {
+          id: "b8",
+          classLevel: "11",
+          boards: ["CBSE", "State board"],
+          stream: "Science",
+          subjects: ["Physics", "Chemistry", "Maths"],
+          daysLabel: "Mon to Fri",
+          dayNumbers: [1, 2, 3, 4, 5],
+          timeSlot: "Morning",
+          timeText: "7:00 AM to 9:00 AM",
+          startDate: "",
+          medium: "English",
+          maxStudents: 25
+        },
+        {
+          id: "b9",
+          classLevel: "11",
+          boards: ["CBSE", "State board"],
+          stream: "Commerce",
+          subjects: ["Accounts", "Economics"],
+          daysLabel: "Tue, Thu, Sat",
+          dayNumbers: [2, 4, 6],
+          timeSlot: "Afternoon",
+          timeText: "3:30 PM to 5:00 PM",
+          startDate: "",
+          medium: "English",
+          maxStudents: 25
+        },
+        {
+          id: "b10",
+          classLevel: "12",
+          boards: ["CBSE", "ICSE"],
+          stream: "Science",
+          subjects: ["Physics", "Chemistry", "Maths", "Biology"],
+          daysLabel: "Mon to Fri",
+          dayNumbers: [1, 2, 3, 4, 5],
+          timeSlot: "Evening",
+          timeText: "6:00 PM to 8:00 PM",
+          startDate: "",
+          medium: "English",
+          maxStudents: 25
+        },
+        {
+          id: "b11",
+          classLevel: "12",
+          boards: ["State board", "CBSE"],
+          stream: "Commerce",
+          subjects: ["Accounts", "Economics", "English"],
+          daysLabel: "Mon, Wed, Fri",
+          dayNumbers: [1, 3, 5],
+          timeSlot: "Morning",
+          timeText: "7:30 AM to 9:00 AM",
+          startDate: "",
+          medium: "English",
+          maxStudents: 25
+        },
+        {
+          id: "b12",
+          classLevel: "12",
+          boards: ["State board"],
+          stream: "Science",
+          subjects: ["Physics", "Chemistry", "Maths"],
+          daysLabel: "Sat, Sun",
+          dayNumbers: [6, 0],
+          timeSlot: "Weekend",
+          timeText: "2:00 PM to 5:30 PM",
+          startDate: "",
+          medium: "Hindi & English",
+          maxStudents: 25
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       UTILITIES (Indian Time, Rupee Formatting, Escape)
+       ========================================================================== */
+    function formatINR(amount) {
+      return "₹" + Number(amount).toLocaleString("en-IN");
+    }
+
+    function getISTNow() {
+      const now = new Date();
+      const istStr = now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" });
+      return new Date(istStr);
+    }
+
+    function openWhatsApp(url) {
+      // A real link click also works inside Instagram, Facebook and other in-app browsers
+      const a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function updateOfficeStatus() {
+      const ist = getISTNow();
+      const day = ist.getDay();
+      const hour = ist.getHours();
+      const isOpen = CONFIG.officeDaysIST.includes(day) &&
+        hour >= CONFIG.officeOpenHourIST &&
+        hour < CONFIG.officeCloseHourIST;
+
+      const textEl = document.getElementById("office-status-text");
+      const dotEl = document.getElementById("office-status-dot");
+      if (isOpen) {
+        dotEl.classList.remove("status-dot--closed");
+        textEl.lastElementChild.textContent = "Office open now (until 8 PM)";
+      } else {
+        dotEl.classList.add("status-dot--closed");
+        textEl.lastElementChild.textContent = "Office closed now (Mon–Sat 9 AM–8 PM)";
+      }
+    }
+
+    function getBatchStart(batch) {
+      const d = getISTNow();
+      d.setHours(0, 0, 0, 0);
+      if (batch.startDate) {
+        const [y, m, day] = batch.startDate.split("-").map(Number);
+        return new Date(y, m - 1, day);
+      }
+      d.setDate(d.getDate() + 10);
+      while (!batch.dayNumbers.includes(d.getDay())) d.setDate(d.getDate() + 1);
+      return d;
+    }
+
+    function formatBatchStart(batch) {
+      return getBatchStart(batch).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+    }
+
+    // Demo days are the first days this batch runs, never before it starts
+    function getUpcomingBatchDates(batch, count = 6) {
+      const tomorrow = getISTNow();
+      tomorrow.setHours(0, 0, 0, 0);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const start = getBatchStart(batch);
+      const from = start > tomorrow ? start : tomorrow;
+      const results = [];
+      const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      for (let offset = 0; offset <= 42 && results.length < count; offset++) {
+        const d = new Date(from);
+        d.setDate(from.getDate() + offset);
+        if (batch.dayNumbers.includes(d.getDay())) {
+          const label = `${dayNames[d.getDay()]}, ${d.getDate()} ${monthNames[d.getMonth()]}`;
+          results.push({ label, dayNum: d.getDay() });
+        }
+      }
+      return results;
+    }
+
+    function getBatchFeeDisplay(batch, selectedSubjects) {
+      const feeRule = CONFIG.feesByClass[batch.classLevel];
+      if (feeRule.yearly) {
+        return {
+          main: `${formatINR(feeRule.yearly)} / year`,
+          sub: feeRule.instalmentText
+        };
+      }
+      const count = selectedSubjects && selectedSubjects.length > 0
+        ? selectedSubjects.filter(s => batch.subjects.includes(s)).length || 1
+        : 1;
+      const total = feeRule.perSubject * count;
+      const label = count > 1
+        ? `${formatINR(feeRule.perSubject)} per subject (${formatINR(total)} for ${count})`
+        : `${formatINR(feeRule.perSubject)} per subject`;
+      return {
+        main: label,
+        sub: feeRule.instalmentText
+      };
+    }
+
+    /* ==========================================================================
+       STATE MANAGEMENT
+       ========================================================================== */
+    const state = {
+      step: 1, // 1: Class, 2: Board, 3: Stream (11-12 only), 4: Subjects, 5: Time, 6: Done
+      classLevel: null,
+      board: null,
+      stream: null,
+      subjects: [],
+      timeSlot: null,
+      teacherFilter: null,
+      selectedBatch: null
+    };
+
+    function isSenior(cls) {
+      return cls === "11" || cls === "12";
+    }
+
+    function getAvailableBoards(cls) {
+      const set = new Set();
+      CONFIG.batches.forEach(b => {
+        if (!cls || b.classLevel === cls) {
+          b.boards.forEach(bd => set.add(bd));
+        }
+      });
+      return CONFIG.boards.filter(b => set.has(b));
+    }
+
+    function getAvailableStreams(cls, board) {
+      const set = new Set();
+      CONFIG.batches.forEach(b => {
+        if (b.classLevel === cls && (!board || b.boards.includes(board)) && b.stream) {
+          set.add(b.stream);
+        }
+      });
+      return CONFIG.streamsForSenior.filter(s => set.has(s));
+    }
+
+    function getAvailableSubjects(cls, board, stream) {
+      const set = new Set();
+      CONFIG.batches.forEach(b => {
+        if (
+          (!cls || b.classLevel === cls) &&
+          (!board || b.boards.includes(board)) &&
+          (!stream || b.stream === stream)
+        ) {
+          b.subjects.forEach(sub => set.add(sub));
+        }
+      });
+      return Array.from(set);
+    }
+
+    function triggerRedTick() {
+      const tick = document.getElementById("finder-tick");
+      tick.classList.remove("animate-tick");
+      void tick.offsetWidth;
+      tick.classList.add("animate-tick");
+    }
+
+    function updateBreadcrumb() {
+      const parts = [];
+      if (state.classLevel) parts.push(`Class ${state.classLevel}`);
+      if (state.board) parts.push(state.board);
+      if (state.stream) parts.push(state.stream);
+      if (state.subjects.length > 0) parts.push(state.subjects.join(" and "));
+      if (state.timeSlot) parts.push(state.timeSlot === "Any" ? "Any time" : state.timeSlot);
+
+      const chosen = parts.length > 0 || Boolean(state.teacherFilter);
+      document.getElementById("finder-tick").style.display = chosen ? "" : "none";
+      document.getElementById("hero-tick").style.visibility = state.classLevel ? "visible" : "hidden";
+
+      const textEl = document.getElementById("breadcrumb-text");
+      const resetBtn = document.getElementById("finder-reset-btn");
+
+      if (parts.length > 0) {
+        textEl.textContent = parts.join(", ");
+        resetBtn.hidden = false;
+      } else if (state.teacherFilter) {
+        textEl.textContent = `Showing batches for ${state.teacherFilter.subject} teacher`;
+        resetBtn.hidden = false;
+      } else {
+        textEl.textContent = "All classes shown below. Pick a class to filter step by step.";
+        resetBtn.hidden = true;
+      }
+    }
+
+    /* ==========================================================================
+       BATCH FINDER RENDERING
+       ========================================================================== */
+    function renderFinderStep() {
+      const container = document.getElementById("finder-step-container");
+      updateBreadcrumb();
+
+      // Sync hero buttons
+      document.querySelectorAll("[data-hero-class]").forEach(btn => {
+        btn.setAttribute("aria-pressed", btn.dataset.heroClass === state.classLevel ? "true" : "false");
+      });
+
+      let html = "";
+      if (state.step === 1) {
+        html = `
+          <div class="finder-step">
+            <div class="finder-step__title">Step 1: Which class?</div>
+            <div class="choice-row">
+              ${CONFIG.classes.map(c => `
+                <button type="button" class="choice-btn" data-pick-class="${c}" aria-pressed="${state.classLevel === c}">
+                  Class ${c}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (state.step === 2) {
+        const boards = getAvailableBoards(state.classLevel);
+        html = `
+          <div class="finder-step">
+            <div class="finder-step__title">Step 2: Which board?</div>
+            <div class="choice-row">
+              ${boards.map(bd => `
+                <button type="button" class="choice-btn" data-pick-board="${bd}" aria-pressed="${state.board === bd}">
+                  ${bd}
+                </button>
+              `).join("")}
+            </div>
+            <div class="finder-actions">
+              <button type="button" class="btn btn--secondary btn--sm" id="finder-back-btn">Back</button>
+            </div>
+          </div>
+        `;
+      } else if (state.step === 3 && isSenior(state.classLevel)) {
+        const streams = getAvailableStreams(state.classLevel, state.board);
+        html = `
+          <div class="finder-step">
+            <div class="finder-step__title">Step 3: Science or Commerce?</div>
+            <div class="choice-row">
+              ${streams.map(st => `
+                <button type="button" class="choice-btn" data-pick-stream="${st}" aria-pressed="${state.stream === st}">
+                  ${st}
+                </button>
+              `).join("")}
+            </div>
+            <div class="finder-actions">
+              <button type="button" class="btn btn--secondary btn--sm" id="finder-back-btn">Back</button>
+            </div>
+          </div>
+        `;
+      } else if (state.step === 4) {
+        const subjects = getAvailableSubjects(state.classLevel, state.board, state.stream);
+        // Clean invalid subjects when coming back from a different class/board/stream
+        state.subjects = state.subjects.filter(s => subjects.includes(s));
+        updateBreadcrumb();
+
+        html = `
+          <div class="finder-step">
+            <div class="finder-step__title">Which subjects? (You can pick more than one)</div>
+            <div class="choice-row">
+              ${subjects.map(sub => {
+                const active = state.subjects.includes(sub);
+                return `
+                  <button type="button" class="choice-btn" data-toggle-subject="${sub}" aria-pressed="${active}">
+                    ${sub}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            <div class="finder-actions">
+              <button type="button" class="btn btn--secondary btn--sm" id="finder-back-btn">Back</button>
+              <button type="button" class="btn btn--primary btn--sm" id="subjects-next-btn">Next: Choose time</button>
+            </div>
+          </div>
+        `;
+      } else if (state.step === 5 || state.step === 6) {
+        const times = ["Morning", "Afternoon", "Evening", "Weekend", "Any"];
+        html = `
+          <div class="finder-step">
+            <div class="finder-step__title">Preferred batch time?</div>
+            <div class="choice-row">
+              ${times.map(t => `
+                <button type="button" class="choice-btn" data-pick-time="${t}" aria-pressed="${state.timeSlot === t}">
+                  ${t}
+                </button>
+              `).join("")}
+            </div>
+            <div class="finder-actions">
+              <button type="button" class="btn btn--secondary btn--sm" id="finder-back-btn">Back</button>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+      attachFinderStepListeners();
+    }
+
+    function attachFinderStepListeners() {
+      document.querySelectorAll("[data-pick-class]").forEach(btn => {
+        btn.addEventListener("click", () => selectClass(btn.dataset.pickClass));
+      });
+      document.querySelectorAll("[data-pick-board]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.board = btn.dataset.pickBoard;
+          state.teacherFilter = null;
+          if (isSenior(state.classLevel)) {
+            const streams = getAvailableStreams(state.classLevel, state.board);
+            if (!streams.includes(state.stream)) state.stream = null;
+            state.step = 3;
+          } else {
+            state.stream = null;
+            state.step = 4;
+          }
+          // Prune subjects that no longer apply
+          const validSubs = getAvailableSubjects(state.classLevel, state.board, state.stream);
+          state.subjects = state.subjects.filter(s => validSubs.includes(s));
+          triggerRedTick();
+          renderFinderStep();
+          renderBatchResults();
+        });
+      });
+      document.querySelectorAll("[data-pick-stream]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.stream = btn.dataset.pickStream;
+          const validSubs = getAvailableSubjects(state.classLevel, state.board, state.stream);
+          state.subjects = state.subjects.filter(s => validSubs.includes(s));
+          state.step = 4;
+          triggerRedTick();
+          renderFinderStep();
+          renderBatchResults();
+        });
+      });
+      document.querySelectorAll("[data-toggle-subject]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const sub = btn.dataset.toggleSubject;
+          if (state.subjects.includes(sub)) {
+            state.subjects = state.subjects.filter(s => s !== sub);
+          } else {
+            state.subjects = [...state.subjects, sub];
+          }
+          renderFinderStep();
+          renderBatchResults();
+        });
+      });
+      const nextSubBtn = document.getElementById("subjects-next-btn");
+      if (nextSubBtn) {
+        nextSubBtn.addEventListener("click", () => {
+          state.step = 5;
+          triggerRedTick();
+          renderFinderStep();
+          renderBatchResults();
+        });
+      }
+      document.querySelectorAll("[data-pick-time]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.timeSlot = btn.dataset.pickTime;
+          state.step = 6;
+          triggerRedTick();
+          renderFinderStep();
+          renderBatchResults();
+        });
+      });
+      const backBtn = document.getElementById("finder-back-btn");
+      if (backBtn) {
+        backBtn.addEventListener("click", () => {
+          if (state.step === 2) state.step = 1;
+          else if (state.step === 3) state.step = 2;
+          else if (state.step === 4) state.step = isSenior(state.classLevel) ? 3 : 2;
+          else if (state.step === 5 || state.step === 6) state.step = 4;
+          renderFinderStep();
+        });
+      }
+    }
+
+    function selectClass(cls, shouldScroll = false) {
+      const changed = state.classLevel !== cls;
+      state.classLevel = cls;
+      state.teacherFilter = null;
+      if (changed) {
+        const validBoards = getAvailableBoards(cls);
+        if (!validBoards.includes(state.board)) state.board = null;
+        if (!isSenior(cls)) state.stream = null;
+        const validSubs = getAvailableSubjects(cls, state.board, state.stream);
+        state.subjects = state.subjects.filter(s => validSubs.includes(s));
+      }
+      state.step = 2;
+      triggerRedTick();
+      renderFinderStep();
+      renderBatchResults();
+      if (shouldScroll) {
+        document.getElementById("batches").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    /* ==========================================================================
+       MATCHING & CLOSEST BATCHES
+       ========================================================================== */
+    function getFilteredBatches() {
+      if (state.teacherFilter) {
+        return CONFIG.batches.filter(b =>
+          b.subjects.some(s => state.teacherFilter.filterSubjects.includes(s))
+        );
+      }
+
+      return CONFIG.batches.filter(b => {
+        if (state.classLevel && b.classLevel !== state.classLevel) return false;
+        if (state.board && !b.boards.includes(state.board)) return false;
+        if (state.stream && b.stream !== state.stream) return false;
+        if (state.subjects.length > 0 && !state.subjects.every(s => b.subjects.includes(s))) return false;
+        if (state.timeSlot && state.timeSlot !== "Any" && b.timeSlot !== state.timeSlot) return false;
+        return true;
+      });
+    }
+
+    function getClosestBatches() {
+      const scored = CONFIG.batches.map(b => {
+        let score = 0;
+        const diffs = [];
+        if (state.classLevel) {
+          if (b.classLevel === state.classLevel) score += 4;
+          else diffs.push(`Class ${b.classLevel}, not Class ${state.classLevel}`);
+        }
+        if (state.board) {
+          if (b.boards.includes(state.board)) score += 2;
+          else diffs.push(`${b.boards.join("/")}, not ${state.board}`);
+        }
+        if (state.stream && b.stream) {
+          if (b.stream === state.stream) score += 2;
+          else diffs.push(`${b.stream}, not ${state.stream}`);
+        }
+        if (state.timeSlot && state.timeSlot !== "Any") {
+          if (b.timeSlot === state.timeSlot) score += 2;
+          else diffs.push(`${b.timeSlot}, not ${state.timeSlot}`);
+        }
+        if (state.subjects.length > 0) {
+          const matchedSubs = state.subjects.filter(s => b.subjects.includes(s)).length;
+          score += matchedSubs;
+          if (matchedSubs < state.subjects.length) {
+            diffs.push(`Subjects: ${b.subjects.join(", ")}`);
+          }
+        }
+        return { batch: b, score, diffText: diffs.join(" · ") || "Different schedule" };
+      });
+      scored.sort((a, b) => b.score - a.score);
+      return scored.slice(0, 2);
+    }
+
+    function renderBatchRowHTML(b, diffText = null) {
+      const fee = getBatchFeeDisplay(b, state.subjects);
+      const streamText = b.stream ? ` · ${b.stream}` : "";
+      return `
+        <div class="batch-row">
+          <div>
+            <div class="batch-row__title">Class ${b.classLevel}${streamText} — ${b.subjects.join(", ")}</div>
+            <div class="batch-row__meta">${b.boards.join(", ")} · ${b.medium} medium · Up to ${b.maxStudents} students</div>
+            ${diffText ? `<div class="diff-badge">${diffText}</div>` : ""}
+          </div>
+          <div>
+            <strong>${b.daysLabel}</strong><br>
+            <span>${b.timeSlot}: ${b.timeText}</span><br>
+            <span class="batch-row__meta">Starts ${formatBatchStart(b)}</span>
+          </div>
+          <div>
+            <div class="batch-row__fee">${fee.main}</div>
+            <div class="batch-row__inst">${fee.sub}</div>
+          </div>
+          <div>
+            <button type="button" class="btn btn--primary btn--sm" data-book-batch="${b.id}">Book a demo class</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBatchResults() {
+      const area = document.getElementById("batch-results-area");
+      const heading = document.getElementById("results-heading");
+      const clearBtn = document.getElementById("clear-filter-btn");
+      const isFiltered = Boolean(state.classLevel || state.board || state.stream || state.subjects.length || state.timeSlot || state.teacherFilter);
+
+      clearBtn.hidden = !isFiltered;
+      const matches = getFilteredBatches();
+
+      if (matches.length > 0) {
+        heading.textContent = isFiltered
+          ? `Matching batches (${matches.length})`
+          : `All sample batches (${matches.length})`;
+        area.innerHTML = `
+          <div class="batch-rows">
+            ${matches.map(b => renderBatchRowHTML(b)).join("")}
+          </div>
+        `;
+      } else {
+        heading.textContent = "No exact batch for this combination";
+        const closest = getClosestBatches();
+        const askText = encodeURIComponent(
+          `[Test request from the sample coaching website]\nHello ${CONFIG.name}. I am looking for a batch for Class ${state.classLevel || ""}, ${state.board || ""}, ${state.subjects.join(", ") || "all subjects"}, ${state.timeSlot || ""}. Can you suggest a time?`
+        );
+        area.innerHTML = `
+          <div class="closest-note">
+            <p style="margin-bottom: 10px;">No batch matches every choice above. Here are the two closest batches and what is different:</p>
+            <a class="btn btn--secondary btn--sm" href="https://wa.me/${CONFIG.whatsappNumber}?text=${askText}" target="_blank" rel="noopener noreferrer">Ask us for another time</a>
+          </div>
+          <div class="batch-rows">
+            ${closest.map(item => renderBatchRowHTML(item.batch, item.diffText)).join("")}
+          </div>
+        `;
+      }
+
+      document.querySelectorAll("[data-book-batch]").forEach(btn => {
+        btn.addEventListener("click", () => openDemoPanel(btn.dataset.bookBatch));
+      });
+    }
+
+    /* ==========================================================================
+       DEMO CLASS PANEL & WHATSAPP SUBMISSION
+       ========================================================================== */
+    function openDemoPanel(batchId) {
+      const batch = CONFIG.batches.find(b => b.id === batchId) || CONFIG.batches[0];
+      state.selectedBatch = batch;
+
+      const panel = document.getElementById("demo-panel");
+      const summary = document.getElementById("demo-selected-batch-summary");
+      const classInput = document.getElementById("child-class-display");
+      const daySelect = document.getElementById("demo-day-select");
+      const bottomBatch = document.getElementById("bottom-bar-batch");
+
+      const boardsText = state.board && batch.boards.includes(state.board) ? state.board : batch.boards.join("/");
+      const subsText = state.subjects.length > 0
+        ? state.subjects.filter(s => batch.subjects.includes(s)).join(" and ") || batch.subjects.join(" and ")
+        : batch.subjects.join(" and ");
+
+      summary.textContent = `Class ${batch.classLevel}, ${boardsText} · ${subsText} · ${batch.daysLabel}, ${batch.timeText}`;
+      classInput.value = `Class ${batch.classLevel}, ${boardsText}`;
+
+      const dates = getUpcomingBatchDates(batch, 6);
+      daySelect.innerHTML = `<option value="">Choose a batch day (${batch.daysLabel})</option>` +
+        dates.map(d => `<option value="${d.label}">${d.label}</option>`).join("");
+      if (dates.length > 0) {
+        daySelect.value = dates[0].label;
+      }
+
+      // Update mobile bottom bar
+      bottomBatch.textContent = `Chosen: Class ${batch.classLevel} · ${batch.daysLabel}, ${batch.timeText}`;
+      bottomBatch.hidden = false;
+
+      document.getElementById("parent-name-error").hidden = true;
+      document.getElementById("demo-day-error").hidden = true;
+      panel.hidden = false;
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      document.getElementById("parent-name").focus();
+    }
+
+    document.getElementById("demo-close-btn").addEventListener("click", () => {
+      document.getElementById("demo-panel").hidden = true;
+    });
+
+    document.getElementById("parent-name").addEventListener("input", () => {
+      document.getElementById("parent-name-error").hidden = true;
+    });
+
+    document.getElementById("demo-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const batch = state.selectedBatch || CONFIG.batches[0];
+      const nameInput = document.getElementById("parent-name");
+      const daySelect = document.getElementById("demo-day-select");
+      const nameErr = document.getElementById("parent-name-error");
+      const dayErr = document.getElementById("demo-day-error");
+
+      const parentName = nameInput.value.trim();
+      const demoDay = daySelect.value.trim();
+      let valid = true;
+
+      if (!parentName) {
+        nameErr.textContent = "Please enter your name (parent or guardian).";
+        nameErr.hidden = false;
+        valid = false;
+      } else {
+        nameErr.hidden = true;
+      }
+
+      const validDates = getUpcomingBatchDates(batch, 10).map(d => d.label);
+      if (!demoDay || !validDates.includes(demoDay)) {
+        dayErr.textContent = `This batch runs on ${batch.daysLabel}. Please pick one of those days.`;
+        dayErr.hidden = false;
+        valid = false;
+      } else {
+        dayErr.hidden = true;
+      }
+
+      if (!valid) {
+        if (!parentName) nameInput.focus();
+        else daySelect.focus();
+        return;
+      }
+
+      const boardsText = state.board && batch.boards.includes(state.board) ? state.board : batch.boards[0];
+      const subsText = state.subjects.length > 0
+        ? state.subjects.filter(s => batch.subjects.includes(s)).join(" and ") || batch.subjects.join(" and ")
+        : batch.subjects.join(" and ");
+
+      const message = [
+        "[Test request from the sample coaching website]",
+        `Hello ${CONFIG.name}. I want a free demo class.`,
+        `Class: ${batch.classLevel}, ${boardsText}`,
+        `Subjects: ${subsText}`,
+        `Batch: ${batch.daysLabel}, ${batch.timeText}`,
+        `Demo day: ${demoDay}`,
+        `Parent's name: ${parentName}`,
+        "Is this day okay?"
+      ].join("\n");
+
+      const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      e.currentTarget.dataset.lastWaUrl = url;
+      openWhatsApp(url);
+    });
+
+    /* ==========================================================================
+       WEEKLY TIMETABLE & TEACHERS
+       ========================================================================== */
+    function renderTimetable() {
+      const days = [
+        { num: 1, name: "Monday" },
+        { num: 2, name: "Tuesday" },
+        { num: 3, name: "Wednesday" },
+        { num: 4, name: "Thursday" },
+        { num: 5, name: "Friday" },
+        { num: 6, name: "Saturday" },
+        { num: 0, name: "Sunday" }
+      ];
+
+      const desktopEl = document.getElementById("timetable-desktop");
+      const mobileEl = document.getElementById("timetable-mobile");
+
+      desktopEl.innerHTML = `
+        <table class="plain-table">
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">Batches running</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${days.map(d => {
+              const dayBatches = CONFIG.batches.filter(b => b.dayNumbers.includes(d.num));
+              return `
+                <tr>
+                  <td><strong>${d.name}</strong></td>
+                  <td>
+                    ${dayBatches.map(b => `
+                      <div style="margin-bottom: 4px;">
+                        <strong>${b.timeText}</strong> — Class ${b.classLevel} (${b.boards.join("/")}, ${b.subjects.join(", ")})
+                      </div>
+                    `).join("")}
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+
+      mobileEl.innerHTML = days.map(d => {
+        const dayBatches = CONFIG.batches.filter(b => b.dayNumbers.includes(d.num));
+        return `
+          <div class="timetable-day">
+            <h4>${d.name}</h4>
+            <ul>
+              ${dayBatches.map(b => `
+                <li><strong>${b.timeText}</strong> — Class ${b.classLevel} (${b.subjects.join(", ")})</li>
+              `).join("")}
+            </ul>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTeachers() {
+      const list = document.getElementById("teachers-list");
+      list.innerHTML = CONFIG.teachers.map(t => `
+        <li class="plain-list__row plain-list__row--teacher">
+          <div>
+            <span class="plain-list__key">${t.subject} teacher</span><br>
+            <span style="font-size: 0.93rem; color: var(--ink-muted);">${t.role}</span>
+          </div>
+          <div>
+            <div>${t.qualification}</div>
+            <div style="font-size: 0.95rem; color: var(--ink-muted);">Teaches: ${t.classesTaught}</div>
+          </div>
+          <div>
+            <button type="button" class="btn btn--secondary btn--sm" data-teacher-filter="${t.id}">Teaches these batches</button>
+          </div>
+        </li>
+      `).join("");
+
+      document.querySelectorAll("[data-teacher-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const teacher = CONFIG.teachers.find(t => t.id === btn.dataset.teacherFilter);
+          state.teacherFilter = teacher;
+          state.classLevel = null;
+          state.board = null;
+          state.stream = null;
+          state.subjects = [];
+          state.timeSlot = null;
+          state.step = 1;
+          renderFinderStep();
+          renderBatchResults();
+          document.getElementById("batches").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    }
+
+    /* ==========================================================================
+       INTERACTIVE SVG SAMPLE LESSON (Triangle -> Parallelogram)
+       ========================================================================== */
+    (function initSampleLesson() {
+      const svg = document.getElementById("triangle-svg");
+      const dragPoint = document.getElementById("drag-point");
+      const triMain = document.getElementById("tri-main");
+      const triCopy = document.getElementById("tri-copy");
+      const heightLine = document.getElementById("height-line");
+      const rightAngle = document.getElementById("right-angle");
+      const heightLabel = document.getElementById("height-label");
+      const copyBtn = document.getElementById("tri-copy-btn");
+      const leftBtn = document.getElementById("tri-left-btn");
+      const rightBtn = document.getElementById("tri-right-btn");
+      const areaLabel = document.getElementById("num-area-label");
+      const areaVal = document.getElementById("num-area");
+      const explain = document.getElementById("lesson-explain");
+      const srSummary = document.getElementById("lesson-sr-summary");
+
+      const baseStart = 90;
+      const baseEnd = 270;
+      const baseY = 210;
+      const topY = 70;
+      let topX = 180;
+      let showParallelogram = false;
+
+      function updateDiagram() {
+        topX = Math.max(40, Math.min(360, topX));
+        triMain.setAttribute("points", `${baseStart},${baseY} ${baseEnd},${baseY} ${topX},${topY}`);
+
+        // Copy & 180-degree rotated second triangle forms parallelogram:
+        // vertices: (baseEnd, baseY), (topX + (baseEnd - baseStart), topY), (topX, topY)
+        const fourthX = topX + (baseEnd - baseStart);
+        triCopy.setAttribute("points", `${baseEnd},${baseY} ${fourthX},${topY} ${topX},${topY}`);
+        triCopy.setAttribute("opacity", showParallelogram ? "1" : "0");
+
+        heightLine.setAttribute("x1", topX);
+        heightLine.setAttribute("x2", topX);
+        rightAngle.setAttribute("x", topX);
+        heightLabel.setAttribute("x", topX + 10);
+        dragPoint.setAttribute("cx", topX);
+
+        const offsetUnits = Math.round((topX - 180) / 30);
+        dragPoint.setAttribute("aria-valuenow", String(offsetUnits));
+        dragPoint.setAttribute(
+          "aria-valuetext",
+          `Top point at offset ${offsetUnits}, base 6, height 4, triangle area 12${showParallelogram ? ", parallelogram area 24" : ""}`
+        );
+
+        if (showParallelogram) {
+          areaLabel.textContent = "Parallelogram area";
+          areaVal.textContent = "24 (2 × 12)";
+          explain.innerHTML = "Two identical triangles make one parallelogram of area <strong>6 &times; 4 = 24</strong>. So one triangle is half: <strong>12</strong>.";
+          srSummary.textContent = "Two identical triangles form a parallelogram with base 6, height 4, and area 24. One triangle is half of that, 12.";
+        } else {
+          areaLabel.textContent = "Triangle area";
+          areaVal.textContent = "12";
+          explain.innerHTML = "Even as the top point slides sideways, the height stays 4. So the triangle area stays <strong>12</strong>.";
+          srSummary.textContent = `Triangle with base 6 units and height 4 units has area 12 square units.`;
+        }
+      }
+
+      let dragging = false;
+      function clientXToSvgX(clientX) {
+        const rect = svg.getBoundingClientRect();
+        return ((clientX - rect.left) / rect.width) * 420;
+      }
+
+      dragPoint.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        dragPoint.setPointerCapture(e.pointerId);
+      });
+      dragPoint.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        topX = clientXToSvgX(e.clientX);
+        updateDiagram();
+      });
+      dragPoint.addEventListener("pointerup", () => { dragging = false; });
+      dragPoint.addEventListener("pointercancel", () => { dragging = false; });
+
+      dragPoint.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          topX -= 20;
+          updateDiagram();
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          topX += 20;
+          updateDiagram();
+        }
+      });
+
+      leftBtn.addEventListener("click", () => {
+        topX -= 25;
+        updateDiagram();
+      });
+      rightBtn.addEventListener("click", () => {
+        topX += 25;
+        updateDiagram();
+      });
+      copyBtn.addEventListener("click", () => {
+        showParallelogram = !showParallelogram;
+        copyBtn.setAttribute("aria-pressed", String(showParallelogram));
+        copyBtn.textContent = showParallelogram
+          ? "Show single triangle"
+          : "Copy and turn to make a parallelogram";
+        updateDiagram();
+      });
+
+      // Quiz
+      const explanations = {
+        a: "Not quite — if the height doubles from 4 to 8 while base stays 6, ½ × 6 × 8 becomes 24.",
+        b: "Correct! ½ × 6 × 8 = 24. Doubling the height doubles the triangle's area.",
+        c: "Not quite — halving the height would give 6, while doubling the height doubles the area to 24."
+      };
+      document.querySelectorAll("[data-quiz]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const choice = btn.dataset.quiz;
+          document.querySelectorAll("[data-quiz]").forEach(b => {
+            b.classList.toggle("btn--primary", b === btn);
+            b.classList.toggle("btn--secondary", b !== btn);
+          });
+          const fb = document.getElementById("quiz-feedback");
+          fb.textContent = explanations[choice];
+          fb.hidden = false;
+        });
+      });
+
+      updateDiagram();
+    })();
+
+    /* ==========================================================================
+       HEADER, MENU, SCROLL SPY & GLOBAL CONTROLS
+       ========================================================================== */
+    (function initNavigation() {
+      const menuPanel = document.getElementById("mobile-menu-panel");
+      const openBtn = document.getElementById("menu-open-btn");
+      const closeBtn = document.getElementById("menu-close-btn");
+
+      function openMenu() {
+        menuPanel.hidden = false;
+        openBtn.setAttribute("aria-expanded", "true");
+        closeBtn.focus();
+      }
+
+      function closeMenu() {
+        menuPanel.hidden = true;
+        openBtn.setAttribute("aria-expanded", "false");
+        openBtn.focus();
+      }
+
+      openBtn.addEventListener("click", openMenu);
+      closeBtn.addEventListener("click", closeMenu);
+
+      menuPanel.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+          menuPanel.hidden = true;
+          openBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !menuPanel.hidden) {
+          closeMenu();
+        }
+        if (e.key === "Tab" && !menuPanel.hidden) {
+          const focusables = Array.from(menuPanel.querySelectorAll("a, button"));
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      function jumpToDemo() {
+        menuPanel.hidden = true;
+        openBtn.setAttribute("aria-expanded", "false");
+        if (state.selectedBatch) {
+          openDemoPanel(state.selectedBatch.id);
+        } else {
+          document.getElementById("batches").scrollIntoView({ behavior: "smooth" });
+        }
+      }
+
+      document.getElementById("header-demo-btn").addEventListener("click", jumpToDemo);
+      document.getElementById("menu-demo-btn").addEventListener("click", jumpToDemo);
+      document.getElementById("bottom-demo-btn").addEventListener("click", jumpToDemo);
+
+      // Active section highlight
+      const navLinks = document.querySelectorAll(".desktop-nav a, .mobile-menu__links a");
+      const sectionIds = ["batches", "sample-lesson", "teachers", "for-parents", "visit-us"];
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach(a => {
+              if (a.getAttribute("href") === `#${id}`) {
+                a.setAttribute("aria-current", "location");
+              } else {
+                a.removeAttribute("aria-current");
+              }
+            });
+          }
+        });
+      }, { rootMargin: "-35% 0px -55% 0px" });
+
+      sectionIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    })();
+
+    // Hero class buttons & reset
+    document.querySelectorAll("[data-hero-class]").forEach(btn => {
+      btn.addEventListener("click", () => selectClass(btn.dataset.heroClass, true));
+    });
+
+    function resetAllFilters() {
+      state.step = 1;
+      state.classLevel = null;
+      state.board = null;
+      state.stream = null;
+      state.subjects = [];
+      state.timeSlot = null;
+      state.teacherFilter = null;
+      renderFinderStep();
+      renderBatchResults();
+    }
+
+    document.getElementById("finder-reset-btn").addEventListener("click", resetAllFilters);
+    document.getElementById("clear-filter-btn").addEventListener("click", resetAllFilters);
+    document.getElementById("see-all-batches-link").addEventListener("click", () => {
+      resetAllFilters();
+    });
+
+    // Initial render
+    updateOfficeStatus();
+    renderFinderStep();
+    renderBatchResults();
+    renderTimetable();
+    renderTeachers();
+  </script>
+</body>
+</html>

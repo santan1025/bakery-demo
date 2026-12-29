@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Loha Gym — Pricing Plans &amp; Membership Checkout (Example)</title>
+  <meta name="description" content="Sample pricing plans and membership checkout for Loha Gym. See full cost including joining fee and confirm on WhatsApp.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --chalk: #F4F5F2;
+      --iron: #14181C;
+      --iron-muted: #434B54;
+      --white: #FFFFFF;
+      --yellow: #FFC400;
+      --yellow-press: #E5B000;
+      --line: rgba(20, 24, 28, 0.16);
+      --line-dark: rgba(244, 245, 242, 0.2);
+      --error: #B3261E;
+      --container: 1160px;
+      --radius: 4px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Hind', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--iron);
+      background: var(--chalk);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 768px) {
+      body { font-size: 18px; }
+    }
+
+    h1, h2, h3 {
+      font-family: 'Teko', sans-serif;
+      margin: 0;
+      line-height: 0.96;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    p { margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+    button, input, select { font-family: inherit; font-size: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--iron);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 5px var(--yellow);
+    }
+
+    .top-notice :focus-visible,
+    .site-header :focus-visible {
+      outline: 3px solid var(--yellow);
+      box-shadow: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 768px) {
+      .container { padding: 0 24px; }
+    }
+
+    .example-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      background: var(--chalk);
+      color: var(--iron);
+      border: 1px solid var(--iron);
+      border-radius: 2px;
+      line-height: 1.4;
+      vertical-align: middle;
+    }
+
+    .top-notice {
+      background: var(--iron);
+      color: var(--chalk);
+      border-bottom: 1px solid var(--line-dark);
+      font-size: 14px;
+      line-height: 1.35;
+      padding: 7px 0;
+    }
+
+    .top-notice-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px 16px;
+    }
+
+    .top-notice a {
+      color: var(--yellow);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .site-header {
+      background: var(--iron);
+      color: var(--chalk);
+      height: 58px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: 'Teko', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--chalk);
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .back-link {
+      color: var(--yellow);
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .main-wrap {
+      padding: 28px 0 56px;
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-top: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .checkout-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 36px;
+        align-items: start;
+      }
+    }
+
+    .panel-box {
+      background: var(--white);
+      border: 1.5px solid var(--iron);
+      padding: 20px;
+    }
+
+    .picker-group {
+      margin-bottom: 18px;
+    }
+
+    .picker-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      background: var(--white);
+      color: var(--iron);
+      border: 1.5px solid var(--iron);
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .choice-btn:active {
+      transform: translateY(1px);
+    }
+
+    .choice-btn[aria-pressed="true"] {
+      background: var(--yellow);
+      color: var(--iron);
+      box-shadow: inset 0 0 0 1px var(--iron);
+    }
+
+    .lined-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .lined-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .total-row {
+      font-family: 'Teko', sans-serif;
+      font-size: 38px;
+      line-height: 1;
+      padding: 14px 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label.field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .field input[type="text"],
+    .field select {
+      width: 100%;
+      min-height: 46px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--iron);
+      border-radius: var(--radius);
+      background: var(--chalk);
+      color: var(--iron);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      width: 100%;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 17px;
+      border: 2px solid var(--iron);
+      border-radius: var(--radius);
+      cursor: pointer;
+      background: var(--yellow);
+      color: var(--iron);
+    }
+
+    .btn:hover { background: var(--yellow-press); }
+    .btn:active { transform: translateY(1px); }
+
+    .form-error {
+      color: var(--error);
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border-left: 4px solid var(--error);
+      background: #FDECEA;
+    }
+
+    .form-note {
+      font-size: 15px;
+      color: var(--iron-muted);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-notice">
+    <div class="container top-notice-inner">
+      <span>Example website. Loha Gym is not a real gym.</span>
+      <a href="https://wa.me/918454886933?text=Hi%20Yatharthaya%20Enterprises%2C%20I%20want%20a%20website%20like%20Loha%20Gym%20for%20my%20gym." target="_blank" rel="noopener">Get one for your gym</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Loha Gym</a>
+      <a class="back-link" href="index.html">Back to gym page</a>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div class="container">
+      <p><span class="example-tag">Example</span> <strong>Sample prices. Your real prices go here.</strong></p>
+      <h1 style="font-size:clamp(2.4rem,8vw,3.6rem);margin-bottom:6px;">Membership checkout</h1>
+      <p style="color:var(--iron-muted);max-width:58ch;">Review the full cost including joining fee, choose how you want to pay at the desk (UPI, card or cash), and confirm on WhatsApp.</p>
+
+      <div class="checkout-grid">
+        <!-- Left: Plan & Cost Breakdown -->
+        <section class="panel-box" aria-labelledby="planSelectTitle">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h2 id="planSelectTitle" style="font-size:30px;">1. Pick your plan</h2>
+            <span class="example-tag">Example</span>
+          </div>
+
+          <div class="picker-group" role="group" aria-labelledby="lblDur">
+            <span class="picker-label" id="lblDur">How long</span>
+            <div class="choice-row" id="durRow">
+              <button type="button" class="choice-btn" data-dur="1" aria-pressed="false">1 month</button>
+              <button type="button" class="choice-btn" data-dur="3" aria-pressed="true">3 months</button>
+              <button type="button" class="choice-btn" data-dur="6" aria-pressed="false">6 months</button>
+              <button type="button" class="choice-btn" data-dur="12" aria-pressed="false">12 months</button>
+            </div>
+          </div>
+
+          <div class="picker-group" role="group" aria-labelledby="lblBatch">
+            <span class="picker-label" id="lblBatch">When</span>
+            <div class="choice-row" id="batchRow">
+              <button type="button" class="choice-btn" data-batch="fullday" aria-pressed="true">Full day</button>
+              <button type="button" class="choice-btn" data-batch="offpeak" aria-pressed="false">Off-peak (11 AM–4 PM)</button>
+              <button type="button" class="choice-btn" data-batch="women" aria-pressed="false">Women-only (11 AM–1 PM)</button>
+            </div>
+          </div>
+
+          <div class="picker-group" role="group" aria-labelledby="lblTrn">
+            <span class="picker-label" id="lblTrn">Trainer</span>
+            <div class="choice-row" id="trnRow">
+              <button type="button" class="choice-btn" data-trn="floor" aria-pressed="true">Floor trainer (included)</button>
+              <button type="button" class="choice-btn" data-trn="personal" aria-pressed="false">Personal trainer</button>
+            </div>
+          </div>
+
+          <ul class="lined-list" id="costBreakdown" aria-live="polite">
+            <li><span>Plan price</span><strong id="linePlan">₹3,300</strong></li>
+            <li><span>Joining fee (waived at 12 months)</span><strong id="lineJoin">₹500</strong></li>
+            <li><span>Trainer fee</span><strong id="lineTrainer">₹0 (Floor trainer included)</strong></li>
+          </ul>
+          <div class="total-row">
+            <span>Total to pay</span>
+            <span id="lineTotal">₹3,800</span>
+          </div>
+          <p id="lineMonthly" style="font-size:15px;color:var(--iron-muted);margin-bottom:8px;"></p>
+          <p style="font-size:14px;color:var(--iron-muted);">Pause up to 15 days on 3+ month plans. Refunds within 7 days minus ₹500 joining fee.</p>
+        </section>
+
+        <!-- Right: Desk / WhatsApp Confirmation -->
+        <section class="panel-box" aria-labelledby="checkoutFormTitle">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h2 id="checkoutFormTitle" style="font-size:30px;">2. Confirm details</h2>
+            <span class="example-tag">Example</span>
+          </div>
+
+          <form id="checkoutForm" novalidate>
+            <div class="field">
+              <label class="field-label" for="coName">Your name</label>
+              <input type="text" id="coName" name="name" autocomplete="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="coStartDay">Preferred start date</label>
+              <select id="coStartDay" name="startDay"></select>
+            </div>
+
+            <div class="field">
+              <span class="field-label">How you will pay at the desk</span>
+              <div class="choice-row" id="payRow" role="group" aria-label="Payment method">
+                <button type="button" class="choice-btn" data-pay="UPI" aria-pressed="true">UPI</button>
+                <button type="button" class="choice-btn" data-pay="Card" aria-pressed="false">Card</button>
+                <button type="button" class="choice-btn" data-pay="Cash" aria-pressed="false">Cash</button>
+              </div>
+            </div>
+
+            <div class="form-error" id="coError" role="alert" hidden></div>
+
+            <button type="submit" class="btn">Confirm membership on WhatsApp</button>
+            <p class="form-note">Nothing is charged online and no details are saved. You pay at the desk after we confirm on WhatsApp.</p>
+            <p class="form-note">If you have a health condition, ask your doctor before you start.</p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      function openWhatsApp(url) {
+        // A real link click also works inside Instagram, Facebook and other in-app browsers
+        var a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
+      'use strict';
+
+      var PLANS = {
+        fullday: { 1: 1200, 3: 3300, 6: 6000, 12: 10800 },
+        offpeak: { 1: 1000, 3: 2700, 6: 4800, 12: 8400 },
+        women:   { 1: 1000, 3: 2700, 6: 4800, 12: 8400 }
+      };
+      var BATCH_LABELS = {
+        fullday: 'Full day',
+        offpeak: 'Off-peak (11 AM to 4 PM)',
+        women: 'Women-only batch (11 AM to 1 PM)'
+      };
+
+      var state = { dur: 3, batch: 'fullday', trn: 'floor', pay: 'UPI' };
+
+      function fmt(n) {
+        return '₹' + Number(n).toLocaleString('en-IN');
+      }
+
+      function updateSummary() {
+        var plan = PLANS[state.batch][state.dur];
+        var join = state.dur === 12 ? 0 : 500;
+        var trn = state.trn === 'personal' ? 4000 * state.dur : 0;
+        var total = plan + join + trn;
+        var monthly = Math.round((plan + trn) / state.dur);
+
+        document.getElementById('linePlan').textContent = fmt(plan);
+        document.getElementById('lineJoin').textContent = join > 0 ? fmt(join) : '₹0 (waived)';
+        document.getElementById('lineTrainer').textContent = trn > 0 ? fmt(trn) + ' (' + state.dur + ' × ₹4,000)' : '₹0 (Floor trainer included)';
+        document.getElementById('lineTotal').textContent = fmt(total);
+        document.getElementById('lineMonthly').textContent =
+          'That is ' + fmt(monthly) + ' a month' + (join > 0 ? ' plus ₹500 joining fee.' : ' with no joining fee.');
+      }
+
+      document.getElementById('durRow').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-dur]');
+        if (!b) return;
+        state.dur = Number(b.getAttribute('data-dur'));
+        this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        updateSummary();
+      });
+
+      document.getElementById('batchRow').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-batch]');
+        if (!b) return;
+        state.batch = b.getAttribute('data-batch');
+        this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        updateSummary();
+      });
+
+      document.getElementById('trnRow').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-trn]');
+        if (!b) return;
+        state.trn = b.getAttribute('data-trn');
+        this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        updateSummary();
+      });
+
+      document.getElementById('payRow').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-pay]');
+        if (!b) return;
+        state.pay = b.getAttribute('data-pay');
+        this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      });
+
+      // Populate next 7 days in IST
+      var now = new Date();
+      var ist = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 5.5 * 3600000);
+      var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      var daySel = document.getElementById('coStartDay');
+      for (var i = 0; i < 7; i++) {
+        var d = new Date(ist.getTime() + i * 86400000);
+        var lbl = days[d.getDay()] + ', ' + d.getDate() + ' ' + months[d.getMonth()];
+        var opt = document.createElement('option');
+        opt.value = lbl;
+        opt.textContent = i === 0 ? lbl + ' (Today)' : lbl;
+        daySel.appendChild(opt);
+      }
+
+      updateSummary();
+
+      document.getElementById('checkoutForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var err = document.getElementById('coError');
+        err.hidden = true;
+        var name = document.getElementById('coName').value.trim();
+        if (!name) {
+          err.textContent = 'Please enter your name before confirming on WhatsApp.';
+          err.hidden = false;
+          document.getElementById('coName').focus();
+          return;
+        }
+
+        var plan = PLANS[state.batch][state.dur];
+        var join = state.dur === 12 ? 0 : 500;
+        var trn = state.trn === 'personal' ? 4000 * state.dur : 0;
+        var total = plan + join + trn;
+
+        var msg = [
+          '[Test membership request from the sample gym website]',
+          'Hi Loha Gym! I want to join.',
+          'Plan: ' + state.dur + (state.dur === 1 ? ' month' : ' months') + ', ' + BATCH_LABELS[state.batch],
+          'Trainer: ' + (state.trn === 'personal' ? 'Personal trainer' : 'Floor trainer (included)'),
+          'Joining fee: ' + fmt(join),
+          'Total at desk: ' + fmt(total),
+          'Payment method: ' + state.pay,
+          'Start date: ' + daySel.value,
+          'Name: ' + name
+        ].join('\n');
+
+        openWhatsApp('https://wa.me/918454886933?text=' + encodeURIComponent(msg));
+      });
+    })();
+  </script>
+</body>
+</html>

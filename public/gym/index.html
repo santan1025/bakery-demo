@@ -1,0 +1,2608 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Loha Gym — Honest Prices, Timings &amp; Free Trial</title>
+  <meta name="claude:search" content="Sample gym website. See the full price with a barbell that loads as you choose a plan, check timings, turn a 3D gym floor and book a free trial on WhatsApp. Light grey page with black and yellow.">
+  <meta name="description" content="Example local Indian gym website. See real prices, timings, floor layout and book a free trial visit on WhatsApp in under one minute.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://santan1025.github.io/bakery-demo/gym/">
+  <meta property="og:image" content="https://santan1025.github.io/bakery-demo/gym/share.jpg">
+  <meta property="og:title" content="Loha Gym — Come once for free. Then decide.">
+  <meta property="og:description" content="See our prices, timings and equipment before you visit. Book a free trial on WhatsApp.">
+
+  <!--
+    Photo sources:
+    Original sample imagery generated for this demo via Stitch generate-image
+    (royalty-free, no external business photos used).
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&amp;family=Teko:wght@500;600;700&amp;display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --chalk: #F4F5F2;
+      --iron: #14181C;
+      --iron-muted: #434B54;
+      --white: #FFFFFF;
+      --yellow: #FFC400;
+      --yellow-press: #E5B000;
+      --line: rgba(20, 24, 28, 0.16);
+      --line-dark: rgba(244, 245, 242, 0.2);
+      --plate-red: #C62828;
+      --plate-blue: #1656A8;
+      --plate-green: #1F7A3D;
+      --error: #B3261E;
+      --container: 1160px;
+      --section-pad: 52px;
+      --header-h: 58px;
+      --radius: 4px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Hind', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--iron);
+      background-color: var(--chalk);
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(68px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        font-size: 18px;
+        padding-bottom: 0;
+      }
+      :root {
+        --section-pad: 72px;
+      }
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Teko', sans-serif;
+      margin: 0;
+      line-height: 0.96;
+      letter-spacing: 0.01em;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--iron);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 5px var(--yellow);
+    }
+
+    .dark-section :focus-visible,
+    .site-header :focus-visible,
+    .top-notice :focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--yellow);
+      color: var(--iron);
+      padding: 10px 16px;
+      font-weight: 700;
+      z-index: 1000;
+    }
+    .skip-link:focus {
+      left: 8px;
+      top: 8px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+
+    /* Example badge */
+    .example-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      background: var(--chalk);
+      color: var(--iron);
+      border: 1px solid var(--iron);
+      border-radius: 2px;
+      line-height: 1.4;
+      vertical-align: middle;
+    }
+
+    .dark-section .example-tag {
+      background: var(--iron);
+      color: var(--chalk);
+      border-color: var(--chalk);
+    }
+
+    .media-wrap {
+      position: relative;
+    }
+
+    .media-wrap .example-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(244, 245, 242, 0.94);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      min-width: 44px;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 17px;
+      text-decoration: none;
+      border: 2px solid var(--iron);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: transform 80ms ease, background-color 120ms ease;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+      .btn:active { transform: none; }
+    }
+
+    .btn-primary {
+      background: var(--yellow);
+      color: var(--iron);
+      border-color: var(--iron);
+    }
+
+    .btn-primary:hover {
+      background: var(--yellow-press);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--iron);
+      border-color: var(--iron);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(20, 24, 28, 0.06);
+    }
+
+    /* Top Honesty Bar */
+    .top-notice {
+      background: var(--iron);
+      color: var(--chalk);
+      border-bottom: 1px solid var(--line-dark);
+      font-size: 14px;
+      line-height: 1.35;
+      padding: 7px 0;
+    }
+
+    .top-notice-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 16px;
+    }
+
+    .top-notice a {
+      color: var(--yellow);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--iron);
+      color: var(--chalk);
+      height: var(--header-h);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: 'Teko', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      color: var(--chalk);
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .desktop-nav a {
+      color: var(--chalk);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 16px;
+      padding: 8px 4px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 3px solid transparent;
+    }
+
+    .desktop-nav a[aria-current="true"] {
+      border-bottom-color: var(--yellow);
+      color: var(--yellow);
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-cta {
+      min-height: 40px;
+      padding: 6px 14px;
+      font-size: 15px;
+      border-color: var(--yellow);
+    }
+
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      color: var(--chalk);
+      border: 1px solid rgba(244, 245, 242, 0.35);
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+
+    @media (min-width: 960px) {
+      .desktop-nav {
+        display: flex;
+      }
+      .menu-btn {
+        display: none;
+      }
+      .header-cta {
+        min-height: 42px;
+        padding: 8px 16px;
+        font-size: 16px;
+      }
+    }
+
+    /* Mobile Menu Panel */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--iron);
+      color: var(--chalk);
+      display: none;
+      flex-direction: column;
+      padding: 16px 20px 32px;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 48px;
+      margin-bottom: 20px;
+    }
+
+    .mobile-menu-close {
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      color: var(--chalk);
+      border: 1px solid rgba(244, 245, 242, 0.35);
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-menu-links {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .mobile-menu-links a {
+      font-family: 'Teko', sans-serif;
+      font-size: 34px;
+      line-height: 1.1;
+      padding: 14px 4px;
+      text-decoration: none;
+      color: var(--chalk);
+      border-bottom: 1px solid var(--line-dark);
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mobile-menu-links a[aria-current="true"] {
+      color: var(--yellow);
+    }
+
+    /* Sections */
+    .section {
+      padding: var(--section-pad) 0;
+    }
+
+    .section-chalk {
+      background: var(--chalk);
+    }
+
+    .section-white {
+      background: var(--white);
+    }
+
+    .dark-section {
+      background: var(--iron);
+      color: var(--chalk);
+    }
+
+    .section-title {
+      font-size: clamp(2.1rem, 6vw, 3.1rem);
+      margin-bottom: 12px;
+    }
+
+    .section-lead {
+      color: var(--iron-muted);
+      margin-bottom: 24px;
+      max-width: 62ch;
+    }
+
+    .dark-section .section-lead {
+      color: rgba(244, 245, 242, 0.8);
+    }
+
+    /* 1. Hero */
+    .hero {
+      padding: 24px 0 32px;
+      background: var(--chalk);
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 44px 0 56px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 40px;
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.65rem, 11vw, 4.4rem);
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--iron-muted);
+      margin-bottom: 18px;
+      max-width: 46ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-photo-wrap {
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .hero-photo-wrap img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    /* 2. Quick Facts Strip */
+    .facts-strip {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .facts-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .facts-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .fact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 4px 0;
+    }
+
+    .fact-icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      color: var(--iron);
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--iron);
+      flex-shrink: 0;
+    }
+
+    .status-dot.is-open {
+      background: var(--yellow);
+      border: 2px solid var(--iron);
+    }
+
+    /* 3. Plan Picker & Barbell */
+    .picker-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-bottom: 36px;
+    }
+
+    @media (min-width: 900px) {
+      .picker-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 40px;
+        align-items: start;
+      }
+    }
+
+    .barbell-box {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .barbell-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--iron-muted);
+      margin-bottom: 6px;
+    }
+
+    .barbell-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .bar-plate {
+      opacity: 0;
+      transform: translateX(28px);
+      transition: transform 250ms cubic-bezier(0.22, 1.18, 0.36, 1), opacity 180ms ease;
+    }
+
+    .bar-plate.is-loaded {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bar-plate {
+        transition: none;
+        transform: none;
+      }
+    }
+
+    .picker-group {
+      margin-bottom: 20px;
+    }
+
+    .picker-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      background: var(--white);
+      color: var(--iron);
+      border: 1.5px solid var(--iron);
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 80ms ease, background-color 120ms ease;
+    }
+
+    .choice-btn:active {
+      transform: translateY(1px);
+    }
+
+    .choice-btn[aria-pressed="true"] {
+      background: var(--yellow);
+      color: var(--iron);
+      border-color: var(--iron);
+      box-shadow: inset 0 0 0 1px var(--iron);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .choice-btn { transition: none; }
+      .choice-btn:active { transform: none; }
+    }
+
+    .result-box {
+      background: var(--white);
+      border: 2px solid var(--iron);
+      padding: 20px;
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .result-total {
+      font-family: 'Teko', sans-serif;
+      font-size: clamp(2.4rem, 7vw, 3.2rem);
+      line-height: 0.95;
+      margin-bottom: 6px;
+    }
+
+    @keyframes slideTotal {
+      from {
+        opacity: 0.4;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .result-total.is-updating {
+      animation: slideTotal 200ms ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .result-total.is-updating { animation: none; }
+    }
+
+    .result-breakdown {
+      font-size: 17px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .result-meta {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      font-size: 15px;
+      color: var(--iron-muted);
+      margin-bottom: 16px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Trial Booking Drawer */
+    .trial-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 210;
+      background: rgba(20, 24, 28, 0.62);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .trial-backdrop[hidden] {
+      display: none;
+    }
+
+    .trial-panel {
+      width: 100%;
+      max-height: 813px;
+      overflow-y: auto;
+      background: var(--white);
+      border-top: 3px solid var(--iron);
+      padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+      box-shadow: 0 -8px 28px rgba(20, 24, 28, 0.24);
+      transform: translateY(0);
+      transition: transform 220ms ease-out;
+    }
+
+    @media (min-width: 768px) {
+      .trial-backdrop {
+        align-items: stretch;
+        justify-content: flex-end;
+      }
+      .trial-panel {
+        max-width: 520px;
+        max-height: 884px;
+        height: 100%;
+        border-top: 0;
+        border-left: 3px solid var(--iron);
+        padding: 28px 28px 32px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .trial-panel { transition: none; }
+    }
+
+    .trial-drawer-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .trial-close-btn {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      background: transparent;
+      color: var(--iron);
+      border: 1.5px solid var(--iron);
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .trial-close-btn:hover {
+      background: rgba(20, 24, 28, 0.06);
+    }
+
+    .trial-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .trial-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field label.field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .field input[type="text"],
+    .field select {
+      width: 100%;
+      min-height: 46px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--iron);
+      border-radius: var(--radius);
+      background: var(--chalk);
+      color: var(--iron);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .check-row input[type="checkbox"],
+    .radio-row input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--iron);
+      flex-shrink: 0;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      min-height: 46px;
+    }
+
+    .radio-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .form-error {
+      color: var(--error);
+      font-weight: 700;
+      font-size: 16px;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-left: 4px solid var(--error);
+      background: #FDECEA;
+    }
+
+    .form-note {
+      font-size: 15px;
+      color: var(--iron-muted);
+      margin-top: 10px;
+    }
+
+    /* Plain tables & lined rows */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 20px;
+    }
+
+    table.lined-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    table.lined-table th,
+    table.lined-table td {
+      padding: 12px 10px 12px 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    table.lined-table th {
+      font-weight: 700;
+      border-bottom: 2px solid var(--iron);
+    }
+
+    .lined-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .lined-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 16px;
+    }
+
+    .dark-section .lined-list {
+      border-top-color: var(--line-dark);
+    }
+
+    .dark-section .lined-list li {
+      border-bottom-color: var(--line-dark);
+    }
+
+    /* Busy Hours Chart */
+    .chart-box {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .chart-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .busy-bars {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 130px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--iron);
+    }
+
+    .busy-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+    }
+
+    .busy-bar {
+      width: 100%;
+      max-width: 34px;
+      background: var(--iron);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .busy-bar.is-peak {
+      background: var(--yellow);
+      border: 1px solid var(--iron);
+    }
+
+    .busy-labels {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 12px;
+      text-align: center;
+      color: var(--iron-muted);
+    }
+
+    /* 5. The Floor (3D + Flat fallback) */
+    .floor-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 900px) {
+      .floor-layout {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 36px;
+        align-items: start;
+      }
+    }
+
+    .floor-stage {
+      position: relative;
+      border: 1px solid var(--line);
+      background: var(--chalk);
+      min-height: 290px;
+    }
+
+    .floor-3d-canvas {
+      width: 100%;
+      height: 300px;
+      display: none;
+    }
+
+    .floor-3d-canvas.is-active {
+      display: block;
+    }
+
+    .floor-flat-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .floor-flat-svg.is-hidden {
+      display: none;
+    }
+
+    .floor-zone-rect {
+      cursor: pointer;
+      transition: fill 150ms ease;
+    }
+
+    .floor-zone-rect.is-selected {
+      fill: var(--yellow);
+    }
+
+    .floor-stage-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-top: 1px solid var(--line);
+      background: var(--white);
+      font-size: 14px;
+      color: var(--iron-muted);
+    }
+
+    .zone-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .zone-detail-box {
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 2px solid var(--iron);
+      margin-bottom: 18px;
+    }
+
+    /* 7. Trainers */
+    .trainers-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .trainers-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .trainer-item {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+    }
+
+    .trainer-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+
+    .trainer-role {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    /* 9. Visit Us */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 860px) {
+      .visit-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+        align-items: start;
+      }
+    }
+
+    .map-box {
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    /* 10. Questions Accordion */
+    .faq-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 16px 0;
+      min-height: 52px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--iron);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .faq-answer {
+      padding: 0 0 16px;
+      color: var(--iron-muted);
+      max-width: 68ch;
+    }
+
+    /* 11. Footer */
+    .site-footer {
+      background: var(--iron);
+      color: var(--chalk);
+      padding: 36px 0;
+      font-size: 16px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.2fr 1fr 1fr;
+      }
+    }
+
+    .site-footer a {
+      color: var(--yellow);
+    }
+
+    /* Mobile Bottom Bar */
+    .mobile-bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 80;
+      background: var(--white);
+      border-top: 2px solid var(--iron);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mobile-bottom-bar .btn {
+      flex: 1;
+      min-height: 44px;
+      padding: 8px 10px;
+      font-size: 16px;
+    }
+
+    .mobile-bar-total {
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+      padding-right: 4px;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-bottom-bar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Top Honesty Bar -->
+  <div class="top-notice">
+    <div class="container top-notice-inner">
+      <span>Example website. Loha Gym is not a real gym.</span>
+      <a id="topOwnerLink" href="https://wa.me/918454886933?text=Hi%20Yatharthaya%20Enterprises%2C%20I%20want%20a%20website%20like%20Loha%20Gym%20for%20my%20gym." target="_blank" rel="noopener">Get one for your gym</a>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">Loha Gym</a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#plans" data-nav="plans">Plans</a>
+        <a href="#timings" data-nav="timings">Timings</a>
+        <a href="#the-floor" data-nav="the-floor">The floor</a>
+        <a href="#trainers" data-nav="trainers">Trainers</a>
+        <a href="#visit-us" data-nav="visit-us">Visit us</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary header-cta" href="#trial-panel" data-open-trial>Free trial</a>
+        <button class="menu-btn" id="menuOpenBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-width Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Site navigation" hidden>
+    <div class="mobile-menu-head">
+      <span class="brand">Loha Gym</span>
+      <button class="mobile-menu-close" id="menuCloseBtn" type="button" aria-label="Close menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-menu-links" aria-label="Mobile navigation">
+      <a href="#plans" data-nav="plans">Plans</a>
+      <a href="#timings" data-nav="timings">Timings</a>
+      <a href="#the-floor" data-nav="the-floor">The floor</a>
+      <a href="#trainers" data-nav="trainers">Trainers</a>
+      <a href="#visit-us" data-nav="visit-us">Visit us</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <!-- 1. First Screen -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <h1>Come once for free. Then decide.</h1>
+          <p class="hero-sub">See our prices, timings and equipment before you visit.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#trial-panel" data-open-trial>Book a free trial</a>
+            <a class="btn btn-secondary" href="#plans">See plans and prices</a>
+          </div>
+        </div>
+        <div class="hero-photo-wrap media-wrap">
+          <span class="example-tag">Example</span>
+          <img src="images/hero_floor.webp" width="1200" height="670" alt="Ordinary men and women of different ages training with dumbbells and kettlebells in morning light">
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Quick Facts Strip -->
+    <section class="facts-strip" aria-label="Quick gym facts">
+      <div class="container facts-grid">
+        <div class="fact-item">
+          <span class="status-dot" id="openDot" aria-hidden="true"></span>
+          <span id="openNowText">Checking timings...</span>
+        </div>
+        <div class="fact-item">
+          <svg class="fact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+          <span>Women-only batch 11 AM to 1 PM</span>
+        </div>
+        <div class="fact-item">
+          <svg class="fact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="6"></line><line x1="6" y1="10" x2="18" y2="10"></line><path d="M9 6c3 0 5 1.5 5 4s-2 4-5 4h-1l6 6"></path></svg>
+          <span>From ₹1,000 a month</span>
+        </div>
+        <div class="fact-item">
+          <svg class="fact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="7" r="4"></circle><path d="M5.5 21a6.5 6.5 0 0 1 13 0"></path></svg>
+          <span>Trainer on the floor</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Plans and Prices -->
+    <section class="section section-chalk" id="plans">
+      <div class="container">
+        <p><span class="example-tag">Example</span> <strong>Sample prices. Your real prices go here.</strong></p>
+        <h2 class="section-title">Plans and prices</h2>
+        <p class="section-lead">Pick how long, when you want to train, and whether you want a personal trainer. Pay by UPI, card or cash.</p>
+
+        <div class="picker-layout">
+          <div>
+            <!-- Loaded Barbell SVG (only here) -->
+            <div class="barbell-box">
+              <div class="barbell-caption">
+                <span>Your plan on the bar</span>
+                <span id="barbellStatusText">3 choices loaded</span>
+              </div>
+              <svg class="barbell-svg" viewBox="0 0 420 96" role="img" aria-label="Side view of a barbell loading one plate for each plan choice">
+                <!-- Floor reference line -->
+                <line x1="10" y1="86" x2="410" y2="86" stroke="#14181C" stroke-opacity="0.2" stroke-width="1.5"></line>
+                <!-- Bar shaft -->
+                <rect x="20" y="45" width="230" height="6" fill="#434B54"></rect>
+                <!-- Sleeve collar -->
+                <rect x="246" y="38" width="12" height="20" rx="1" fill="#14181C"></rect>
+                <!-- Sleeve -->
+                <rect x="258" y="43" width="126" height="10" rx="1" fill="#76808A"></rect>
+                <!-- Plate 1: Duration (Red #C62828) -->
+                <g id="plateDuration" class="bar-plate is-loaded">
+                  <rect x="262" y="12" width="18" height="72" rx="2" fill="#C62828" stroke="#14181C" stroke-width="1.5"></rect>
+                  <text x="271" y="52" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">1</text>
+                </g>
+                <!-- Plate 2: When (Blue #1656A8) -->
+                <g id="plateWhen" class="bar-plate is-loaded">
+                  <rect x="284" y="17" width="16" height="62" rx="2" fill="#1656A8" stroke="#14181C" stroke-width="1.5"></rect>
+                  <text x="292" y="52" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">2</text>
+                </g>
+                <!-- Plate 3: Trainer (Green #1F7A3D) -->
+                <g id="plateTrainer" class="bar-plate is-loaded">
+                  <rect x="304" y="22" width="14" height="52" rx="2" fill="#1F7A3D" stroke="#14181C" stroke-width="1.5"></rect>
+                  <text x="311" y="52" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">3</text>
+                </g>
+                <!-- End clip -->
+                <rect x="324" y="39" width="8" height="18" rx="1" fill="#14181C"></rect>
+              </svg>
+            </div>
+
+            <!-- Choice 1: Duration -->
+            <div class="picker-group" role="group" aria-labelledby="lblDuration">
+              <span class="picker-label" id="lblDuration">1. How long</span>
+              <div class="choice-row" id="durationChoices">
+                <button type="button" class="choice-btn" data-duration="1" aria-pressed="false">1 month</button>
+                <button type="button" class="choice-btn" data-duration="3" aria-pressed="true">3 months</button>
+                <button type="button" class="choice-btn" data-duration="6" aria-pressed="false">6 months</button>
+                <button type="button" class="choice-btn" data-duration="12" aria-pressed="false">12 months</button>
+              </div>
+            </div>
+
+            <!-- Choice 2: When -->
+            <div class="picker-group" role="group" aria-labelledby="lblWhen">
+              <span class="picker-label" id="lblWhen">2. When</span>
+              <div class="choice-row" id="whenChoices">
+                <button type="button" class="choice-btn" data-when="fullday" aria-pressed="true">Full day</button>
+                <button type="button" class="choice-btn" data-when="offpeak" aria-pressed="false">Off-peak (11 AM to 4 PM)</button>
+                <button type="button" class="choice-btn" data-when="women" aria-pressed="false">Women-only batch</button>
+              </div>
+            </div>
+
+            <!-- Choice 3: Trainer -->
+            <div class="picker-group" role="group" aria-labelledby="lblTrainer">
+              <span class="picker-label" id="lblTrainer">3. Trainer</span>
+              <div class="choice-row" id="trainerChoices">
+                <button type="button" class="choice-btn" data-trainer="floor" aria-pressed="true">Floor trainer (included)</button>
+                <button type="button" class="choice-btn" data-trainer="personal" aria-pressed="false">Personal trainer</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Always-visible Result -->
+          <div class="result-box" aria-live="polite" aria-atomic="true">
+            <div class="result-header">
+              <strong>Total to pay</strong>
+              <span class="example-tag">Example</span>
+            </div>
+            <div class="result-total" id="planTotalDisplay">₹3,800</div>
+            <p class="result-breakdown" id="planSummaryText">3 months, full day: ₹3,300 + ₹500 joining fee = ₹3,800. That is ₹1,100 a month plus the joining fee.</p>
+            <div class="result-meta" id="planIncludedText">
+              Includes floor trainer guidance, changing rooms, lockers, and general classes. Joining fee ₹500 (not charged for 12 months). Pause up to 15 days on 3+ month plans. Refunds within 7 days minus ₹500 joining fee.
+            </div>
+            <div class="result-actions">
+              <button type="button" class="btn btn-primary" id="pickerBookBtn" data-open-trial>Book a free trial</button>
+              <a class="btn btn-secondary" id="askPlanLink" href="https://wa.me/918454886933" target="_blank" rel="noopener">Ask about this plan</a>
+              <a class="btn btn-secondary" href="checkout.html">Membership checkout</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Free Trial Booking Drawer -->
+        <div class="trial-backdrop" id="trialBackdrop" hidden>
+          <div class="trial-panel" id="trial-panel" role="dialog" aria-modal="true" aria-labelledby="trialDrawerTitle" tabindex="-1">
+            <div class="trial-drawer-head">
+              <div>
+                <h3 id="trialDrawerTitle" style="font-size:32px;">Book your free trial visit <span class="example-tag">Example</span></h3>
+              </div>
+              <button type="button" class="trial-close-btn" id="trialCloseBtn" aria-label="Close booking drawer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+            <p id="trialSelectedPlanLine" style="margin-top:4px;font-weight:600;"></p>
+            <p id="trialTrainerLine" hidden style="margin-top:4px;font-weight:600;color:var(--iron-muted);"></p>
+
+            <form id="trialForm" novalidate>
+              <div class="trial-grid">
+                <div class="field">
+                  <label class="field-label" for="trialName">Your name</label>
+                  <input type="text" id="trialName" name="name" autocomplete="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="field">
+                  <span class="field-label">Batch preference</span>
+                  <label class="check-row" for="trialWomenOnly">
+                    <input type="checkbox" id="trialWomenOnly">
+                    <span>I want the women-only batch (Mon–Sat, 11 AM to 1 PM)</span>
+                  </label>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="trialDay">Day (next 7 days)</label>
+                  <select id="trialDay" name="day"></select>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="trialTime">Time slot</label>
+                  <select id="trialTime" name="time"></select>
+                </div>
+
+                <div class="field">
+                  <span class="field-label" id="beenBeforeLabel">Have you been to a gym before?</span>
+                  <div class="radio-group" role="radiogroup" aria-labelledby="beenBeforeLabel">
+                    <label class="radio-row"><input type="radio" name="beenBefore" value="Yes"> Yes</label>
+                    <label class="radio-row"><input type="radio" name="beenBefore" value="No" checked> No</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-error" id="trialError" role="alert" hidden></div>
+
+              <div style="margin-top:16px;">
+                <button type="submit" class="btn btn-primary">Send on WhatsApp</button>
+              </div>
+              <p class="form-note">This is a request. We will confirm on WhatsApp. The trial is free and you do not have to join.</p>
+            </form>
+          </div>
+        </div>
+
+        <!-- Plain Price Table -->
+        <div class="table-wrap" aria-label="Sample price list" tabindex="0">
+          <h3 style="font-size:28px;margin-bottom:8px;">All sample prices at a glance <span class="example-tag">Example</span></h3>
+          <table class="lined-table">
+            <thead>
+              <tr>
+                <th scope="col">Plan length</th>
+                <th scope="col">Full day</th>
+                <th scope="col">Off-peak (11 AM–4 PM)</th>
+                <th scope="col">Women-only (11 AM–1 PM)</th>
+                <th scope="col">Joining fee</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1 month</strong></td>
+                <td>₹1,200 (₹1,700 total)</td>
+                <td>₹1,000 (₹1,500 total)</td>
+                <td>₹1,000 (₹1,500 total)</td>
+                <td>₹500</td>
+              </tr>
+              <tr>
+                <td><strong>3 months</strong></td>
+                <td>₹3,300 (₹3,800 total)</td>
+                <td>₹2,700 (₹3,200 total)</td>
+                <td>₹2,700 (₹3,200 total)</td>
+                <td>₹500</td>
+              </tr>
+              <tr>
+                <td><strong>6 months</strong></td>
+                <td>₹6,000 (₹6,500 total)</td>
+                <td>₹4,800 (₹5,300 total)</td>
+                <td>₹4,800 (₹5,300 total)</td>
+                <td>₹500</td>
+              </tr>
+              <tr>
+                <td><strong>12 months</strong></td>
+                <td>₹10,800 (₹10,800 total)</td>
+                <td>₹8,400 (₹8,400 total)</td>
+                <td>₹8,400 (₹8,400 total)</td>
+                <td>₹0 (waived)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="form-note">Personal trainer: ₹4,000 a month extra, for each month of the plan. If you have a health condition, ask your doctor before you start.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Timings -->
+    <section class="section section-white" id="timings">
+      <div class="container">
+        <h2 class="section-title">Timings</h2>
+        <p class="section-lead">Open seven days a week. Women-only batch runs Monday to Saturday from 11 AM to 1 PM.</p>
+
+        <div class="table-wrap">
+          <table class="lined-table">
+            <thead>
+              <tr>
+                <th scope="col">Days</th>
+                <th scope="col">General floor</th>
+                <th scope="col">Women-only batch</th>
+                <th scope="col">Group classes <span class="example-tag">Example</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Monday to Saturday</strong></td>
+                <td>5:30 AM to 10:30 PM</td>
+                <td>11:00 AM to 1:00 PM</td>
+                <td>7:00 AM Yoga / 7:00 PM HIIT or Zumba</td>
+              </tr>
+              <tr>
+                <td><strong>Sunday</strong></td>
+                <td>7:00 AM to 12:00 PM</td>
+                <td>No women-only batch</td>
+                <td>8:00 AM Mobility &amp; Yoga</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-head">
+            <h3 style="font-size:28px;">Usual busy hours</h3>
+            <span class="example-tag">Example</span>
+          </div>
+          <div class="busy-bars" aria-hidden="true">
+            <div class="busy-col"><div class="busy-bar is-peak" style="height:82%"></div></div>
+            <div class="busy-col"><div class="busy-bar is-peak" style="height:76%"></div></div>
+            <div class="busy-col"><div class="busy-bar" style="height:38%"></div></div>
+            <div class="busy-col"><div class="busy-bar" style="height:32%"></div></div>
+            <div class="busy-col"><div class="busy-bar" style="height:26%"></div></div>
+            <div class="busy-col"><div class="busy-bar" style="height:34%"></div></div>
+            <div class="busy-col"><div class="busy-bar is-peak" style="height:88%"></div></div>
+            <div class="busy-col"><div class="busy-bar is-peak" style="height:78%"></div></div>
+            <div class="busy-col"><div class="busy-bar" style="height:28%"></div></div>
+          </div>
+          <div class="busy-labels" aria-hidden="true">
+            <span>6 AM</span><span>8 AM</span><span>10 AM</span><span>12 PM</span><span>2 PM</span><span>4 PM</span><span>6 PM</span><span>8 PM</span><span>10 PM</span>
+          </div>
+          <table class="sr-only">
+            <caption>Usual busy hours (Example)</caption>
+            <thead><tr><th>Time</th><th>Crowd level</th></tr></thead>
+            <tbody>
+              <tr><td>6 AM</td><td>Busy (around 80%)</td></tr>
+              <tr><td>8 AM</td><td>Busy (around 75%)</td></tr>
+              <tr><td>10 AM</td><td>Quiet (around 38%)</td></tr>
+              <tr><td>12 PM</td><td>Quiet (around 32%)</td></tr>
+              <tr><td>2 PM</td><td>Very quiet (around 26%)</td></tr>
+              <tr><td>4 PM</td><td>Quiet (around 34%)</td></tr>
+              <tr><td>6 PM</td><td>Busiest (around 88%)</td></tr>
+              <tr><td>8 PM</td><td>Busy (around 78%)</td></tr>
+              <tr><td>10 PM</td><td>Quiet (around 28%)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. The Floor -->
+    <section class="section section-chalk" id="the-floor">
+      <div class="container">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+          <h2 class="section-title" style="margin-bottom:0;">The floor</h2>
+          <span class="example-tag">Example layout</span>
+        </div>
+        <p class="section-lead">Tap a zone to look around. Drag sideways on the 3D view to turn it.</p>
+
+        <div class="floor-layout">
+          <div class="floor-stage">
+            <div id="floor3dContainer" class="floor-3d-canvas" role="group" aria-label="Interactive 3D gym floor layout"></div>
+
+            <!-- Flat SVG floor plan (always present as instant fallback if 3D is blocked/unavailable) -->
+            <svg id="floorFlatSvg" class="floor-flat-svg" viewBox="0 0 460 320" role="img" aria-label="Flat gym floor plan with five zones">
+              <rect x="10" y="10" width="440" height="300" fill="#E6E8E3" stroke="#14181C" stroke-width="2"></rect>
+              <rect class="floor-zone-rect is-selected" data-zone="strength" x="24" y="24" width="200" height="130" fill="#FFFFFF" stroke="#14181C" stroke-width="1.5"></rect>
+              <text x="36" y="50" font-family="Teko, sans-serif" font-size="22" font-weight="600" fill="#14181C">STRENGTH</text>
+              <text x="36" y="70" font-family="Hind, sans-serif" font-size="13" fill="#434B54">2 squat racks, cable tower</text>
+
+              <rect class="floor-zone-rect" data-zone="cardio" x="236" y="24" width="200" height="130" fill="#FFFFFF" stroke="#14181C" stroke-width="1.5"></rect>
+              <text x="248" y="50" font-family="Teko, sans-serif" font-size="22" font-weight="600" fill="#14181C">CARDIO</text>
+              <text x="248" y="70" font-family="Hind, sans-serif" font-size="13" fill="#434B54">4 treadmills, 2 bikes</text>
+
+              <rect class="floor-zone-rect" data-zone="freeweights" x="24" y="166" width="170" height="130" fill="#FFFFFF" stroke="#14181C" stroke-width="1.5"></rect>
+              <text x="36" y="192" font-family="Teko, sans-serif" font-size="22" font-weight="600" fill="#14181C">FREE WEIGHTS</text>
+              <text x="36" y="212" font-family="Hind, sans-serif" font-size="13" fill="#434B54">Dumbbells 2.5–35 kg</text>
+
+              <rect class="floor-zone-rect" data-zone="stretching" x="206" y="166" width="134" height="130" fill="#FFFFFF" stroke="#14181C" stroke-width="1.5"></rect>
+              <text x="218" y="192" font-family="Teko, sans-serif" font-size="22" font-weight="600" fill="#14181C">STRETCHING</text>
+              <text x="218" y="212" font-family="Hind, sans-serif" font-size="13" fill="#434B54">Open mats &amp; classes</text>
+
+              <rect class="floor-zone-rect" data-zone="changing" x="352" y="166" width="84" height="130" fill="#FFFFFF" stroke="#14181C" stroke-width="1.5"></rect>
+              <text x="362" y="192" font-family="Teko, sans-serif" font-size="20" font-weight="600" fill="#14181C">CHANGING</text>
+              <text x="362" y="212" font-family="Hind, sans-serif" font-size="12" fill="#434B54">Lockers</text>
+            </svg>
+
+            <div class="floor-stage-meta">
+              <span id="floorModeLabel">Flat floor plan (Example layout)</span>
+              <span>5 zones</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="zone-buttons" id="zoneButtons" role="group" aria-label="Floor zones"></div>
+            <div class="zone-detail-box" id="zoneDetailBox" aria-live="polite"></div>
+
+            <h3 style="font-size:26px;margin-bottom:8px;">Equipment list <span class="example-tag">Example</span></h3>
+            <ul class="lined-list" id="equipmentList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. First Day Here? (The ONE dark section) -->
+    <section class="section dark-section" id="first-day">
+      <div class="container">
+        <h2 class="section-title">First day here?</h2>
+        <p class="section-lead">Four things to know before your trial visit.</p>
+        <ul class="lined-list">
+          <li><strong>What to wear:</strong> Comfortable T-shirt, track pants or shorts, and clean sports shoes.</li>
+          <li><strong>What to bring:</strong> A small towel and a bottle of water.</li>
+          <li><strong>What happens in the trial:</strong> A floor trainer shows you the machines, checks your comfort, and guides a 30-minute starter session.</li>
+          <li><strong>No pressure:</strong> Nobody will push you to pay or sign up on the day. Go home and decide.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. Trainers -->
+    <section class="section section-white" id="trainers">
+      <div class="container">
+        <h2 class="section-title">Trainers</h2>
+        <p class="section-lead">Floor trainers are included in every plan to show you form and help you stay safe.</p>
+
+        <div class="trainers-grid">
+          <article class="trainer-item">
+            <div class="media-wrap">
+              <span class="example-tag">Example</span>
+              <img class="trainer-photo" src="images/trainer_strength.webp" width="480" height="480" loading="lazy" alt="Sample portrait of a strength trainer">
+            </div>
+            <h3 class="trainer-role">Strength trainer</h3>
+            <ul class="lined-list">
+              <li><span>Languages</span><span>Hindi, English</span></li>
+              <li><span>Floor timings</span><span>Mon–Sat, 6 AM to 11 AM &amp; 5 PM to 9 PM</span></li>
+              <li><span>Certificates</span><span>Certificate details go here</span></li>
+            </ul>
+            <div style="margin-top:14px;">
+              <button type="button" class="btn btn-secondary" data-book-trainer="Strength trainer">Book with this trainer</button>
+            </div>
+          </article>
+
+          <article class="trainer-item">
+            <div class="media-wrap">
+              <span class="example-tag">Example</span>
+              <img class="trainer-photo" src="images/trainer_women.webp" width="480" height="480" loading="lazy" alt="Sample portrait of a women&#39;s batch trainer">
+            </div>
+            <h3 class="trainer-role">Women&#39;s batch trainer</h3>
+            <ul class="lined-list">
+              <li><span>Languages</span><span>Hindi, English, Marathi</span></li>
+              <li><span>Floor timings</span><span>Mon–Sat, 11 AM to 1 PM &amp; 4 PM to 7 PM</span></li>
+              <li><span>Certificates</span><span>Certificate details go here</span></li>
+            </ul>
+            <div style="margin-top:14px;">
+              <button type="button" class="btn btn-secondary" data-book-trainer="Women&#39;s batch trainer">Book with this trainer</button>
+            </div>
+          </article>
+
+          <article class="trainer-item">
+            <div class="media-wrap">
+              <span class="example-tag">Example</span>
+              <img class="trainer-photo" src="images/trainer_yoga.webp" width="480" height="480" loading="lazy" alt="Sample portrait of a yoga and mobility trainer">
+            </div>
+            <h3 class="trainer-role">Yoga and mobility trainer</h3>
+            <ul class="lined-list">
+              <li><span>Languages</span><span>Hindi, English</span></li>
+              <li><span>Floor timings</span><span>Mon–Sun, 7 AM to 10 AM</span></li>
+              <li><span>Certificates</span><span>Certificate details go here</span></li>
+            </ul>
+            <div style="margin-top:14px;">
+              <button type="button" class="btn btn-secondary" data-book-trainer="Yoga and mobility trainer">Book with this trainer</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Classes -->
+    <section class="section section-chalk" id="classes">
+      <div class="container">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+          <h2 class="section-title" style="margin-bottom:0;">Classes</h2>
+          <span class="example-tag">Example</span>
+        </div>
+        <p class="section-lead">Group sessions on the stretching floor. Ask at the desk to join.</p>
+
+        <div class="table-wrap">
+          <table class="lined-table">
+            <thead>
+              <tr>
+                <th scope="col">Class</th>
+                <th scope="col">Days</th>
+                <th scope="col">Time</th>
+                <th scope="col">Level</th>
+                <th scope="col">Cost</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Yoga</strong></td>
+                <td>Mon, Wed, Fri</td>
+                <td>7:00 AM to 8:00 AM</td>
+                <td>Beginner friendly</td>
+                <td>Included</td>
+              </tr>
+              <tr>
+                <td><strong>Zumba</strong></td>
+                <td>Tue, Thu, Sat</td>
+                <td>7:00 PM to 8:00 PM</td>
+                <td>All levels</td>
+                <td>Included</td>
+              </tr>
+              <tr>
+                <td><strong>HIIT</strong></td>
+                <td>Mon, Wed, Fri</td>
+                <td>7:00 PM to 7:45 PM</td>
+                <td>Moderate</td>
+                <td>₹400/month extra</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sample Member View: Workout Tracker & Class Schedule -->
+        <div id="member-dashboard" style="margin-top:36px;padding-top:28px;border-top:2px solid var(--iron);">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+            <h3 style="font-size:30px;margin:0;">Sample member view: workout tracker &amp; class schedule</h3>
+            <span class="example-tag">Example</span>
+          </div>
+          <p class="section-lead" style="margin-bottom:14px;">Try a sample starter session checklist and check classes by day. Nothing is saved when you close the page.</p>
+          <p style="margin-bottom:20px;"><a class="btn btn-secondary" href="member.html">Open member dashboard</a></p>
+
+          <div class="visit-grid">
+            <div style="background:var(--white);border:1px solid var(--line);padding:18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+                <strong style="font-size:18px;">Starter session tracker</strong>
+                <span id="trackerCount" aria-live="polite" style="font-weight:700;">0 of 4 done</span>
+              </div>
+              <ul class="lined-list" id="workoutTrackerList">
+                <li>
+                  <label class="check-row" style="width:100%;">
+                    <input type="checkbox" class="tracker-check">
+                    <span>Warm-up walk — 5 min</span>
+                  </label>
+                </li>
+                <li>
+                  <label class="check-row" style="width:100%;">
+                    <input type="checkbox" class="tracker-check">
+                    <span>Goblet squat — 3 × 10</span>
+                  </label>
+                </li>
+                <li>
+                  <label class="check-row" style="width:100%;">
+                    <input type="checkbox" class="tracker-check">
+                    <span>Seated chest press — 3 × 10</span>
+                  </label>
+                </li>
+                <li>
+                  <label class="check-row" style="width:100%;">
+                    <input type="checkbox" class="tracker-check">
+                    <span>Seated cable row — 3 × 10</span>
+                  </label>
+                </li>
+              </ul>
+              <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary" id="trackerResetBtn" style="min-height:44px;padding:6px 14px;font-size:15px;">Reset</button>
+                <span class="form-note" style="margin-top:0;">If you have a health condition, ask your doctor before you start.</span>
+              </div>
+            </div>
+
+            <div style="background:var(--white);border:1px solid var(--line);padding:18px;">
+              <strong style="font-size:18px;display:block;margin-bottom:10px;">Filter classes by day</strong>
+              <div class="choice-row" id="classDayFilter" role="group" aria-label="Filter class schedule by day" style="margin-bottom:12px;">
+                <button type="button" class="choice-btn" data-class-group="mwf" aria-pressed="true">Mon / Wed / Fri</button>
+                <button type="button" class="choice-btn" data-class-group="tts" aria-pressed="false">Tue / Thu / Sat</button>
+                <button type="button" class="choice-btn" data-class-group="sun" aria-pressed="false">Sunday</button>
+              </div>
+              <ul class="lined-list" id="filteredClassList" aria-live="polite"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Visit Us -->
+    <section class="section section-white" id="visit-us">
+      <div class="container">
+        <h2 class="section-title">Visit us</h2>
+        <div class="visit-grid">
+          <div>
+            <p style="font-size:20px;font-weight:700;margin-bottom:10px;">Shop 2, Sample Building, your road, your area</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;">
+              <a class="btn btn-primary" href="tel:+918454886933">Call +91 84548 86933</a>
+              <a class="btn btn-secondary" href="https://maps.google.com/?q=Shop+2+Sample+Building" target="_blank" rel="noopener">Get directions</a>
+            </div>
+            <ul class="lined-list">
+              <li><span>Two-wheeler &amp; car parking</span><span>Outside the building</span></li>
+              <li><span>Changing rooms</span><span>Separate rooms for men and women</span></li>
+              <li><span>Lockers</span><span>Bring your own small padlock</span></li>
+            </ul>
+          </div>
+
+          <div class="map-box media-wrap">
+            <span class="example-tag">Example</span>
+            <svg viewBox="0 0 420 240" width="420" height="240" style="width:100%;height:auto;display:block;" role="img" aria-label="Sample drawn street map showing Loha Gym at Shop 2, Sample Building">
+              <rect width="420" height="240" fill="#F4F5F2"></rect>
+              <line x1="0" y1="120" x2="420" y2="120" stroke="#C8CCC5" stroke-width="26"></line>
+              <line x1="180" y1="0" x2="180" y2="240" stroke="#C8CCC5" stroke-width="20"></line>
+              <text x="26" y="125" font-family="Hind, sans-serif" font-size="13" fill="#434B54">Your road</text>
+              <text x="196" y="34" font-family="Hind, sans-serif" font-size="13" fill="#434B54">Main cross road</text>
+              <rect x="210" y="64" width="120" height="42" fill="#14181C" rx="3"></rect>
+              <text x="270" y="90" text-anchor="middle" font-family="Teko, sans-serif" font-size="22" fill="#FFC400">LOHA GYM</text>
+              <circle cx="270" cy="116" r="6" fill="#FFC400" stroke="#14181C" stroke-width="2"></circle>
+              <text x="210" y="162" font-family="Hind, sans-serif" font-size="12" fill="#434B54">Shop 2, Sample Building</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Questions -->
+    <section class="section section-chalk" id="questions">
+      <div class="container">
+        <h2 class="section-title">Questions</h2>
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq1">
+              <span>Is there a joining fee?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq1" hidden>Yes, ₹500 one-time joining fee on 1, 3 and 6 month plans. There is no joining fee on the 12 month plan.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq2">
+              <span>Can I pause my plan?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq2" hidden>Yes. You can pause a 3, 6 or 12 month plan for up to 15 days if you travel or fall ill. Tell us on WhatsApp before you pause.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq3">
+              <span>Can I get a refund?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq3" hidden>Yes, within 7 days of joining. We refund the plan amount minus the ₹500 joining fee.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq4">
+              <span>Is there a trainer for beginners?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq4" hidden>Yes. A floor trainer is always on the floor to show you how machines work and check your posture at no extra cost.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq5">
+              <span>What is the minimum age?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq5" hidden>16 years and above. Members under 18 need a parent or guardian to sign at the desk.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq6">
+              <span>Can I pay monthly?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq6" hidden>Yes, you can pick the 1 month plan and pay by UPI, card or cash each month.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="font-family:&#39;Teko&#39;,sans-serif;font-size:30px;display:block;margin-bottom:6px;">Loha Gym</strong>
+        <p>Shop 2, Sample Building, your road, your area</p>
+        <p>Phone &amp; WhatsApp: <a href="tel:+918454886933">+91 84548 86933</a></p>
+      </div>
+      <div>
+        <strong>Timings</strong>
+        <p>Mon–Sat: 5:30 AM to 10:30 PM<br>Sunday: 7:00 AM to 12:00 PM<br>Women-only: Mon–Sat 11 AM to 1 PM</p>
+      </div>
+      <div>
+        <strong>About this sample</strong>
+        <p>Example website by <a href="https://yatharthayaenterprise.com" target="_blank" rel="noopener">Yatharthaya Enterprises</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Bar -->
+  <div class="mobile-bottom-bar" id="mobileBottomBar">
+    <span class="mobile-bar-total" id="mobileBarTotal" hidden></span>
+    <a class="btn btn-primary" href="#trial-panel" data-open-trial>Free trial</a>
+    <a class="btn btn-secondary" href="tel:+918454886933">Call</a>
+  </div>
+
+  <script>
+    /* =====================================================================
+       CLIENT CONFIGURATION BLOCK — Edit only this block for a new gym client
+       ===================================================================== */
+    var GYM_CONFIG = {
+      name: 'Loha Gym',
+      phoneDisplay: '+91 84548 86933',
+      whatsappNumber: '918454886933',
+      address: 'Shop 2, Sample Building, your road, your area',
+      paymentMethods: 'UPI, card or cash',
+      madeBy: {
+        name: 'Yatharthaya Enterprises',
+        url: 'https://yatharthayaenterprise.com'
+      },
+      timings: {
+        weekdayOpenMin: 5 * 60 + 30,   // 5:30 AM
+        weekdayCloseMin: 22 * 60 + 30, // 10:30 PM
+        sundayOpenMin: 7 * 60,         // 7:00 AM
+        sundayCloseMin: 12 * 60,       // 12:00 PM
+        womenStartMin: 11 * 60,        // 11:00 AM
+        womenEndMin: 13 * 60           // 1:00 PM
+      },
+      fees: {
+        joiningFee: 500,
+        waiveJoiningAtMonths: 12,
+        personalTrainerPerMonth: 4000
+      },
+      plans: {
+        fullday: { 1: 1200, 3: 3300, 6: 6000, 12: 10800 },
+        offpeak: { 1: 1000, 3: 2700, 6: 4800, 12: 8400 },
+        women:   { 1: 1000, 3: 2700, 6: 4800, 12: 8400 }
+      },
+      floorZones: [
+        { id: 'strength', label: 'Strength', items: '2 squat racks, 1 cable crossover tower, leg press, lat pulldown' },
+        { id: 'cardio', label: 'Cardio', items: '4 treadmills, 2 upright cycles, 1 rowing machine' },
+        { id: 'freeweights', label: 'Free weights', items: 'Dumbbells 2.5 kg to 35 kg, 3 adjustable benches, Olympic barbells' },
+        { id: 'stretching', label: 'Stretching & classes', items: 'Open mat floor for yoga, Zumba, HIIT, foam rollers and bands' },
+        { id: 'changing', label: 'Changing rooms', items: 'Separate men and women changing rooms, showers, and lockers' }
+      ],
+      equipment: [
+        { name: 'Squat racks & Olympic bars', qty: '2 sets (Example)' },
+        { name: 'Dumbbells (2.5 kg – 35 kg)', qty: '1 full rack (Example)' },
+        { name: 'Treadmills', qty: '4 units (Example)' },
+        { name: 'Stationary bikes', qty: '2 units (Example)' },
+        { name: 'Adjustable benches', qty: '3 units (Example)' },
+        { name: 'Yoga & stretching mats', qty: '12 mats (Example)' }
+      ]
+    };
+
+    (function () {
+      function openWhatsApp(url) {
+        // A real link click also works inside Instagram, Facebook and other in-app browsers
+        var a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
+      'use strict';
+
+      /* ---------- Indian Standard Time (IST) Helpers ---------- */
+      function getISTNow() {
+        var now = new Date();
+        var utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+        return new Date(utcMs + 5.5 * 3600000);
+      }
+
+      function formatINR(num) {
+        return '₹' + Number(num).toLocaleString('en-IN');
+      }
+
+      function updateOpenNow() {
+        var ist = getISTNow();
+        var day = ist.getDay(); // 0 = Sun
+        var mins = ist.getHours() * 60 + ist.getMinutes();
+        var t = GYM_CONFIG.timings;
+        var openMin = day === 0 ? t.sundayOpenMin : t.weekdayOpenMin;
+        var closeMin = day === 0 ? t.sundayCloseMin : t.weekdayCloseMin;
+        var isOpen = mins >= openMin && mins < closeMin;
+        var dot = document.getElementById('openDot');
+        var label = document.getElementById('openNowText');
+        if (isOpen) {
+          dot.classList.add('is-open');
+          label.textContent = day === 0 ? 'Open now · Closes 12:00 PM' : 'Open now · Closes 10:30 PM';
+        } else {
+          dot.classList.remove('is-open');
+          label.textContent = day === 6 ? 'Closed now · Opens 7:00 AM' : 'Closed now · Opens 5:30 AM';
+        }
+      }
+      updateOpenNow();
+
+      /* ---------- Plan Picker & Loaded Barbell ---------- */
+      var state = {
+        duration: 3,
+        when: 'fullday',
+        trainer: 'floor',
+        hasInteracted: false
+      };
+
+      var whenLabels = {
+        fullday: 'full day',
+        offpeak: 'off-peak (11 AM to 4 PM)',
+        women: 'women-only batch'
+      };
+
+      var durationLabels = {
+        1: '1 month',
+        3: '3 months',
+        6: '6 months',
+        12: '12 months'
+      };
+
+      function getPlanCalculation() {
+        var base = GYM_CONFIG.plans[state.when][state.duration];
+        var joining = state.duration === GYM_CONFIG.fees.waiveJoiningAtMonths ? 0 : GYM_CONFIG.fees.joiningFee;
+        var trainerCost = state.trainer === 'personal' ? GYM_CONFIG.fees.personalTrainerPerMonth * state.duration : 0;
+        var total = base + joining + trainerCost;
+        var perMonth = Math.round((base + trainerCost) / state.duration);
+        return {
+          base: base,
+          joining: joining,
+          trainerCost: trainerCost,
+          total: total,
+          perMonth: perMonth
+        };
+      }
+
+      function animateBarbellPlate(el) {
+        if (!el) return;
+        el.classList.remove('is-loaded');
+        void el.offsetWidth;
+        el.classList.add('is-loaded');
+      }
+
+      function updatePlanUI(changedGroup) {
+        var calc = getPlanCalculation();
+        var totalEl = document.getElementById('planTotalDisplay');
+        var summaryEl = document.getElementById('planSummaryText');
+        var askLink = document.getElementById('askPlanLink');
+        var trialLine = document.getElementById('trialSelectedPlanLine');
+        var mobileBarTotal = document.getElementById('mobileBarTotal');
+
+        totalEl.textContent = formatINR(calc.total);
+        if (changedGroup) {
+          totalEl.classList.remove('is-updating');
+          void totalEl.offsetWidth;
+          totalEl.classList.add('is-updating');
+        }
+
+        var parts = [formatINR(calc.base)];
+        if (calc.joining > 0) parts.push(formatINR(calc.joining) + ' joining fee');
+        if (calc.trainerCost > 0) parts.push(formatINR(calc.trainerCost) + ' personal trainer');
+
+        var joinNote = calc.joining > 0 ? ' plus the ₹500 joining fee' : ' (no joining fee)';
+        summaryEl.textContent =
+          durationLabels[state.duration] + ', ' + whenLabels[state.when] + ': ' +
+          parts.join(' + ') + ' = ' + formatINR(calc.total) + '. ' +
+          'That is ' + formatINR(calc.perMonth) + ' a month' + joinNote + '.';
+
+        var trainerLabel = state.trainer === 'personal' ? 'personal trainer' : 'floor trainer';
+        var planText = durationLabels[state.duration] + ', ' + whenLabels[state.when] + ', ' + trainerLabel + ', ' + formatINR(calc.total) + ' in total';
+        trialLine.textContent = 'Plan selected: ' + planText + (calc.joining > 0 ? ' (includes ₹500 joining fee)' : ' (₹0 joining fee)');
+
+        var askMsg = 'Hi ' + GYM_CONFIG.name + '! I am looking at the ' + planText + '. Can you share more details?';
+        askLink.href = 'https://wa.me/' + GYM_CONFIG.whatsappNumber + '?text=' + encodeURIComponent(askMsg);
+
+        if (state.hasInteracted) {
+          mobileBarTotal.hidden = false;
+          mobileBarTotal.textContent = formatINR(calc.total);
+        }
+
+        if (changedGroup === 'duration') animateBarbellPlate(document.getElementById('plateDuration'));
+        if (changedGroup === 'when') animateBarbellPlate(document.getElementById('plateWhen'));
+        if (changedGroup === 'trainer') animateBarbellPlate(document.getElementById('plateTrainer'));
+      }
+
+      document.getElementById('durationChoices').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-duration]');
+        if (!btn) return;
+        state.duration = Number(btn.getAttribute('data-duration'));
+        state.hasInteracted = true;
+        this.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        updatePlanUI('duration');
+      });
+
+      document.getElementById('whenChoices').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-when]');
+        if (!btn) return;
+        state.when = btn.getAttribute('data-when');
+        state.hasInteracted = true;
+        this.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        var womenCheck = document.getElementById('trialWomenOnly');
+        if (state.when === 'women' && !womenCheck.checked) {
+          womenCheck.checked = true;
+          populateDaysAndTimes();
+        }
+        updatePlanUI('when');
+      });
+
+      document.getElementById('trainerChoices').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-trainer]');
+        if (!btn) return;
+        state.trainer = btn.getAttribute('data-trainer');
+        state.hasInteracted = true;
+        this.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        updatePlanUI('trainer');
+      });
+
+      updatePlanUI(null);
+
+      /* ---------- Trial Form: Days, Time Slots & Validation ---------- */
+      var dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+      var allWeekdaySlots = [
+        { label: '6 AM to 7 AM', startMin: 360 },
+        { label: '7 AM to 8 AM', startMin: 420 },
+        { label: '8 AM to 9 AM', startMin: 480 },
+        { label: '9 AM to 10 AM', startMin: 540 },
+        { label: '10 AM to 11 AM', startMin: 600 },
+        { label: '11 AM to 12 PM', startMin: 660 },
+        { label: '12 PM to 1 PM', startMin: 720 },
+        { label: '4 PM to 5 PM', startMin: 960 },
+        { label: '5 PM to 6 PM', startMin: 1020 },
+        { label: '6 PM to 7 PM', startMin: 1080 },
+        { label: '7 PM to 8 PM', startMin: 1140 },
+        { label: '8 PM to 9 PM', startMin: 1200 },
+        { label: '9 PM to 10 PM', startMin: 1260 }
+      ];
+
+      var sundaySlots = [
+        { label: '7 AM to 8 AM', startMin: 420 },
+        { label: '8 AM to 9 AM', startMin: 480 },
+        { label: '9 AM to 10 AM', startMin: 540 },
+        { label: '10 AM to 11 AM', startMin: 600 },
+        { label: '11 AM to 12 PM', startMin: 660 }
+      ];
+
+      var womenSlots = [
+        { label: '11 AM to 12 PM', startMin: 660 },
+        { label: '12 PM to 1 PM', startMin: 720 }
+      ];
+
+      var daySelect = document.getElementById('trialDay');
+      var timeSelect = document.getElementById('trialTime');
+      var womenCheck = document.getElementById('trialWomenOnly');
+      var trialError = document.getElementById('trialError');
+
+      function populateDaysAndTimes() {
+        var ist = getISTNow();
+        var prevDayVal = daySelect.value;
+        var womenOnly = womenCheck.checked;
+        daySelect.innerHTML = '';
+
+        for (var i = 0; i < 7; i++) {
+          var d = new Date(ist.getTime() + i * 86400000);
+          var dow = d.getDay();
+          if (womenOnly && dow === 0) continue; // No Sunday for women-only batch
+          if (i === 0) {
+            // Leave today out once its last slot has started
+            var todaySlots = womenOnly ? womenSlots : (dow === 0 ? sundaySlots : allWeekdaySlots);
+            if (todaySlots[todaySlots.length - 1].startMin <= ist.getHours() * 60 + ist.getMinutes()) continue;
+          }
+          var label = dayNames[dow] + ', ' + d.getDate() + ' ' + monthNames[d.getMonth()];
+          var opt = document.createElement('option');
+          opt.value = i + '|' + dow + '|' + label;
+          opt.textContent = i === 0 ? label + ' (Today)' : label;
+          daySelect.appendChild(opt);
+        }
+
+        if (prevDayVal && Array.from(daySelect.options).some(function (o) { return o.value === prevDayVal; })) {
+          daySelect.value = prevDayVal;
+        }
+        populateTimeSlots();
+      }
+
+      function populateTimeSlots() {
+        var ist = getISTNow();
+        var nowMins = ist.getHours() * 60 + ist.getMinutes();
+        var selectedVal = daySelect.value || '0|1|';
+        var parts = selectedVal.split('|');
+        var offset = Number(parts[0]);
+        var dow = Number(parts[1]);
+        var womenOnly = womenCheck.checked;
+
+        var slots = womenOnly ? womenSlots : (dow === 0 ? sundaySlots : allWeekdaySlots);
+        timeSelect.innerHTML = '';
+
+        var availableCount = 0;
+        slots.forEach(function (slot) {
+          var isPast = offset === 0 && slot.startMin <= nowMins;
+          var opt = document.createElement('option');
+          opt.value = slot.label + '|' + slot.startMin;
+          opt.textContent = isPast ? slot.label + ' (Past)' : slot.label;
+          opt.disabled = isPast;
+          if (!isPast) availableCount++;
+          timeSelect.appendChild(opt);
+        });
+
+        // Select first non-disabled option
+        var firstValid = Array.from(timeSelect.options).find(function (o) { return !o.disabled; });
+        if (firstValid) {
+          timeSelect.value = firstValid.value;
+        }
+      }
+
+      daySelect.addEventListener('change', populateTimeSlots);
+      womenCheck.addEventListener('change', function () {
+        populateDaysAndTimes();
+        trialError.hidden = true;
+      });
+      populateDaysAndTimes();
+
+      function showTrialError(msg) {
+        trialError.textContent = msg;
+        trialError.hidden = false;
+      }
+
+      document.getElementById('trialForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        trialError.hidden = true;
+
+        var nameVal = document.getElementById('trialName').value.trim();
+        if (!nameVal) {
+          showTrialError('Please enter your name so we know who to expect.');
+          document.getElementById('trialName').focus();
+          return;
+        }
+
+        var dayParts = (daySelect.value || '').split('|');
+        var offset = Number(dayParts[0]);
+        var dow = Number(dayParts[1]);
+        var dayLabel = dayParts[2] || '';
+
+        var timeParts = (timeSelect.value || '').split('|');
+        var timeLabel = timeParts[0] || '';
+        var startMin = Number(timeParts[1] || 0);
+
+        if (womenCheck.checked && dow === 0) {
+          showTrialError('Women-only batch is Monday to Saturday only. Please pick another day.');
+          return;
+        }
+
+        if (dow === 0 && startMin >= 720) {
+          showTrialError('Sunday hours are 7 AM to 12 PM only. Please choose a morning slot.');
+          return;
+        }
+
+        var ist = getISTNow();
+        var nowMins = ist.getHours() * 60 + ist.getMinutes();
+        if (offset === 0 && startMin <= nowMins) {
+          showTrialError('That time slot has already passed today. Please pick a later time or tomorrow.');
+          return;
+        }
+
+        var beenBefore = (document.querySelector('input[name="beenBefore"]:checked') || {}).value || 'No';
+        var calc = getPlanCalculation();
+        var trainerLabel = state.trainer === 'personal' ? 'personal trainer' : 'floor trainer';
+        var planLine = durationLabels[state.duration] + ', ' + whenLabels[state.when] + ', ' + trainerLabel + ', ' + formatINR(calc.total) + ' in total';
+
+        var messageLines = [
+          '[Test request from the sample gym website]',
+          'Hi ' + GYM_CONFIG.name + '! I want a free trial.',
+          'Day: ' + dayLabel,
+          'Time: ' + timeLabel,
+          'Been to a gym before: ' + beenBefore,
+          'Plan I am looking at: ' + planLine
+        ];
+        if (selectedTrainerRole) {
+          messageLines.push('Trainer requested: ' + selectedTrainerRole);
+        }
+        messageLines.push('Name: ' + nameVal);
+        messageLines.push('Is this time okay?');
+
+        var url = 'https://wa.me/' + GYM_CONFIG.whatsappNumber + '?text=' + encodeURIComponent(messageLines.join('\n'));
+        openWhatsApp(url);
+      });
+
+      /* ---------- Free Trial & Trainer Booking Drawer ---------- */
+      var trialBackdrop = document.getElementById('trialBackdrop');
+      var trialCloseBtn = document.getElementById('trialCloseBtn');
+      var trialTrainerLine = document.getElementById('trialTrainerLine');
+      var lastTrialTrigger = null;
+      var selectedTrainerRole = '';
+
+      function openTrialDrawer(triggerEl, trainerRole) {
+        lastTrialTrigger = triggerEl || document.activeElement;
+        selectedTrainerRole = trainerRole || '';
+        if (selectedTrainerRole) {
+          trialTrainerLine.textContent = 'Preferred trainer: ' + selectedTrainerRole;
+          trialTrainerLine.hidden = false;
+          if (selectedTrainerRole === "Women's batch trainer" && !womenCheck.checked) {
+            womenCheck.checked = true;
+            populateDaysAndTimes();
+          }
+        } else {
+          trialTrainerLine.hidden = true;
+          trialTrainerLine.textContent = '';
+        }
+        trialBackdrop.hidden = false;
+        document.body.style.overflow = 'hidden';
+        setTimeout(function () {
+          document.getElementById('trialName').focus();
+        }, 30);
+      }
+
+      function closeTrialDrawer() {
+        trialBackdrop.hidden = true;
+        document.body.style.overflow = '';
+        if (lastTrialTrigger && typeof lastTrialTrigger.focus === 'function') {
+          lastTrialTrigger.focus();
+        }
+      }
+
+      document.querySelectorAll('[data-open-trial]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          openTrialDrawer(el, '');
+        });
+      });
+
+      document.querySelectorAll('[data-book-trainer]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openTrialDrawer(btn, btn.getAttribute('data-book-trainer'));
+        });
+      });
+
+      trialCloseBtn.addEventListener('click', closeTrialDrawer);
+      trialBackdrop.addEventListener('click', function (e) {
+        if (e.target === trialBackdrop) {
+          closeTrialDrawer();
+        }
+      });
+
+      /* ---------- Mobile Menu with Focus Management ---------- */
+      var menuOpenBtn = document.getElementById('menuOpenBtn');
+      var menuCloseBtn = document.getElementById('menuCloseBtn');
+      var mobileMenu = document.getElementById('mobileMenu');
+
+      function openMobileMenu() {
+        mobileMenu.hidden = false;
+        mobileMenu.classList.add('open');
+        menuOpenBtn.setAttribute('aria-expanded', 'true');
+        menuCloseBtn.focus();
+      }
+
+      function closeMobileMenu() {
+        mobileMenu.classList.remove('open');
+        mobileMenu.hidden = true;
+        menuOpenBtn.setAttribute('aria-expanded', 'false');
+        menuOpenBtn.focus();
+      }
+
+      menuOpenBtn.addEventListener('click', openMobileMenu);
+      menuCloseBtn.addEventListener('click', closeMobileMenu);
+
+      mobileMenu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileMenu.classList.remove('open');
+          mobileMenu.hidden = true;
+          menuOpenBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (!trialBackdrop.hidden) {
+            closeTrialDrawer();
+          } else if (mobileMenu.classList.contains('open')) {
+            closeMobileMenu();
+          }
+        }
+      });
+
+      /* ---------- Scrollspy Active Nav Link ---------- */
+      var navLinks = document.querySelectorAll('[data-nav]');
+      var spySections = ['plans', 'timings', 'the-floor', 'trainers', 'visit-us'];
+      if ('IntersectionObserver' in window) {
+        var spyObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.id;
+              navLinks.forEach(function (a) {
+                a.setAttribute('aria-current', a.getAttribute('data-nav') === id ? 'true' : 'false');
+              });
+            }
+          });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+        spySections.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) spyObserver.observe(el);
+        });
+      }
+
+      /* ---------- The Floor: Zones, Equipment & Lazy 3D ---------- */
+      var zoneBtnsWrap = document.getElementById('zoneButtons');
+      var zoneDetailBox = document.getElementById('zoneDetailBox');
+      var equipmentList = document.getElementById('equipmentList');
+      var flatSvg = document.getElementById('floorFlatSvg');
+      var floor3dContainer = document.getElementById('floor3dContainer');
+      var floorModeLabel = document.getElementById('floorModeLabel');
+      var floor3dApi = null;
+
+      GYM_CONFIG.equipment.forEach(function (eq) {
+        var li = document.createElement('li');
+        li.innerHTML = '<span>' + eq.name + '</span><strong>' + eq.qty + '</strong>';
+        equipmentList.appendChild(li);
+      });
+
+      function selectFloorZone(zoneId, from3D) {
+        var zone = GYM_CONFIG.floorZones.find(function (z) { return z.id === zoneId; }) || GYM_CONFIG.floorZones[0];
+        zoneBtnsWrap.querySelectorAll('button').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-zone') === zone.id ? 'true' : 'false');
+        });
+        flatSvg.querySelectorAll('.floor-zone-rect').forEach(function (r) {
+          r.classList.toggle('is-selected', r.getAttribute('data-zone') === zone.id);
+        });
+        zoneDetailBox.innerHTML = '<strong>' + zone.label + ':</strong> ' + zone.items;
+        if (!from3D && floor3dApi) {
+          floor3dApi.selectZone(zone.id);
+        }
+      }
+
+      GYM_CONFIG.floorZones.forEach(function (z, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-btn';
+        btn.setAttribute('data-zone', z.id);
+        btn.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+        btn.textContent = z.label;
+        btn.addEventListener('click', function () {
+          selectFloorZone(z.id, false);
+        });
+        zoneBtnsWrap.appendChild(btn);
+      });
+
+      flatSvg.querySelectorAll('.floor-zone-rect').forEach(function (rect) {
+        rect.addEventListener('click', function () {
+          selectFloorZone(rect.getAttribute('data-zone'), false);
+        });
+      });
+
+      selectFloorZone(GYM_CONFIG.floorZones[0].id, false);
+
+      // Lazy-load Three.js only when #the-floor enters viewport
+      var floor3dLoaded = false;
+      function loadFloor3D() {
+        if (floor3dLoaded) return;
+        floor3dLoaded = true;
+
+        var s1 = document.createElement('script');
+        s1.src = 'js/three.min.js';
+        s1.async = true;
+        s1.onload = function () {
+          var s2 = document.createElement('script');
+          s2.src = 'js/floor-3d.js';
+          s2.async = true;
+          s2.onload = function () {
+            if (typeof window.initLohaFloor3D === 'function') {
+              floor3dApi = window.initLohaFloor3D({
+                container: floor3dContainer,
+                zones: GYM_CONFIG.floorZones,
+                onSelectZone: function (zId) {
+                  selectFloorZone(zId, true);
+                }
+              });
+              if (floor3dApi) {
+                floor3dContainer.classList.add('is-active');
+                flatSvg.classList.add('is-hidden');
+                floorModeLabel.textContent = '3D floor plan · Drag sideways to turn (Example layout)';
+              }
+            }
+          };
+          document.body.appendChild(s2);
+        };
+        s1.onerror = function () {
+          // Keep flat SVG floor plan visible
+          floorModeLabel.textContent = 'Flat floor plan (Example layout)';
+        };
+        document.body.appendChild(s1);
+      }
+
+      if ('IntersectionObserver' in window) {
+        var floorSection = document.getElementById('the-floor');
+        var floorObserver = new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting) {
+            loadFloor3D();
+            floorObserver.disconnect();
+          }
+        }, { rootMargin: '200px 0px' });
+        floorObserver.observe(floorSection);
+      }
+
+      /* ---------- FAQ Accordion ---------- */
+      document.getElementById('faqList').addEventListener('click', function (e) {
+        var btn = e.target.closest('.faq-trigger');
+        if (!btn) return;
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
+        var panel = document.getElementById(btn.getAttribute('aria-controls'));
+        btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        btn.lastElementChild.textContent = expanded ? '+' : '−';
+        panel.hidden = expanded;
+      });
+
+      /* ---------- Sample Member View: Workout Tracker & Class Filter ---------- */
+      var trackerChecks = document.querySelectorAll('.tracker-check');
+      var trackerCountEl = document.getElementById('trackerCount');
+      var trackerResetBtn = document.getElementById('trackerResetBtn');
+
+      function updateTrackerCount() {
+        var done = 0;
+        trackerChecks.forEach(function (c) {
+          if (c.checked) done++;
+        });
+        trackerCountEl.textContent = done + ' of ' + trackerChecks.length + ' done';
+      }
+
+      trackerChecks.forEach(function (c) {
+        c.addEventListener('change', updateTrackerCount);
+      });
+
+      trackerResetBtn.addEventListener('click', function () {
+        trackerChecks.forEach(function (c) {
+          c.checked = false;
+        });
+        updateTrackerCount();
+      });
+
+      var classScheduleData = {
+        mwf: [
+          { name: 'Yoga', time: '7:00 AM to 8:00 AM', cost: 'Included' },
+          { name: 'HIIT', time: '7:00 PM to 7:45 PM', cost: '₹400/month extra' }
+        ],
+        tts: [
+          { name: 'Zumba', time: '7:00 PM to 8:00 PM', cost: 'Included' }
+        ],
+        sun: [
+          { name: 'Mobility & Yoga', time: '8:00 AM to 9:00 AM', cost: 'Included' }
+        ]
+      };
+
+      var classDayFilter = document.getElementById('classDayFilter');
+      var filteredClassList = document.getElementById('filteredClassList');
+
+      function renderFilteredClasses(groupKey) {
+        var items = classScheduleData[groupKey] || [];
+        filteredClassList.innerHTML = '';
+        items.forEach(function (item) {
+          var li = document.createElement('li');
+          li.innerHTML =
+            '<div><strong>' + item.name + '</strong> · ' + item.time + '<br><span style="font-size:15px;color:var(--iron-muted);">' + item.cost + '</span></div>' +
+            '<button type="button" class="btn btn-secondary" style="min-height:44px;padding:6px 12px;font-size:15px;">Book trial</button>';
+          li.querySelector('button').addEventListener('click', function () {
+            openTrialDrawer(this, item.name + ' class (' + item.time + ')');
+          });
+          filteredClassList.appendChild(li);
+        });
+      }
+
+      classDayFilter.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-class-group]');
+        if (!btn) return;
+        classDayFilter.querySelectorAll('button').forEach(function (b) {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        renderFilteredClasses(btn.getAttribute('data-class-group'));
+      });
+
+      renderFilteredClasses('mwf');
+    })();
+  </script>
+
+
+</body></html>

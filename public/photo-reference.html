@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Custom Photo Reference Uploader — Kesar &amp; Crumb Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cocoa: #3B1F1A;
+      --cocoa-soft: #5E3A33;
+      --cocoa-line: rgba(59, 31, 26, 0.16);
+      --white: #FFFFFF;
+      --pistachio: #E4EFD3;
+      --rose: #F7D9DC;
+      --saffron: #F5A300;
+      --saffron-hover: #E09400;
+      --error: #A61C1C;
+      --radius: 8px;
+      --font-head: "Baloo 2", system-ui, sans-serif;
+      --font-body: "Hind", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--cocoa);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+    :focus-visible { outline: 3px solid var(--cocoa); outline-offset: 2px; }
+    .container { width: 100%; max-width: 1160px; margin: 0 auto; padding-inline: 18px; }
+    @media (min-width: 768px) { .container { padding-inline: 28px; } }
+    h1, h2 { font-family: var(--font-head); line-height: 1.15; margin: 0 0 10px; }
+    h1 { font-size: clamp(1.65rem, 3.6vw, 2.4rem); font-weight: 800; }
+    h2 { font-size: 1.3rem; font-weight: 700; }
+    p { margin: 0 0 12px; }
+
+    .demo-bar { background: var(--cocoa); color: var(--white); font-size: 14px; padding: 7px 0; }
+    .demo-bar-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; }
+    .demo-bar a { color: var(--saffron); font-weight: 700; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--white);
+      border-bottom: 1px solid var(--cocoa-line);
+      height: 64px;
+    }
+    .header-inner { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-family: var(--font-head); font-weight: 800; font-size: 1.2rem; text-decoration: none; color: var(--cocoa); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 15.5px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+    }
+    .btn-primary { background: var(--saffron); color: var(--cocoa); border-color: var(--saffron); }
+    .btn-primary:hover { background: var(--saffron-hover); }
+    .btn-secondary { background: var(--white); color: var(--cocoa); border-color: var(--cocoa); }
+    .btn-link {
+      background: none;
+      border: none;
+      padding: 8px 4px;
+      min-height: 44px;
+      color: var(--cocoa);
+      text-decoration: underline;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .page-head { padding: 28px 0 20px; border-bottom: 1px solid var(--cocoa-line); }
+    .sub-note { color: var(--cocoa-soft); font-size: 16px; }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding: 24px 0 48px;
+    }
+    @media (min-width: 860px) {
+      .layout-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+
+    .drop-zone {
+      border: 2px dashed var(--cocoa);
+      border-radius: var(--radius);
+      background: var(--rose);
+      padding: 24px 18px;
+      text-align: left;
+    }
+    .drop-zone.is-drag { background: var(--pistachio); }
+    .file-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      background: var(--saffron);
+      color: var(--cocoa);
+      border-radius: var(--radius);
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .file-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    .preview-list { margin-top: 18px; border-top: 1px solid var(--cocoa-line); }
+    .preview-row {
+      display: grid;
+      grid-template-columns: 88px 1fr auto;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--cocoa-line);
+      align-items: center;
+    }
+    .preview-row img {
+      width: 88px;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--cocoa-line);
+    }
+
+    .sample-picks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .sample-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 6px 12px;
+      border: 1.5px solid var(--cocoa);
+      border-radius: var(--radius);
+      background: var(--white);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .form-field { margin-bottom: 16px; }
+    .form-field label { display: block; font-weight: 700; margin-bottom: 5px; }
+    .form-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 1.5px solid var(--cocoa);
+      border-radius: var(--radius);
+      background: var(--white);
+      font-size: 16px;
+    }
+    .honesty-box {
+      background: var(--pistachio);
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      font-size: 15.5px;
+    }
+    .form-error { color: var(--error); font-weight: 700; margin-bottom: 10px; }
+    .form-error[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <div class="container demo-bar-inner">
+      <span>Example website. Kesar &amp; Crumb is not a real shop.</span>
+      <a href="https://wa.me/918454886933?text=Hi%2C%20I%20saw%20the%20Kesar%20%26%20Crumb%20photo%20reference%20demo%20and%20want%20one%20for%20my%20bakery." target="_blank" rel="noopener">Get one for your shop</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">Kesar &amp; Crumb</a>
+      <a href="index.html#design" class="btn btn-secondary">Back to cake designer</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Attach a cake inspiration photo</h1>
+      <p class="sub-note">A website link cannot attach an image inside WhatsApp automatically. Preview your reference photo and notes here, then attach the image in WhatsApp after pressing send.</p>
+    </div>
+
+    <div class="layout-grid">
+      <div>
+        <div class="drop-zone" id="dropZone">
+          <h2>Choose up to 3 photos</h2>
+          <p class="sub-note">JPG, PNG or WebP from your phone gallery.</p>
+          <label class="file-label" for="photoInput">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <span>Pick photo from device</span>
+          </label>
+          <input type="file" id="photoInput" class="file-input" accept="image/*" multiple>
+
+          <div style="margin-top: 14px;">
+            <span style="font-size: 14.5px; font-weight: 700;">Or test with an Example photo:</span>
+            <div class="sample-picks">
+              <button type="button" class="sample-btn" data-sample="images/occasion_birthday.webp" data-label="Example birthday cake">Use birthday example</button>
+              <button type="button" class="sample-btn" data-sample="images/occasion_anniversary.webp" data-label="Example anniversary cake">Use anniversary example</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-list" id="previewList"></div>
+      </div>
+
+      <form id="refForm" novalidate>
+        <div class="honesty-box">
+          <p style="margin-bottom: 6px;"><strong>What to know before sending:</strong></p>
+          <p style="margin-bottom: 4px;">Handmade, so the final cake may look a little different.</p>
+          <p style="margin: 0;">We do not copy cartoon or film characters owned by others.</p>
+        </div>
+
+        <div class="form-field">
+          <label for="refWeight">Estimated weight</label>
+          <select id="refWeight" class="form-control">
+            <option value="0.5 kg">0.5 kg (4 to 5 people)</option>
+            <option value="1 kg" selected>1 kg (8 to 10 people)</option>
+            <option value="1.5 kg">1.5 kg (12 to 15 people)</option>
+            <option value="2 kg">2 kg (16 to 20 people)</option>
+            <option value="Two-tier 3 kg">Two-tier 3 kg (24 to 30 people)</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="refNotes">What should we match from the photo?</label>
+          <textarea id="refNotes" class="form-control" rows="3" placeholder="e.g. Match the rose pink cream and drip, eggless chocolate truffle, message: Happy Birthday"></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="refName">Your name</label>
+          <input type="text" id="refName" class="form-control" required placeholder="Your name">
+        </div>
+
+        <div class="form-error" id="refError" hidden></div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Send details on WhatsApp</button>
+        <p class="sub-note" style="margin-top: 8px; font-size: 14.5px;">After WhatsApp opens, tap the attach icon and select your saved photo.</p>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    function openWhatsApp(url) {
+      // A real link click also works inside Instagram, Facebook and other in-app browsers
+      const a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    (function () {
+      'use strict';
+      var photos = [];
+      var photoInput = document.getElementById('photoInput');
+      var previewList = document.getElementById('previewList');
+      var dropZone = document.getElementById('dropZone');
+
+      function renderPreviews() {
+        if (photos.length === 0) {
+          previewList.innerHTML = '<p class="sub-note" style="padding: 12px 0;">No reference photo selected yet.</p>';
+          return;
+        }
+        previewList.innerHTML = photos.map(function (p, idx) {
+          return '<div class="preview-row">' +
+            '<img src="' + p.src + '" alt="' + p.name + '">' +
+            '<div><strong>' + p.name + '</strong><div class="sub-note" style="font-size:14px;">Ready to attach in WhatsApp</div></div>' +
+            '<button type="button" class="btn-link" data-rem="' + idx + '">Remove</button>' +
+          '</div>';
+        }).join('');
+      }
+
+      function addFiles(files) {
+        Array.from(files).forEach(function (file) {
+          if (photos.length >= 3 || !file.type.startsWith('image/')) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            photos.push({ name: file.name, src: ev.target.result });
+            renderPreviews();
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      photoInput.addEventListener('change', function (e) { addFiles(e.target.files); });
+      dropZone.addEventListener('dragover', function (e) { e.preventDefault(); dropZone.classList.add('is-drag'); });
+      dropZone.addEventListener('dragleave', function () { dropZone.classList.remove('is-drag'); });
+      dropZone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        dropZone.classList.remove('is-drag');
+        addFiles(e.dataTransfer.files);
+      });
+
+      document.querySelectorAll('.sample-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (photos.length >= 3) return;
+          photos.push({ name: btn.getAttribute('data-label'), src: btn.getAttribute('data-sample') });
+          renderPreviews();
+        });
+      });
+
+      previewList.addEventListener('click', function (e) {
+        var rem = e.target.closest('button[data-rem]');
+        if (!rem) return;
+        photos.splice(Number(rem.getAttribute('data-rem')), 1);
+        renderPreviews();
+      });
+
+      document.getElementById('refForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var err = document.getElementById('refError');
+        err.hidden = true;
+        var name = document.getElementById('refName').value.trim();
+        var notes = document.getElementById('refNotes').value.trim();
+        var weight = document.getElementById('refWeight').value;
+
+        if (!name) {
+          err.textContent = 'Please enter your name.';
+          err.hidden = false;
+          return;
+        }
+        if (photos.length === 0 && !notes) {
+          err.textContent = 'Please pick a reference photo or write what you would like us to match.';
+          err.hidden = false;
+          return;
+        }
+
+        var lines = [
+          '[Custom reference enquiry from the sample bakery website]',
+          'Hi Kesar & Crumb! I want a custom cake quote.',
+          'Weight: ' + weight,
+          'Notes: ' + (notes || 'See attached reference photo'),
+          'Reference photos ready to attach: ' + photos.length,
+          'Name: ' + name,
+          'Please confirm the price and availability.'
+        ];
+        openWhatsApp('https://wa.me/918454886933?text=' + encodeURIComponent(lines.join('\n')));
+      });
+
+      renderPreviews();
+    })();
+  </script>
+</body>
+</html>

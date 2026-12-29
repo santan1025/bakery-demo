@@ -1,0 +1,2451 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Kesar &amp; Crumb — Custom Cakes &amp; Bakery Demo</title>
+  <meta name="claude:search" content="Sample bakery website. Choose a cake or design your own in 3D, see the price change, then send the order with date and time on WhatsApp. Includes a sample order list and an owner page. White page with yellow buttons, pink and green.">
+  <meta name="description" content="Design a cake or pick from the menu, see the price live, and send your order request on WhatsApp in under two minutes. Example bakery website.">
+  <meta property="og:url" content="https://santan1025.github.io/bakery-demo/">
+  <meta property="og:image" content="https://santan1025.github.io/bakery-demo/share.jpg">
+  <meta property="og:title" content="Kesar &amp; Crumb — Custom Cakes &amp; Bakery Demo">
+  <meta property="og:description" content="Pick a cake or design your own, see the price live, and send it on WhatsApp.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Hind:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <!--
+    Image sources: All 20 WebP photographs in /images/ are original AI-generated sample assets
+    created specifically for this demo website. No third-party business photos or copyrighted
+    characters are used.
+  -->
+  <style>
+    :root {
+      --cocoa: #3B1F1A;
+      --cocoa-soft: #5E3A33;
+      --cocoa-line: rgba(59, 31, 26, 0.16);
+      --white: #FFFFFF;
+      --pistachio: #E4EFD3;
+      --rose: #F7D9DC;
+      --saffron: #F5A300;
+      --saffron-hover: #E09400;
+      --error: #A61C1C;
+      --container: 1160px;
+      --section-pad: clamp(44px, 6vw, 72px);
+      --radius: 8px;
+      --font-head: "Baloo 2", system-ui, -apple-system, sans-serif;
+      --font-body: "Hind", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--cocoa);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body.has-bottom-bar {
+      padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    }
+    @media (min-width: 768px) {
+      body.has-bottom-bar { padding-bottom: 0; }
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    a { color: var(--cocoa); }
+    :focus-visible {
+      outline: 3px solid var(--cocoa);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-inline: 18px;
+    }
+    @media (min-width: 768px) {
+      .container { padding-inline: 28px; }
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-head);
+      line-height: 1.15;
+      margin: 0 0 12px;
+      color: var(--cocoa);
+    }
+    h1 { font-size: clamp(1.85rem, 4.4vw, 3rem); font-weight: 800; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 700; }
+    h3 { font-size: 1.25rem; font-weight: 700; }
+    p { margin: 0 0 14px; }
+
+    /* Top Honesty Bar */
+    .demo-bar {
+      background: var(--cocoa);
+      color: var(--white);
+      font-size: 14px;
+      line-height: 1.35;
+      padding: 7px 0;
+    }
+    .demo-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 14px;
+    }
+    .demo-bar a {
+      color: var(--saffron);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Sticky Header (<= 64px on phone) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--white);
+      border-bottom: 1px solid var(--cocoa-line);
+      height: 64px;
+    }
+    .header-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.28rem;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-desktop a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 8px 4px;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-desktop a.is-active {
+      border-bottom-color: var(--saffron);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 10px;
+      background: transparent;
+      border: 1.5px solid var(--cocoa);
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+    @media (min-width: 960px) {
+      .nav-desktop { display: flex; }
+      .menu-toggle { display: none; }
+    }
+
+    /* Mobile Full-Width Menu Panel */
+    .mobile-menu[hidden] { display: none; }
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 20px 32px;
+      overflow-y: auto;
+    }
+    .mobile-menu-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      border-bottom: 1px solid var(--cocoa-line);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .mobile-menu-close {
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1.5px solid var(--cocoa);
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+    .mobile-menu-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mobile-menu-links a {
+      display: flex;
+      align-items: center;
+      min-height: 52px;
+      font-family: var(--font-head);
+      font-size: 1.45rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid var(--cocoa-line);
+      padding: 8px 4px;
+    }
+    .mobile-menu-links a.is-active {
+      background: var(--saffron);
+      padding-inline: 12px;
+      border-radius: var(--radius);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+    .btn-primary {
+      background: var(--saffron);
+      color: var(--cocoa);
+      border-color: var(--saffron);
+    }
+    .btn-primary:hover { background: var(--saffron-hover); }
+    .btn-secondary {
+      background: var(--white);
+      color: var(--cocoa);
+      border-color: var(--cocoa);
+    }
+    .btn-secondary:hover { background: rgba(59, 31, 26, 0.06); }
+    .btn-sm {
+      min-height: 44px;
+      padding: 8px 14px;
+      font-size: 15px;
+    }
+    .btn-link {
+      background: none;
+      border: none;
+      padding: 8px 4px;
+      min-height: 44px;
+      color: var(--cocoa);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* Example Badge */
+    .photo-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: #f3ece9;
+    }
+    .example-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--cocoa);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--cocoa-line);
+      letter-spacing: 0.02em;
+      pointer-events: none;
+    }
+
+    /* Sections & Shared Spacing */
+    section { padding: var(--section-pad) 0; }
+    .section-pistachio { background: var(--pistachio); }
+    .section-rose { background: var(--rose); }
+    .section-head { margin-bottom: 24px; }
+    .section-sub { color: var(--cocoa-soft); margin-bottom: 0; }
+
+    /* Piped Cream Edge SVG */
+    .piped-edge {
+      display: block;
+      width: 100%;
+      height: 22px;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .piped-edge svg {
+      width: 100%;
+      height: 22px;
+      display: block;
+    }
+
+    /* 1. Hero (First Screen) */
+    .hero {
+      padding: 20px 0 0;
+      background: var(--white);
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+      padding-bottom: 28px;
+    }
+    @media (min-width: 860px) {
+      .hero { padding-top: 40px; }
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 40px;
+        padding-bottom: 48px;
+      }
+    }
+    .hero-lead {
+      font-size: clamp(1.0625rem, 1.8vw, 1.2rem);
+      margin-bottom: 18px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero-photo img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      max-height: 310px;
+    }
+    @media (min-width: 860px) {
+      .hero-photo img { max-height: 440px; }
+    }
+
+    /* 2. Quick Facts Strip */
+    .facts-strip {
+      padding: 18px 0;
+      border-top: 1px solid var(--cocoa-line);
+      border-bottom: 1px solid var(--cocoa-line);
+      background: var(--white);
+    }
+    .facts-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 18px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    @media (min-width: 768px) {
+      .facts-list { grid-template-columns: repeat(4, 1fr); }
+    }
+    .facts-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15.5px;
+    }
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: #2E6F40;
+    }
+    .status-dot.is-closed { background: #A61C1C; }
+
+    /* 3. Shop by Occasion */
+    .occasion-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (min-width: 768px) {
+      .occasion-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    }
+    .occasion-tile {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--white);
+      border: 1.5px solid var(--cocoa-line);
+      border-radius: var(--radius);
+      padding: 0;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .occasion-tile.is-selected {
+      border-color: var(--cocoa);
+      background: var(--saffron);
+    }
+    .occasion-tile img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .occasion-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    /* 4. Cakes & Prices (Thin-line rows) */
+    .menu-notice {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .allergen-note {
+      font-size: 15.5px;
+      color: var(--cocoa-soft);
+      margin-bottom: 18px;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .chip-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--cocoa);
+      background: var(--white);
+      color: var(--cocoa);
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .chip-btn.is-active {
+      background: var(--saffron);
+      border-color: var(--saffron);
+      font-weight: 700;
+    }
+    .menu-list {
+      border-top: 1px solid var(--cocoa-line);
+    }
+    .menu-row {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--cocoa-line);
+      align-items: start;
+    }
+    @media (min-width: 768px) {
+      .menu-row {
+        grid-template-columns: 128px 1fr auto;
+        gap: 22px;
+        align-items: center;
+      }
+    }
+    .menu-thumb {
+      width: 96px;
+    }
+    @media (min-width: 768px) {
+      .menu-thumb { width: 128px; }
+      .menu-thumb img {
+        transition: transform 220ms ease;
+      }
+      .menu-row:hover .menu-thumb img {
+        transform: scale(1.03);
+      }
+    }
+    .menu-thumb img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .menu-info h3 {
+      margin-bottom: 4px;
+      font-size: 1.2rem;
+    }
+    .menu-desc {
+      margin-bottom: 6px;
+      font-size: 16px;
+      color: var(--cocoa-soft);
+    }
+    .egg-tag {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border: 1px solid var(--cocoa-line);
+      border-radius: 4px;
+      background: var(--white);
+    }
+    .menu-controls {
+      grid-column: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    @media (min-width: 768px) {
+      .menu-controls {
+        grid-column: 3;
+        margin-top: 0;
+        justify-content: flex-end;
+      }
+    }
+    .weight-group {
+      display: inline-flex;
+      border: 1.5px solid var(--cocoa);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .weight-opt {
+      min-height: 44px;
+      padding: 6px 12px;
+      background: var(--white);
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14.5px;
+    }
+    .weight-opt + .weight-opt {
+      border-left: 1px solid var(--cocoa-line);
+    }
+    .weight-opt.is-selected {
+      background: var(--saffron);
+      font-weight: 700;
+    }
+    .menu-price {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 700;
+      min-width: 68px;
+    }
+
+    /* 5. Design Your Cake (Rose Section) */
+    .designer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (min-width: 900px) {
+      .designer-grid {
+        grid-template-columns: 1fr 1.05fr;
+        gap: 36px;
+      }
+    }
+    .cake-stage-box {
+      background: var(--white);
+      border: 1.5px solid var(--cocoa-line);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    @media (min-width: 900px) {
+      .cake-stage-box {
+        position: sticky;
+        top: 84px;
+      }
+    }
+    .cake-viewport {
+      width: 100%;
+      height: 270px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-width: 768px) {
+      .cake-viewport { height: 320px; }
+    }
+    .cake-viewport svg {
+      width: 100%;
+      height: 100%;
+      max-width: 340px;
+    }
+    .stage-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid var(--cocoa-line);
+      padding-top: 10px;
+      margin-top: 8px;
+      font-size: 15px;
+    }
+    .design-summary-text {
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .designer-panel {
+      background: var(--white);
+      border: 1.5px solid var(--cocoa-line);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .step-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--cocoa-line);
+      padding-bottom: 12px;
+    }
+    .step-tab {
+      min-height: 44px;
+      padding: 6px 12px;
+      border: 1.5px solid var(--cocoa-line);
+      border-radius: var(--radius);
+      background: var(--white);
+      font-weight: 600;
+      font-size: 14.5px;
+      cursor: pointer;
+    }
+    .step-tab.is-active {
+      background: var(--saffron);
+      border-color: var(--saffron);
+      font-weight: 700;
+    }
+    .step-pane[hidden] { display: none; }
+    .choice-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .choice-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .choice-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1.5px solid var(--cocoa);
+      border-radius: var(--radius);
+      background: var(--white);
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+    }
+    .choice-btn.is-selected {
+      background: var(--saffron);
+      border-color: var(--saffron);
+      font-weight: 700;
+    }
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--cocoa);
+      flex-shrink: 0;
+    }
+    .step-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--cocoa-line);
+    }
+
+    .price-breakdown {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--cocoa-line);
+    }
+    .breakdown-rows {
+      list-style: none;
+      margin: 0 0 10px;
+      padding: 0;
+      font-size: 15.5px;
+    }
+    .breakdown-rows li {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--font-head);
+      font-size: 1.35rem;
+      font-weight: 800;
+      border-top: 1.5px solid var(--cocoa);
+      padding-top: 8px;
+      margin-bottom: 10px;
+    }
+    .price-slide {
+      display: inline-block;
+      animation: priceSlide 200ms ease-out;
+    }
+    @keyframes priceSlide {
+      from { opacity: 0.4; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .handmade-note {
+      font-size: 14.5px;
+      color: var(--cocoa-soft);
+      margin-bottom: 12px;
+    }
+
+    /* Order Basket & Checkout */
+    .order-section {
+      border-top: 1px solid var(--cocoa-line);
+      background: var(--white);
+    }
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    @media (min-width: 860px) {
+      .order-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+    .basket-list {
+      border-top: 1px solid var(--cocoa-line);
+      margin-bottom: 14px;
+    }
+    .basket-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--cocoa-line);
+    }
+    .basket-item-info { flex: 1 1 200px; }
+    .basket-item-title { font-weight: 700; display: block; }
+    .basket-item-sub { font-size: 14.5px; color: var(--cocoa-soft); display: block; }
+    .basket-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid var(--cocoa);
+      border-radius: var(--radius);
+    }
+    .qty-btn {
+      min-width: 44px;
+      min-height: 44px;
+      background: transparent;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-val {
+      min-width: 24px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .form-field { margin-bottom: 16px; }
+    .form-field label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .form-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 1.5px solid var(--cocoa);
+      border-radius: var(--radius);
+      background: var(--white);
+      font-size: 16px;
+    }
+    .form-hint {
+      font-size: 14.5px;
+      color: var(--cocoa-soft);
+      margin-top: 4px;
+    }
+    .form-error {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--error);
+      margin-top: 4px;
+    }
+    .radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1.5px solid var(--cocoa);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .radio-pill:has(input:checked) {
+      background: var(--saffron);
+      border-color: var(--saffron);
+      font-weight: 700;
+    }
+
+    /* 6. How Ordering Works */
+    .steps-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--cocoa-line);
+    }
+    .steps-list li {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--cocoa-line);
+      align-items: start;
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--saffron);
+      font-family: var(--font-head);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 7. Made Here (Pistachio) */
+    .made-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 768px) {
+      .made-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .made-item img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+    .made-item p { margin: 0; font-weight: 500; }
+
+    /* 8. Visit Us */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (min-width: 768px) {
+      .visit-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+    }
+    .visit-rows {
+      border-top: 1px solid var(--cocoa-line);
+      margin-bottom: 18px;
+    }
+    .visit-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--cocoa-line);
+    }
+    .map-box {
+      position: relative;
+      border: 1.5px solid var(--cocoa-line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #f9f6f2;
+    }
+    .map-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* 9. Questions (Accordion) */
+    .faq-list {
+      border-top: 1px solid var(--cocoa-line);
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--cocoa-line);
+    }
+    .faq-trigger {
+      width: 100%;
+      min-height: 52px;
+      padding: 14px 0;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      font-family: var(--font-head);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .faq-trigger svg {
+      flex-shrink: 0;
+      transition: transform 180ms ease;
+    }
+    .faq-trigger[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+    .faq-panel {
+      padding: 0 0 16px;
+      color: var(--cocoa-soft);
+    }
+    .faq-panel[hidden] { display: none; }
+
+    /* 10. Footer */
+    .footer-wrap {
+      background: var(--pistachio);
+    }
+    .site-footer {
+      padding: 36px 0 44px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: 1.2fr 1fr 1fr; }
+    }
+    .footer-meta { font-size: 15.5px; }
+
+    /* Phone Sticky Bottom Basket Bar */
+    .phone-basket-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: var(--cocoa);
+      color: var(--white);
+      padding: 10px 18px calc(10px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transform: translateY(100%);
+      transition: transform 250ms ease;
+    }
+    .phone-basket-bar.is-visible {
+      transform: translateY(0);
+    }
+    @media (min-width: 768px) {
+      .phone-basket-bar { display: none; }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Honesty Bar -->
+  <div class="demo-bar">
+    <div class="container demo-bar-inner">
+      <span>Example website. Kesar &amp; Crumb is not a real shop.</span>
+      <a id="getOneLink" href="https://wa.me/918454886933?text=Hi%2C%20I%20saw%20the%20Kesar%20%26%20Crumb%20sample%20and%20want%20a%20website%20for%20my%20bakery." target="_blank" rel="noopener">Get one for your shop</a>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="headerBrand">Kesar &amp; Crumb</a>
+
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <a href="#cakes" data-nav="cakes">Cakes</a>
+        <a href="#design" data-nav="design">Design your cake</a>
+        <a href="#how-to-order" data-nav="how-to-order">How to order</a>
+        <a href="#visit" data-nav="visit">Visit us</a>
+        <a href="#questions" data-nav="questions">Questions</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#order" class="btn btn-primary btn-sm" id="headerOrderBtn">Order now</a>
+        <button type="button" class="menu-toggle" id="menuOpenBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Width Menu Panel -->
+  <div id="mobileMenu" class="mobile-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+    <div class="mobile-menu-top">
+      <span class="brand" id="mobileBrand">Kesar &amp; Crumb</span>
+      <button type="button" class="mobile-menu-close" id="menuCloseBtn" aria-label="Close menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-menu-links" aria-label="Mobile navigation">
+      <a href="#cakes" data-nav="cakes">Cakes</a>
+      <a href="#design" data-nav="design">Design your cake</a>
+      <a href="#how-to-order" data-nav="how-to-order">How to order</a>
+      <a href="#visit" data-nav="visit">Visit us</a>
+      <a href="#questions" data-nav="questions">Questions</a>
+      <a href="#order" data-nav="order">Order basket</a>
+      <a href="order-history.html">Order history</a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <!-- 1. First Screen -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <h1 id="hero-heading">Tell us the day. We will bake the cake.</h1>
+          <p class="hero-lead">Pick a cake or design your own, see the price, and send it to us on WhatsApp.</p>
+          <div class="hero-actions">
+            <a href="#design" class="btn btn-primary">Design your cake</a>
+            <a href="#cakes" class="btn btn-secondary">See all cakes</a>
+          </div>
+        </div>
+        <div class="photo-wrap hero-photo">
+          <span class="example-tag">Example</span>
+          <img src="images/hero_cut_cake.webp" alt="Cut chocolate truffle layer cake showing moist sponge and ganache inside" width="960" height="720" fetchpriority="high">
+        </div>
+      </div>
+
+      <!-- Piped cream edge along the bottom of the first screen -->
+      <div class="piped-edge" aria-hidden="true">
+        <svg viewBox="0 0 1200 22" preserveAspectRatio="none">
+          <path d="M0,22 L0,10 Q15,0 30,10 T60,10 T90,10 T120,10 T150,10 T180,10 T210,10 T240,10 T270,10 T300,10 T330,10 T360,10 T390,10 T420,10 T450,10 T480,10 T510,10 T540,10 T570,10 T600,10 T630,10 T660,10 T690,10 T720,10 T750,10 T780,10 T810,10 T840,10 T870,10 T900,10 T930,10 T960,10 T990,10 T1020,10 T1050,10 T1080,10 T1110,10 T1140,10 T1170,10 T1200,10 L1200,22 Z" fill="#F7D9DC" fill-opacity="0.35"></path>
+          <path d="M0,10 Q15,0 30,10 T60,10 T90,10 T120,10 T150,10 T180,10 T210,10 T240,10 T270,10 T300,10 T330,10 T360,10 T390,10 T420,10 T450,10 T480,10 T510,10 T540,10 T570,10 T600,10 T630,10 T660,10 T690,10 T720,10 T750,10 T780,10 T810,10 T840,10 T870,10 T900,10 T930,10 T960,10 T990,10 T1020,10 T1050,10 T1080,10 T1110,10 T1140,10 T1170,10 T1200,10" fill="none" stroke="#3B1F1A" stroke-width="2"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. Quick Facts Strip -->
+    <div class="facts-strip" aria-label="Quick shop facts">
+      <div class="container">
+        <ul class="facts-list">
+          <li class="facts-item">
+            <span class="status-dot" id="openDot" aria-hidden="true"></span>
+            <span id="openText">Checking shop hours...</span>
+          </li>
+          <li class="facts-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Eggless on request</span>
+          </li>
+          <li class="facts-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+            <span>Order 1 day before</span>
+          </li>
+          <li class="facts-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <span>Pick-up or delivery</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 3. Shop by Occasion -->
+    <section aria-labelledby="occasion-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="occasion-heading">Shop by occasion</h2>
+          <p class="section-sub">Tap an occasion to filter the cakes below.</p>
+        </div>
+        <div class="occasion-grid" id="occasionGrid">
+          <button type="button" class="occasion-tile" data-occasion="birthday">
+            <div class="photo-wrap">
+              <span class="example-tag">Example</span>
+              <img src="images/occasion_birthday.webp" alt="Example birthday cake with candles and sprinkles" width="480" height="360" loading="lazy">
+            </div>
+            <span class="occasion-label">Birthday</span>
+          </button>
+          <button type="button" class="occasion-tile" data-occasion="anniversary">
+            <div class="photo-wrap">
+              <span class="example-tag">Example</span>
+              <img src="images/occasion_anniversary.webp" alt="Example anniversary cake with strawberries" width="480" height="360" loading="lazy">
+            </div>
+            <span class="occasion-label">Anniversary</span>
+          </button>
+          <button type="button" class="occasion-tile" data-occasion="kids">
+            <div class="photo-wrap">
+              <span class="example-tag">Example</span>
+              <img src="images/occasion_kids.webp" alt="Example colourful rainbow cake for kids" width="480" height="360" loading="lazy">
+            </div>
+            <span class="occasion-label">Kids</span>
+          </button>
+          <button type="button" class="occasion-tile" data-occasion="office">
+            <div class="photo-wrap">
+              <span class="example-tag">Example</span>
+              <img src="images/occasion_office.webp" alt="Example chocolate celebration cake for office" width="480" height="360" loading="lazy">
+            </div>
+            <span class="occasion-label">Office</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Cakes and Prices -->
+    <section id="cakes" aria-labelledby="cakes-heading" style="border-top: 1px solid var(--cocoa-line);">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="cakes-heading">Cakes and prices</h2>
+          <p class="menu-notice">Sample prices. Your real prices go here.</p>
+          <p class="allergen-note">Allergens: milk, wheat, nuts, egg (in egg cakes).</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter cakes">
+          <button type="button" class="chip-btn is-active" data-filter="all">All</button>
+          <button type="button" class="chip-btn" data-filter="eggless">Eggless</button>
+          <button type="button" class="chip-btn" data-filter="chocolate">Chocolate</button>
+          <button type="button" class="chip-btn" data-filter="fruit">Fruit</button>
+          <button type="button" class="chip-btn" data-filter="treats">Small treats</button>
+          <button type="button" class="btn-link" id="clearOccasionBtn" hidden>Clear occasion filter</button>
+        </div>
+
+        <div class="menu-list" id="menuList"></div>
+      </div>
+    </section>
+
+    <!-- 5. Design Your Cake -->
+    <section id="design" class="section-rose" aria-labelledby="design-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="design-heading">Design your cake</h2>
+          <p class="section-sub">Pick each detail one step at a time. Drag the cake sideways to turn it.</p>
+        </div>
+
+        <div class="designer-grid">
+          <!-- Cake Preview Stage -->
+          <div class="cake-stage-box">
+            <div class="cake-viewport" id="cakeViewport"></div>
+            <div class="stage-meta">
+              <p class="design-summary-text" id="designSummary" aria-live="polite"></p>
+              <button type="button" class="btn-link" id="toggle3DBtn">Turn off 3D</button>
+            </div>
+          </div>
+
+          <!-- Step-by-Step Controls -->
+          <div class="designer-panel">
+            <div class="step-tabs" role="tablist" aria-label="Cake design steps">
+              <button type="button" class="step-tab is-active" role="tab" aria-selected="true" data-step="1">1. Size</button>
+              <button type="button" class="step-tab" role="tab" aria-selected="false" data-step="2">2. Flavour</button>
+              <button type="button" class="step-tab" role="tab" aria-selected="false" data-step="3">3. Eggless</button>
+              <button type="button" class="step-tab" role="tab" aria-selected="false" data-step="4">4. Cream</button>
+              <button type="button" class="step-tab" role="tab" aria-selected="false" data-step="5">5. Top</button>
+              <button type="button" class="step-tab" role="tab" aria-selected="false" data-step="6">6. Message</button>
+            </div>
+
+            <!-- Step 1: Shape & Size -->
+            <div class="step-pane" data-pane="1">
+              <span class="choice-label">Shape</span>
+              <div class="choice-grid" id="shapeChoices"></div>
+              <span class="choice-label">Weight and servings</span>
+              <div class="choice-grid" id="sizeChoices"></div>
+            </div>
+
+            <!-- Step 2: Flavour -->
+            <div class="step-pane" data-pane="2" hidden>
+              <span class="choice-label">Flavour (slice lifted to show inside)</span>
+              <div class="choice-grid" id="flavourChoices"></div>
+            </div>
+
+            <!-- Step 3: Eggless or With Egg -->
+            <div class="step-pane" data-pane="3" hidden>
+              <span class="choice-label">Eggless or with egg</span>
+              <div class="choice-grid" id="eggChoices"></div>
+              <p class="form-hint">Allergens: milk, wheat, nuts, egg (if with egg).</p>
+            </div>
+
+            <!-- Step 4: Cream Colour & Finish -->
+            <div class="step-pane" data-pane="4" hidden>
+              <span class="choice-label">Cream colour</span>
+              <div class="choice-grid" id="creamChoices"></div>
+              <span class="choice-label">Finish</span>
+              <div class="choice-grid" id="finishChoices"></div>
+            </div>
+
+            <!-- Step 5: Top -->
+            <div class="step-pane" data-pane="5" hidden>
+              <span class="choice-label">On top of the cake</span>
+              <div class="choice-grid" id="topChoices"></div>
+            </div>
+
+            <!-- Step 6: Message -->
+            <div class="step-pane" data-pane="6" hidden>
+              <div class="form-field">
+                <label for="cakeMsgInput">Message on the cake (up to 25 characters)</label>
+                <input type="text" id="cakeMsgInput" class="form-control" maxlength="25" placeholder="e.g. Happy Birthday Aai">
+                <p class="form-hint">Supports English and Hindi letters. Shown live on the cake.</p>
+              </div>
+            </div>
+
+            <div class="step-nav">
+              <button type="button" class="btn btn-secondary btn-sm" id="prevStepBtn" disabled>Back</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="nextStepBtn">Next step</button>
+            </div>
+
+            <!-- Live Price Breakdown -->
+            <div class="price-breakdown">
+              <ul class="breakdown-rows" id="priceBreakdown" aria-live="polite"></ul>
+              <div class="total-row">
+                <span>Cake total</span>
+                <span id="designerTotal">₹450</span>
+              </div>
+              <p class="handmade-note">Handmade, so the final cake may look a little different. Final price is confirmed on WhatsApp.</p>
+              <button type="button" class="btn btn-primary" id="addCustomCakeBtn" style="width: 100%;">Add cake to order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order Basket & WhatsApp Checkout -->
+    <section id="order" class="order-section" aria-labelledby="order-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="order-heading">Your order request</h2>
+          <p class="section-sub">Review your items, pick a date and time, and send on WhatsApp.</p>
+        </div>
+
+        <div class="order-grid">
+          <!-- Basket -->
+          <div>
+            <h3>Order basket</h3>
+            <div id="basketEmpty" class="form-hint">Your basket is empty. Add a cake from the menu or design your own above.</div>
+            <div class="basket-list" id="basketList"></div>
+            <div class="total-row" id="basketTotalRow" hidden>
+              <span>Estimated total</span>
+              <span id="basketTotalVal" aria-live="polite">₹0</span>
+            </div>
+          </div>
+
+          <!-- Checkout Form -->
+          <form id="orderForm" novalidate>
+            <div class="form-field">
+              <label for="custName">Your name</label>
+              <input type="text" id="custName" class="form-control" autocomplete="name" required>
+              <div class="form-error" id="errName" hidden></div>
+            </div>
+
+            <div class="form-field">
+              <label for="custDate">Delivery or pick-up date</label>
+              <input type="date" id="custDate" class="form-control" required>
+              <p class="form-hint" id="dateNoticeHint">Normal cakes need 24 hours notice. Two-tier cakes need 3 days notice.</p>
+              <div class="form-error" id="errDate" hidden></div>
+            </div>
+
+            <div class="form-field">
+              <label for="custTime">Time slot</label>
+              <select id="custTime" class="form-control">
+                <option value="10 AM to 12 PM">10 AM to 12 PM</option>
+                <option value="12 PM to 2 PM">12 PM to 2 PM</option>
+                <option value="2 PM to 4 PM">2 PM to 4 PM</option>
+                <option value="4 PM to 6 PM" selected>4 PM to 6 PM</option>
+                <option value="6 PM to 9 PM">6 PM to 9 PM</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <span class="choice-label">Pick-up or delivery</span>
+              <div class="radio-row">
+                <label class="radio-pill">
+                  <input type="radio" name="fulfilment" value="Pick-up" checked>
+                  <span>Pick-up</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="fulfilment" value="Delivery">
+                  <span>Delivery nearby</span>
+                </label>
+              </div>
+              <p class="form-hint" id="deliveryFeeHint" hidden>Delivery charge: We will tell you after checking your address.</p>
+            </div>
+
+            <div class="form-field" id="addressField" hidden>
+              <label for="custAddress">Delivery address</label>
+              <textarea id="custAddress" class="form-control" rows="2" placeholder="House / flat, building, road, landmark"></textarea>
+              <div class="form-error" id="errAddress" hidden></div>
+            </div>
+
+            <div class="form-field">
+              <label for="custNote">Note (optional)</label>
+              <textarea id="custNote" class="form-control" rows="2" placeholder="Any allergy or timing note"></textarea>
+              <p class="form-hint">Want to send a photo of a design? Attach it in WhatsApp after you press send, or <a href="photo-reference.html" style="font-weight:600;">prepare a reference photo here</a>.</p>
+            </div>
+
+            <p class="form-hint" style="margin-bottom: 12px;">Payment: UPI or cash</p>
+            <div class="form-error" id="errBasket" hidden style="margin-bottom: 10px;"></div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Send order on WhatsApp</button>
+            <p class="form-hint" style="margin-top: 8px;">This is a request. We start baking after we confirm on WhatsApp.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. How Ordering Works -->
+    <section id="how-to-order" aria-labelledby="how-heading" style="border-top: 1px solid var(--cocoa-line);">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="how-heading">How ordering works</h2>
+        </div>
+        <ol class="steps-list">
+          <li>
+            <span class="step-num">1</span>
+            <div>
+              <h3>Choose your cake</h3>
+              <p>Pick a ready cake from the menu or design your own in 3D and see the estimated price.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div>
+              <h3>Send on WhatsApp</h3>
+              <p>Your choices, date and total open in WhatsApp as one neat message. No sign-up needed.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div>
+              <h3>We confirm price and time</h3>
+              <p>We reply on WhatsApp to confirm the final price, delivery charge if any, and pick-up or delivery time.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. Made Here (Pistachio) -->
+    <section class="section-pistachio" aria-labelledby="made-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="made-heading">Made here</h2>
+        </div>
+        <div class="made-grid">
+          <div class="made-item">
+            <div class="photo-wrap">
+              <span class="example-tag">Example</span>
+              <img src="images/made_whisking.webp" alt="Example photo of whisking cake batter in a bowl" width="480" height="360" loading="lazy">
+            </div>
+            <p>Fresh sponges mixed and baked to order.</p>
+          </div>
+          <div class="made-item">
+            <div class="photo-wrap">
+              <span class="example-tag">Example</span>
+              <img src="images/made_icing.webp" alt="Example photo of smoothing cream icing onto a cake" width="480" height="360" loading="lazy">
+            </div>
+            <p>Hand-iced with whipped cream or chocolate ganache.</p>
+          </div>
+          <div class="made-item">
+            <div class="photo-wrap">
+              <span class="example-tag">Example</span>
+              <img src="images/made_packing.webp" alt="Example photo of packing a cake in a clean white box" width="480" height="360" loading="lazy">
+            </div>
+            <p>Packed in sturdy boxes for safe travel.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Visit Us -->
+    <section id="visit" aria-labelledby="visit-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="visit-heading">Visit us</h2>
+        </div>
+        <div class="visit-grid" id="visitContent"></div>
+      </div>
+    </section>
+
+    <!-- 9. Questions -->
+    <section id="questions" aria-labelledby="faq-heading" style="border-top: 1px solid var(--cocoa-line);">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="faq-heading">Questions</h2>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. Footer with Piped Cream Edge -->
+  <div class="footer-wrap">
+    <div class="piped-edge" aria-hidden="true" style="background: var(--white);">
+      <svg viewBox="0 0 1200 22" preserveAspectRatio="none">
+        <path d="M0,22 L0,10 Q15,0 30,10 T60,10 T90,10 T120,10 T150,10 T180,10 T210,10 T240,10 T270,10 T300,10 T330,10 T360,10 T390,10 T420,10 T450,10 T480,10 T510,10 T540,10 T570,10 T600,10 T630,10 T660,10 T690,10 T720,10 T750,10 T780,10 T810,10 T840,10 T870,10 T900,10 T930,10 T960,10 T990,10 T1020,10 T1050,10 T1080,10 T1110,10 T1140,10 T1170,10 T1200,10 L1200,22 Z" fill="#E4EFD3"></path>
+        <path d="M0,10 Q15,0 30,10 T60,10 T90,10 T120,10 T150,10 T180,10 T210,10 T240,10 T270,10 T300,10 T330,10 T360,10 T390,10 T420,10 T450,10 T480,10 T510,10 T540,10 T570,10 T600,10 T630,10 T660,10 T690,10 T720,10 T750,10 T780,10 T810,10 T840,10 T870,10 T900,10 T930,10 T960,10 T990,10 T1020,10 T1050,10 T1080,10 T1110,10 T1140,10 T1170,10 T1200,10" fill="none" stroke="#3B1F1A" stroke-width="2"></path>
+      </svg>
+    </div>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h3 id="footerBrand">Kesar &amp; Crumb</h3>
+          <p class="footer-meta" id="footerTimings">Every day 10 AM to 9 PM</p>
+        </div>
+        <div class="footer-meta">
+          <p>Phone &amp; WhatsApp: <a href="tel:+918454886933" id="footerPhone">+91 84548 86933</a></p>
+          <p>FSSAI licence no. goes here</p>
+        </div>
+        <div class="footer-meta">
+          <p>Example website by <a href="https://yatharthayaenterprise.com" target="_blank" rel="noopener">Yatharthaya Enterprises</a></p>
+          <p><a href="order-history.html">Order history</a> · <a href="admin.html">Owner admin demo</a></p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Phone Bottom Basket Bar -->
+  <div class="phone-basket-bar" id="phoneBasketBar" aria-live="polite">
+    <span id="phoneBasketSummary">0 items, ₹0</span>
+    <a href="#order" class="btn btn-primary btn-sm">Continue</a>
+  </div>
+
+  <script>
+    function openWhatsApp(url) {
+      // A real link click also works inside Instagram, Facebook and other in-app browsers
+      const a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    /* =========================================================================
+       CLIENT SETTINGS BLOCK — Edit only this block for a new bakery client
+       ========================================================================= */
+    var CONFIG = {
+      name: 'Kesar & Crumb',
+      homeBaker: false, // Set true to hide shop address, directions, and map
+      timingsText: 'Every day 10 AM to 9 PM',
+      openHourIST: 10,
+      closeHourIST: 21,
+      noticeDaysNormal: 1,
+      noticeDaysTwoTier: 3,
+      phoneDisplay: '+91 84548 86933',
+      whatsappNumber: '918454886933',
+      address: 'Shop 2, Sample Building, your road, your area',
+      madeBy: { name: 'Yatharthaya Enterprises', url: 'https://yatharthayaenterprise.com' },
+
+      priceRules: {
+        egglessPerKg: 50,
+        dripOrRosettes: 100,
+        fruitOrShardsTop: 120,
+        twoTier: 300
+      },
+
+      menu: [
+        { id: 'chocolate_truffle', name: 'Chocolate truffle', halfKgPrice: 450, type: 'cake', category: 'chocolate', eggless: false, desc: 'Rich dark chocolate sponge layered with silky ganache.', img: 'images/menu_chocolate_truffle.webp', occasions: ['birthday', 'office', 'kids'] },
+        { id: 'pineapple', name: 'Pineapple', halfKgPrice: 380, type: 'cake', category: 'fruit', eggless: true, desc: 'Light vanilla sponge with whipped cream and pineapple.', img: 'images/menu_pineapple.webp', occasions: ['birthday', 'office'] },
+        { id: 'butterscotch', name: 'Butterscotch', halfKgPrice: 400, type: 'cake', category: 'classic', eggless: true, desc: 'Caramel cream cake topped with crunchy praline.', img: 'images/menu_butterscotch.webp', occasions: ['birthday', 'kids'] },
+        { id: 'red_velvet', name: 'Red velvet', halfKgPrice: 520, type: 'cake', category: 'classic', eggless: false, desc: 'Cocoa-kissed red sponge with smooth cream cheese icing.', img: 'images/menu_red_velvet.webp', occasions: ['anniversary', 'birthday'] },
+        { id: 'black_forest', name: 'Black forest', halfKgPrice: 420, type: 'cake', category: 'chocolate', eggless: false, desc: 'Chocolate sponge, fresh whipped cream, cherries and curls.', img: 'images/menu_black_forest.webp', occasions: ['birthday', 'office'] },
+        { id: 'mango', name: 'Mango (in season)', halfKgPrice: 480, type: 'cake', category: 'fruit', eggless: true, desc: 'Fresh mango puree folded into soft cream layers.', img: 'images/menu_mango.webp', occasions: ['birthday', 'anniversary'] },
+        { id: 'kesar_pista', name: 'Kesar pista', halfKgPrice: 560, type: 'cake', category: 'classic', eggless: true, desc: 'Saffron-infused sponge with crushed pistachios and cream.', img: 'images/menu_kesar_pista.webp', occasions: ['anniversary', 'office'] },
+        { id: 'vanilla', name: 'Plain vanilla', halfKgPrice: 350, type: 'cake', category: 'classic', eggless: true, desc: 'Soft classic vanilla sponge with light buttercream.', img: 'images/menu_vanilla.webp', occasions: ['birthday', 'kids'] },
+        { id: 'bento', name: 'Bento cake', unitPrice: 299, unitLabel: 'each', type: 'treat', category: 'treats', eggless: true, desc: 'Mini 250 g celebration cake in a neat takeaway box.', img: 'images/menu_bento.webp', occasions: ['birthday', 'anniversary'] },
+        { id: 'brownie', name: 'Brownie', unitPrice: 80, unitLabel: 'each', type: 'treat', category: 'treats', eggless: false, desc: 'Fudgy dark chocolate square with a crackly top.', img: 'images/menu_brownie.webp', occasions: ['office', 'kids'] },
+        { id: 'cupcake', name: 'Cupcake', unitPrice: 60, unitLabel: 'each', type: 'treat', category: 'treats', eggless: false, desc: 'Soft sponge topped with a tall swirl of cream.', img: 'images/menu_cupcake.webp', occasions: ['kids', 'birthday'] },
+        { id: 'cookies', name: 'Butter cookies', unitPrice: 180, unitLabel: '250 g', type: 'treat', category: 'treats', eggless: true, desc: 'Crisp, melt-in-mouth baked butter cookies.', img: 'images/menu_cookies.webp', occasions: ['office'] }
+      ]
+    };
+    /* ======================================================================= */
+
+    (function () {
+      'use strict';
+
+      try {
+        var adminRaw = localStorage.getItem('kc_admin_demo');
+        if (adminRaw) {
+          var adminData = JSON.parse(adminRaw);
+          if (typeof adminData.homeBaker === 'boolean') CONFIG.homeBaker = adminData.homeBaker;
+          if (Array.isArray(adminData.items)) {
+            adminData.items.forEach(function (ai) {
+              var existing = CONFIG.menu.find(function (m) { return m.id === ai.id; });
+              if (existing) {
+                if (existing.type === 'cake') existing.halfKgPrice = ai.price;
+                else existing.unitPrice = ai.price;
+                existing.eggless = ai.eggless;
+                existing.paused = !ai.active;
+              } else if (ai.active) {
+                CONFIG.menu.push({
+                  id: ai.id,
+                  name: ai.name,
+                  halfKgPrice: ai.unit === '0.5 kg' ? ai.price : undefined,
+                  unitPrice: ai.unit !== '0.5 kg' ? ai.price : undefined,
+                  unitLabel: ai.unit !== '0.5 kg' ? ai.unit : undefined,
+                  type: ai.unit === '0.5 kg' ? 'cake' : 'treat',
+                  category: ai.unit === '0.5 kg' ? 'classic' : 'treats',
+                  eggless: ai.eggless,
+                  desc: 'Freshly baked to order.',
+                  img: ai.img ? ai.img : 'images/occasion_anniversary.webp',
+                  occasions: ['birthday']
+                });
+              }
+            });
+            CONFIG.menu = CONFIG.menu.filter(function (m) { return !m.paused; });
+          }
+        }
+      } catch (e) {}
+
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function formatINR(num) {
+        return '₹' + Number(num).toLocaleString('en-IN');
+      }
+
+      // Indian Time (IST = UTC + 5:30)
+      function getISTNow() {
+        var now = new Date();
+        var utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+        return new Date(utcMs + 5.5 * 3600000);
+      }
+
+      function toISODate(d) {
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      function formatReadableDate(iso) {
+        if (!iso) return '';
+        var parts = iso.split('-');
+        var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        return days[d.getDay()] + ', ' + d.getDate() + ' ' + months[d.getMonth()];
+      }
+
+      // 1. Open/Closed status in IST
+      function updateOpenStatus() {
+        var ist = getISTNow();
+        var hr = ist.getHours();
+        var isOpen = hr >= CONFIG.openHourIST && hr < CONFIG.closeHourIST;
+        var dot = document.getElementById('openDot');
+        var txt = document.getElementById('openText');
+        if (isOpen) {
+          dot.classList.remove('is-closed');
+          txt.textContent = 'Open now · Closes 9 PM';
+        } else {
+          dot.classList.add('is-closed');
+          txt.textContent = 'Closed now · Opens 10 AM';
+        }
+      }
+      updateOpenStatus();
+
+      // 2. Mobile Menu with Focus Trap & Escape
+      var menuOpenBtn = document.getElementById('menuOpenBtn');
+      var menuCloseBtn = document.getElementById('menuCloseBtn');
+      var mobileMenu = document.getElementById('mobileMenu');
+
+      function openMobileMenu() {
+        mobileMenu.hidden = false;
+        menuOpenBtn.setAttribute('aria-expanded', 'true');
+        menuCloseBtn.focus();
+      }
+      function closeMobileMenu() {
+        mobileMenu.hidden = true;
+        menuOpenBtn.setAttribute('aria-expanded', 'false');
+        menuOpenBtn.focus();
+      }
+      menuOpenBtn.addEventListener('click', openMobileMenu);
+      menuCloseBtn.addEventListener('click', closeMobileMenu);
+      mobileMenu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          mobileMenu.hidden = true;
+          menuOpenBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!mobileMenu.hidden && e.key === 'Escape') {
+          closeMobileMenu();
+        }
+        if (!mobileMenu.hidden && e.key === 'Tab') {
+          var focusables = mobileMenu.querySelectorAll('button, a');
+          var first = focusables[0];
+          var last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      // Active section highlight in nav
+      var navLinks = document.querySelectorAll('[data-nav]');
+      var sectionIds = ['cakes', 'design', 'how-to-order', 'visit', 'questions', 'order'];
+      if ('IntersectionObserver' in window) {
+        var navObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.id;
+              navLinks.forEach(function (link) {
+                link.classList.toggle('is-active', link.getAttribute('data-nav') === id);
+              });
+            }
+          });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+        sectionIds.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) navObs.observe(el);
+        });
+      }
+
+      // 3. Menu & Occasion Filtering
+      var activeFilter = 'all';
+      var activeOccasion = null;
+      var selectedWeights = {};
+      CONFIG.menu.forEach(function (item) {
+        if (item.type === 'cake') selectedWeights[item.id] = 0.5;
+      });
+
+      var menuListEl = document.getElementById('menuList');
+      var clearOccasionBtn = document.getElementById('clearOccasionBtn');
+
+      function renderMenu() {
+        var items = CONFIG.menu.filter(function (item) {
+          if (activeOccasion && item.occasions.indexOf(activeOccasion) === -1) return false;
+          if (activeFilter === 'eggless') return item.eggless;
+          if (activeFilter === 'chocolate') return item.category === 'chocolate';
+          if (activeFilter === 'fruit') return item.category === 'fruit';
+          if (activeFilter === 'treats') return item.type === 'treat';
+          return true;
+        });
+
+        clearOccasionBtn.hidden = !activeOccasion;
+
+        if (items.length === 0) {
+          menuListEl.innerHTML = '<p style="padding: 18px 0;">No items match that combination. Tap "All" or clear the occasion filter.</p>';
+          return;
+        }
+
+        menuListEl.innerHTML = items.map(function (item) {
+          var isCake = item.type === 'cake';
+          var w = selectedWeights[item.id] || 0.5;
+          var price = isCake ? (w === 1 ? item.halfKgPrice * 2 : item.halfKgPrice) : item.unitPrice;
+          var eggLabel = item.eggless ? 'Eggless' : 'Contains egg';
+
+          var weightHtml = isCake
+            ? '<div class="weight-group" role="group" aria-label="Weight for ' + item.name + '">' +
+                '<button type="button" class="weight-opt' + (w === 0.5 ? ' is-selected' : '') + '" data-w="0.5" data-id="' + item.id + '">0.5 kg</button>' +
+                '<button type="button" class="weight-opt' + (w === 1 ? ' is-selected' : '') + '" data-w="1" data-id="' + item.id + '">1 kg</button>' +
+              '</div>'
+            : '<span class="form-hint" style="margin:0;">' + item.unitLabel + '</span>';
+
+          return '<div class="menu-row">' +
+            '<div class="photo-wrap menu-thumb">' +
+              '<span class="example-tag">Example</span>' +
+              '<img src="' + item.img + '" alt="Example ' + item.name + '" width="480" height="360" loading="lazy">' +
+            '</div>' +
+            '<div class="menu-info">' +
+              '<h3>' + item.name + '</h3>' +
+              '<p class="menu-desc">' + item.desc + '</p>' +
+              '<span class="egg-tag">' + eggLabel + '</span>' +
+            '</div>' +
+            '<div class="menu-controls">' +
+              weightHtml +
+              '<span class="menu-price">' + formatINR(price) + '</span>' +
+              '<button type="button" class="btn btn-primary btn-sm add-menu-btn" data-id="' + item.id + '">Add</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      document.querySelectorAll('.filter-bar .chip-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-bar .chip-btn').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          renderMenu();
+        });
+      });
+
+      document.querySelectorAll('.occasion-tile').forEach(function (tile) {
+        tile.addEventListener('click', function () {
+          var occ = tile.getAttribute('data-occasion');
+          activeOccasion = (activeOccasion === occ) ? null : occ;
+          document.querySelectorAll('.occasion-tile').forEach(function (t) {
+            t.classList.toggle('is-selected', t.getAttribute('data-occasion') === activeOccasion);
+          });
+          renderMenu();
+          document.getElementById('cakes').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+        });
+      });
+
+      clearOccasionBtn.addEventListener('click', function () {
+        activeOccasion = null;
+        document.querySelectorAll('.occasion-tile').forEach(function (t) { t.classList.remove('is-selected'); });
+        renderMenu();
+      });
+
+      menuListEl.addEventListener('click', function (e) {
+        var wBtn = e.target.closest('.weight-opt');
+        if (wBtn) {
+          var id = wBtn.getAttribute('data-id');
+          selectedWeights[id] = Number(wBtn.getAttribute('data-w'));
+          renderMenu();
+          return;
+        }
+        var addBtn = e.target.closest('.add-menu-btn');
+        if (addBtn) {
+          var itemId = addBtn.getAttribute('data-id');
+          var item = CONFIG.menu.find(function (m) { return m.id === itemId; });
+          if (!item) return;
+          var isCake = item.type === 'cake';
+          var w = isCake ? (selectedWeights[item.id] || 0.5) : null;
+          var price = isCake ? (w === 1 ? item.halfKgPrice * 2 : item.halfKgPrice) : item.unitPrice;
+          var label = isCake ? (item.name + ' (' + w + ' kg, ' + (item.eggless ? 'eggless' : 'contains egg') + ')') : item.name;
+          addToBasket({
+            kind: 'menu',
+            key: item.id + (w ? '_' + w : ''),
+            title: label,
+            unitPrice: price,
+            qty: 1,
+            twoTier: false
+          });
+          addBtn.textContent = 'Added';
+          setTimeout(function () { addBtn.textContent = 'Add'; }, 900);
+        }
+      });
+
+      renderMenu();
+
+      // 4. Cake Designer State & 2D SVG Fallback + Lazy 3D Loader
+      var SHAPES = [
+        { id: 'round', label: 'Round' },
+        { id: 'square', label: 'Square' },
+        { id: 'heart', label: 'Heart' }
+      ];
+      var SIZES = [
+        { id: '0.5', label: '0.5 kg (4 to 5 people)', kg: 0.5, twoTier: false },
+        { id: '1', label: '1 kg (8 to 10 people)', kg: 1, twoTier: false },
+        { id: '1.5', label: '1.5 kg (12 to 15 people)', kg: 1.5, twoTier: false },
+        { id: '2', label: '2 kg (16 to 20 people)', kg: 2, twoTier: false },
+        { id: '3', label: 'Two-tier 3 kg (24 to 30 people)', kg: 3, twoTier: true }
+      ];
+      var CREAMS = [
+        { id: 'white', label: 'Snow White', hex: '#FFFAF2' },
+        { id: 'rose', label: 'Rose Pink', hex: '#F4B6C2' },
+        { id: 'saffron', label: 'Saffron Cream', hex: '#F7CC66' },
+        { id: 'pistachio', label: 'Pistachio Green', hex: '#CDE2B0' },
+        { id: 'chocolate', label: 'Chocolate Brown', hex: '#6B3E2E' },
+        { id: 'sky', label: 'Sky Blue', hex: '#B7DCF2' }
+      ];
+      var FINISHES = [
+        { id: 'smooth', label: 'Smooth', extra: 0 },
+        { id: 'drip', label: 'Drip (+₹100)', extra: CONFIG.priceRules.dripOrRosettes },
+        { id: 'rosettes', label: 'Rosettes (+₹100)', extra: CONFIG.priceRules.dripOrRosettes }
+      ];
+      var TOPS = [
+        { id: 'plain', label: 'Plain', extra: 0 },
+        { id: 'fruit', label: 'Fresh fruit (+₹120)', extra: CONFIG.priceRules.fruitOrShardsTop },
+        { id: 'shards', label: 'Chocolate shards (+₹120)', extra: CONFIG.priceRules.fruitOrShardsTop },
+        { id: 'candles', label: 'Candles', extra: 0 }
+      ];
+      var SPONGE_HEX = {
+        chocolate_truffle: '#3D1E14',
+        pineapple: '#F7E08A',
+        butterscotch: '#D99B4E',
+        red_velvet: '#9C1C26',
+        black_forest: '#361B14',
+        mango: '#F7B733',
+        kesar_pista: '#F2CA6B',
+        vanilla: '#F5E8C8'
+      };
+
+      var designState = {
+        shape: 'round',
+        size: '1',
+        flavour: 'chocolate_truffle',
+        eggless: true,
+        cream: 'rose',
+        finish: 'drip',
+        top: 'fruit',
+        message: '',
+        showSlice: false
+      };
+      var editingBasketIndex = null;
+      var currentStep = 1;
+      var use3D = true;
+      var viewer3D = null;
+      var threeLoading = false;
+      var threeFailed = false;
+
+      // Respect Save-Data / reduced data mode
+      if (navigator.connection && navigator.connection.saveData) {
+        use3D = false;
+      }
+
+      function getDesignBreakdown() {
+        var flavourItem = CONFIG.menu.find(function (m) { return m.id === designState.flavour; }) || CONFIG.menu[0];
+        var sizeObj = SIZES.find(function (s) { return s.id === designState.size; }) || SIZES[1];
+        var basePrice = Math.round(flavourItem.halfKgPrice * (sizeObj.kg / 0.5));
+        var rows = [
+          { label: flavourItem.name + ' (' + sizeObj.kg + ' kg)', amount: basePrice }
+        ];
+        var total = basePrice;
+
+        if (designState.eggless) {
+          var eggFee = Math.round(CONFIG.priceRules.egglessPerKg * sizeObj.kg);
+          rows.push({ label: 'Eggless (+₹' + CONFIG.priceRules.egglessPerKg + '/kg)', amount: eggFee });
+          total += eggFee;
+        }
+        if (designState.finish === 'drip' || designState.finish === 'rosettes') {
+          rows.push({ label: designState.finish === 'drip' ? 'Chocolate drip' : 'Piped rosettes', amount: CONFIG.priceRules.dripOrRosettes });
+          total += CONFIG.priceRules.dripOrRosettes;
+        }
+        if (designState.top === 'fruit' || designState.top === 'shards') {
+          rows.push({ label: designState.top === 'fruit' ? 'Fresh fruit top' : 'Chocolate shards', amount: CONFIG.priceRules.fruitOrShardsTop });
+          total += CONFIG.priceRules.fruitOrShardsTop;
+        }
+        if (sizeObj.twoTier) {
+          rows.push({ label: 'Two-tier structure', amount: CONFIG.priceRules.twoTier });
+          total += CONFIG.priceRules.twoTier;
+        }
+        return { rows: rows, total: total, flavourName: flavourItem.name, twoTier: sizeObj.twoTier, kg: sizeObj.kg };
+      }
+
+      function getDesignSummaryText() {
+        var flavourItem = CONFIG.menu.find(function (m) { return m.id === designState.flavour; }) || CONFIG.menu[0];
+        var creamObj = CREAMS.find(function (c) { return c.id === designState.cream; }) || CREAMS[0];
+        var sizeLabel = designState.size === '3' ? 'two-tier 3 kg' : designState.size + ' kg';
+        var eggText = designState.eggless ? 'eggless' : 'with egg';
+        var topText = designState.top === 'plain' ? 'plain top' : (designState.top === 'fruit' ? 'fruit on top' : (designState.top === 'shards' ? 'chocolate shards' : 'candles'));
+        var msgPart = designState.message.trim() ? '. Message: "' + designState.message.trim() + '"' : '';
+        return designState.shape.charAt(0).toUpperCase() + designState.shape.slice(1) + ' ' +
+          sizeLabel + ' ' + flavourItem.name.toLowerCase() + ' cake, ' + eggText + ', ' +
+          creamObj.label.toLowerCase().replace(/ cream$/, '') + ' cream, ' + designState.finish + ', ' + topText + msgPart;
+      }
+
+      function render2DSVG() {
+        var viewport = document.getElementById('cakeViewport');
+        var creamObj = CREAMS.find(function (c) { return c.id === designState.cream; }) || CREAMS[0];
+        var spongeHex = SPONGE_HEX[designState.flavour] || '#3D1E14';
+        var isTwoTier = designState.size === '3';
+        var msg = designState.message.trim().replace(/[<>&"]/g, '');
+
+        var svg = '<svg viewBox="0 0 320 240" role="img" aria-label="Flat illustration of your custom cake">';
+        // Stand
+        svg += '<ellipse cx="160" cy="212" rx="95" ry="12" fill="#E6DED9" stroke="#3B1F1A" stroke-width="2"/>';
+        svg += '<rect x="148" y="190" width="24" height="20" fill="#FFFFFF" stroke="#3B1F1A" stroke-width="2"/>';
+
+        // Bottom tier
+        var rx = designState.shape === 'square' ? '4' : '16';
+        svg += '<rect x="75" y="125" width="170" height="65" rx="' + rx + '" fill="' + creamObj.hex + '" stroke="#3B1F1A" stroke-width="2.5"/>';
+        if (designState.shape === 'heart') {
+          svg += '<path d="M160 144 C153 135 138 138 138 148 C138 158 160 170 160 170 C160 170 182 158 182 148 C182 138 167 135 160 144 Z" fill="none" stroke="#3B1F1A" stroke-width="1.8" opacity="0.45"/>';
+        }
+
+        // Top tier if 2-tier
+        var topY = 125;
+        if (isTwoTier) {
+          svg += '<rect x="105" y="72" width="110" height="53" rx="' + rx + '" fill="' + creamObj.hex + '" stroke="#3B1F1A" stroke-width="2.5"/>';
+          topY = 72;
+        }
+
+        // Lifted slice showing inside colour
+        if (designState.showSlice) {
+          svg += '<polygon points="215,' + (topY + 28) + ' 268,' + (topY + 12) + ' 268,' + (topY + 52) + ' 215,' + (topY + 62) + '" fill="' + spongeHex + '" stroke="#3B1F1A" stroke-width="2"/>';
+        }
+
+        // Finish
+        if (designState.finish === 'drip') {
+          var xStart = isTwoTier ? 105 : 75;
+          var xEnd = isTwoTier ? 215 : 245;
+          svg += '<path d="M' + xStart + ',' + topY + ' L' + xEnd + ',' + topY + ' L' + xEnd + ',' + (topY + 16) + ' Q' + (xEnd - 15) + ',' + (topY + 28) + ' ' + (xEnd - 30) + ',' + (topY + 14) + ' Q' + (xEnd - 50) + ',' + (topY + 30) + ' ' + (xEnd - 70) + ',' + (topY + 14) + ' Q' + (xStart + 20) + ',' + (topY + 28) + ' ' + xStart + ',' + (topY + 16) + ' Z" fill="#3B1F1A"/>';
+        } else if (designState.finish === 'rosettes') {
+          for (var rxPos = (isTwoTier ? 115 : 88); rxPos <= (isTwoTier ? 205 : 232); rxPos += 24) {
+            svg += '<circle cx="' + rxPos + '" cy="' + topY + '" r="7" fill="' + creamObj.hex + '" stroke="#3B1F1A" stroke-width="2"/>';
+          }
+        }
+
+        // Toppings
+        if (designState.top === 'fruit') {
+          svg += '<circle cx="140" cy="' + (topY - 6) + '" r="8" fill="#D62839" stroke="#3B1F1A" stroke-width="1.5"/>';
+          svg += '<circle cx="160" cy="' + (topY - 9) + '" r="8" fill="#F5A300" stroke="#3B1F1A" stroke-width="1.5"/>';
+          svg += '<circle cx="180" cy="' + (topY - 6) + '" r="8" fill="#D62839" stroke="#3B1F1A" stroke-width="1.5"/>';
+        } else if (designState.top === 'shards') {
+          svg += '<polygon points="135,' + topY + ' 145,' + (topY - 24) + ' 155,' + topY + '" fill="#3B1F1A"/>';
+          svg += '<polygon points="158,' + topY + ' 168,' + (topY - 28) + ' 178,' + topY + '" fill="#3B1F1A"/>';
+        } else if (designState.top === 'candles') {
+          [135, 160, 185].forEach(function (cx) {
+            svg += '<rect x="' + (cx - 3) + '" y="' + (topY - 24) + '" width="6" height="24" fill="#F5A300" stroke="#3B1F1A" stroke-width="1.5"/>';
+            svg += '<circle cx="' + cx + '" cy="' + (topY - 29) + '" r="4" fill="#FFB703"/>';
+          });
+        }
+
+        if (msg) {
+          svg += '<rect x="100" y="' + (topY + 22) + '" width="120" height="26" rx="4" fill="#FFFFFF" fill-opacity="0.9" stroke="#3B1F1A" stroke-width="1"/>';
+          svg += '<text x="160" y="' + (topY + 39) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#3B1F1A">' + msg + '</text>';
+        }
+        svg += '</svg>';
+        viewport.innerHTML = svg;
+      }
+
+      function load3DIfNeeded() {
+        if (!use3D || threeLoading || threeFailed || viewer3D) return;
+        threeLoading = true;
+
+        function loadScript(src, ok, err) {
+          var s = document.createElement('script');
+          s.src = src;
+          s.async = true;
+          s.onload = ok;
+          s.onerror = err;
+          document.body.appendChild(s);
+        }
+
+        loadScript('three.min.js', function () {
+          loadScript('cake3d.js', function () {
+            threeLoading = false;
+            if (use3D && window.KesarCake3D) {
+              try {
+                viewer3D = new window.KesarCake3D(document.getElementById('cakeViewport'), { reducedMotion: reducedMotion });
+                viewer3D.update(designState, false);
+              } catch (e) {
+                threeFailed = true;
+                use3D = false;
+                render2DSVG();
+              }
+            }
+          }, function () {
+            threeLoading = false;
+            threeFailed = true;
+            use3D = false;
+            render2DSVG();
+          });
+        }, function () {
+          threeLoading = false;
+          threeFailed = true;
+          use3D = false;
+          render2DSVG();
+        });
+      }
+
+      function updateCakePreview(animateChange) {
+        document.getElementById('designSummary').textContent = getDesignSummaryText();
+
+        var bd = getDesignBreakdown();
+        document.getElementById('priceBreakdown').innerHTML = bd.rows.map(function (r) {
+          return '<li><span>' + r.label + '</span><span>' + formatINR(r.amount) + '</span></li>';
+        }).join('');
+        var totEl = document.getElementById('designerTotal');
+        totEl.innerHTML = '<span class="price-slide">' + formatINR(bd.total) + '</span>';
+
+        if (use3D && viewer3D) {
+          viewer3D.update(designState, animateChange);
+        } else {
+          render2DSVG();
+        }
+      }
+
+      // Lazy load 3D only when #design reaches viewport
+      var designSec = document.getElementById('design');
+      if ('IntersectionObserver' in window) {
+        var dObs = new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting) {
+            load3DIfNeeded();
+            dObs.disconnect();
+          }
+        }, { rootMargin: '200px 0px' });
+        dObs.observe(designSec);
+      }
+
+      document.getElementById('toggle3DBtn').addEventListener('click', function () {
+        if (threeFailed) return;
+        use3D = !use3D;
+        this.textContent = use3D ? 'Turn off 3D' : 'Turn on 3D';
+        if (!use3D && viewer3D) {
+          viewer3D.dispose();
+          viewer3D = null;
+          render2DSVG();
+        } else if (use3D) {
+          load3DIfNeeded();
+          if (viewer3D) viewer3D.update(designState, false);
+        }
+      });
+
+      // Render designer option buttons
+      function renderChoiceGroup(containerId, list, currentVal, onPick, withSwatch) {
+        var el = document.getElementById(containerId);
+        el.innerHTML = list.map(function (opt) {
+          var sel = opt.id === currentVal;
+          var sw = withSwatch ? '<span class="swatch" style="background:' + opt.hex + '"></span>' : '';
+          return '<button type="button" class="choice-btn' + (sel ? ' is-selected' : '') + '" data-val="' + opt.id + '" aria-pressed="' + sel + '">' + sw + '<span>' + opt.label + '</span></button>';
+        }).join('');
+        el.onclick = function (e) {
+          var b = e.target.closest('.choice-btn');
+          if (!b) return;
+          onPick(b.getAttribute('data-val'));
+        };
+      }
+
+      function renderAllDesignerControls() {
+        renderChoiceGroup('shapeChoices', SHAPES, designState.shape, function (v) {
+          designState.shape = v;
+          renderAllDesignerControls();
+          updateCakePreview(true);
+        });
+        renderChoiceGroup('sizeChoices', SIZES, designState.size, function (v) {
+          designState.size = v;
+          renderAllDesignerControls();
+          updateCakePreview(true);
+        });
+        var cakeFlavours = CONFIG.menu.filter(function (m) { return m.type === 'cake'; }).map(function (m) {
+          return { id: m.id, label: m.name };
+        });
+        renderChoiceGroup('flavourChoices', cakeFlavours, designState.flavour, function (v) {
+          designState.flavour = v;
+          designState.showSlice = true;
+          renderAllDesignerControls();
+          updateCakePreview(true);
+        });
+        renderChoiceGroup('eggChoices', [
+          { id: 'eggless', label: 'Eggless (+₹' + CONFIG.priceRules.egglessPerKg + '/kg)' },
+          { id: 'egg', label: 'With egg' }
+        ], designState.eggless ? 'eggless' : 'egg', function (v) {
+          designState.eggless = (v === 'eggless');
+          renderAllDesignerControls();
+          updateCakePreview(false);
+        });
+        renderChoiceGroup('creamChoices', CREAMS, designState.cream, function (v) {
+          designState.cream = v;
+          renderAllDesignerControls();
+          updateCakePreview(true);
+        }, true);
+        renderChoiceGroup('finishChoices', FINISHES, designState.finish, function (v) {
+          designState.finish = v;
+          renderAllDesignerControls();
+          updateCakePreview(true);
+        });
+        renderChoiceGroup('topChoices', TOPS, designState.top, function (v) {
+          designState.top = v;
+          renderAllDesignerControls();
+          updateCakePreview(true);
+        });
+      }
+
+      document.getElementById('cakeMsgInput').addEventListener('input', function (e) {
+        designState.message = e.target.value.slice(0, 25);
+        updateCakePreview(false);
+      });
+
+      function setStep(step) {
+        currentStep = step;
+        designState.showSlice = (step === 2);
+        document.querySelectorAll('.step-tab').forEach(function (t) {
+          var s = Number(t.getAttribute('data-step'));
+          t.classList.toggle('is-active', s === step);
+          t.setAttribute('aria-selected', s === step ? 'true' : 'false');
+        });
+        document.querySelectorAll('.step-pane').forEach(function (p) {
+          p.hidden = Number(p.getAttribute('data-pane')) !== step;
+        });
+        document.getElementById('prevStepBtn').disabled = (step === 1);
+        document.getElementById('nextStepBtn').disabled = (step === 6);
+        updateCakePreview(false);
+      }
+
+      document.querySelectorAll('.step-tab').forEach(function (t) {
+        t.addEventListener('click', function () { setStep(Number(t.getAttribute('data-step'))); });
+      });
+      document.getElementById('prevStepBtn').addEventListener('click', function () {
+        if (currentStep > 1) setStep(currentStep - 1);
+      });
+      document.getElementById('nextStepBtn').addEventListener('click', function () {
+        if (currentStep < 6) setStep(currentStep + 1);
+      });
+
+      renderAllDesignerControls();
+      render2DSVG();
+      updateCakePreview(false);
+
+      // 5. Basket & Order Form
+      var basket = [];
+
+      function addToBasket(entry) {
+        if (entry.kind === 'menu') {
+          var existing = basket.find(function (b) { return b.kind === 'menu' && b.key === entry.key; });
+          if (existing) existing.qty += 1;
+          else basket.push(entry);
+        } else {
+          if (editingBasketIndex !== null && basket[editingBasketIndex]) {
+            basket[editingBasketIndex] = entry;
+            editingBasketIndex = null;
+            document.getElementById('addCustomCakeBtn').textContent = 'Add cake to order';
+          } else {
+            basket.push(entry);
+          }
+        }
+        renderBasket();
+      }
+
+      document.getElementById('addCustomCakeBtn').addEventListener('click', function () {
+        var bd = getDesignBreakdown();
+        var summary = getDesignSummaryText();
+        addToBasket({
+          kind: 'custom',
+          title: 'My design: ' + summary.charAt(0).toLowerCase() + summary.slice(1),
+          unitPrice: bd.total,
+          qty: 1,
+          twoTier: bd.twoTier,
+          snapshot: JSON.parse(JSON.stringify(designState))
+        });
+        var btn = this;
+        btn.textContent = 'Added to order';
+        setTimeout(function () { btn.textContent = 'Add cake to order'; }, 1000);
+      });
+
+      function getMinNoticeDays() {
+        var hasTwoTier = basket.some(function (b) { return b.twoTier; });
+        return hasTwoTier ? CONFIG.noticeDaysTwoTier : CONFIG.noticeDaysNormal;
+      }
+
+      function updateDateConstraint() {
+        var minDays = getMinNoticeDays();
+        var ist = getISTNow();
+        ist.setDate(ist.getDate() + minDays);
+        var minIso = toISODate(ist);
+        var dateInput = document.getElementById('custDate');
+        dateInput.min = minIso;
+        if (!dateInput.value || dateInput.value < minIso) {
+          dateInput.value = minIso;
+        }
+        var hint = document.getElementById('dateNoticeHint');
+        hint.textContent = minDays === 3
+          ? 'Two-tier cakes need 3 days notice so we can bake and set both tiers safely.'
+          : 'Normal cakes need 24 hours notice (earliest date: ' + formatReadableDate(minIso) + ').';
+      }
+
+      function renderBasket() {
+        var listEl = document.getElementById('basketList');
+        var emptyEl = document.getElementById('basketEmpty');
+        var totalRow = document.getElementById('basketTotalRow');
+        var totalVal = document.getElementById('basketTotalVal');
+        var headerBtn = document.getElementById('headerOrderBtn');
+        var phoneBar = document.getElementById('phoneBasketBar');
+        var phoneSummary = document.getElementById('phoneBasketSummary');
+
+        var totalCount = basket.reduce(function (acc, b) { return acc + b.qty; }, 0);
+        var totalAmt = basket.reduce(function (acc, b) { return acc + b.unitPrice * b.qty; }, 0);
+
+        headerBtn.textContent = totalCount > 0 ? 'Order now (' + totalCount + ')' : 'Order now';
+
+        if (totalCount > 0) {
+          phoneSummary.textContent = totalCount + (totalCount === 1 ? ' item, ' : ' items, ') + formatINR(totalAmt);
+          phoneBar.classList.add('is-visible');
+          document.body.classList.add('has-bottom-bar');
+        } else {
+          phoneBar.classList.remove('is-visible');
+          document.body.classList.remove('has-bottom-bar');
+        }
+
+        if (basket.length === 0) {
+          emptyEl.hidden = false;
+          totalRow.hidden = true;
+          listEl.innerHTML = '';
+          updateDateConstraint();
+          return;
+        }
+
+        emptyEl.hidden = true;
+        totalRow.hidden = false;
+        totalVal.textContent = formatINR(totalAmt);
+
+        listEl.innerHTML = basket.map(function (item, idx) {
+          var editBtn = item.kind === 'custom'
+            ? '<button type="button" class="btn-link" data-action="edit" data-idx="' + idx + '">Edit</button>'
+            : '';
+          return '<div class="basket-item">' +
+            '<div class="basket-item-info">' +
+              '<span class="basket-item-title">' + item.title + '</span>' +
+              '<span class="basket-item-sub">' + formatINR(item.unitPrice * item.qty) + '</span>' +
+            '</div>' +
+            '<div class="basket-item-actions">' +
+              '<div class="qty-box">' +
+                '<button type="button" class="qty-btn" aria-label="Decrease quantity" data-action="dec" data-idx="' + idx + '">-</button>' +
+                '<span class="qty-val">' + item.qty + '</span>' +
+                '<button type="button" class="qty-btn" aria-label="Increase quantity" data-action="inc" data-idx="' + idx + '">+</button>' +
+              '</div>' +
+              editBtn +
+              '<button type="button" class="btn-link" data-action="rem" data-idx="' + idx + '">Remove</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        updateDateConstraint();
+      }
+
+      document.getElementById('basketList').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        var idx = Number(btn.getAttribute('data-idx'));
+        var act = btn.getAttribute('data-action');
+        if (act === 'inc') basket[idx].qty += 1;
+        else if (act === 'dec') {
+          basket[idx].qty -= 1;
+          if (basket[idx].qty <= 0) basket.splice(idx, 1);
+        } else if (act === 'rem') {
+          basket.splice(idx, 1);
+        } else if (act === 'edit' && basket[idx].snapshot) {
+          designState = JSON.parse(JSON.stringify(basket[idx].snapshot));
+          editingBasketIndex = idx;
+          document.getElementById('cakeMsgInput').value = designState.message || '';
+          document.getElementById('addCustomCakeBtn').textContent = 'Update cake in order';
+          renderAllDesignerControls();
+          updateCakePreview(false);
+          document.getElementById('design').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+        }
+        renderBasket();
+      });
+
+      renderBasket();
+
+      // Fulfilment toggle
+      var addressField = document.getElementById('addressField');
+      var deliveryFeeHint = document.getElementById('deliveryFeeHint');
+      document.querySelectorAll('input[name="fulfilment"]').forEach(function (r) {
+        r.addEventListener('change', function () {
+          var isDel = r.value === 'Delivery' && r.checked;
+          addressField.hidden = !isDel;
+          deliveryFeeHint.hidden = !isDel;
+        });
+      });
+
+      // Form validation & WhatsApp submission
+      document.getElementById('orderForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var errName = document.getElementById('errName');
+        var errDate = document.getElementById('errDate');
+        var errAddress = document.getElementById('errAddress');
+        var errBasket = document.getElementById('errBasket');
+        [errName, errDate, errAddress, errBasket].forEach(function (el) { el.hidden = true; el.textContent = ''; });
+
+        var ok = true;
+        if (basket.length === 0) {
+          errBasket.textContent = 'Please add at least one cake or treat to your basket first.';
+          errBasket.hidden = false;
+          ok = false;
+        }
+
+        var nameVal = document.getElementById('custName').value.trim();
+        if (!nameVal) {
+          errName.textContent = 'Please enter your name so we know who the order is for.';
+          errName.hidden = false;
+          ok = false;
+        }
+
+        var dateVal = document.getElementById('custDate').value;
+        var minDays = getMinNoticeDays();
+        var minIst = getISTNow();
+        minIst.setDate(minIst.getDate() + minDays);
+        var minIso = toISODate(minIst);
+        if (!dateVal || dateVal < minIso) {
+          errDate.textContent = minDays === 3
+            ? 'Two-tier cakes need 3 days notice. Please choose ' + formatReadableDate(minIso) + ' or later.'
+            : 'Normal cakes need 24 hours notice. Please choose ' + formatReadableDate(minIso) + ' or later.';
+          errDate.hidden = false;
+          ok = false;
+        }
+
+        var fulfilment = document.querySelector('input[name="fulfilment"]:checked').value;
+        var addrVal = document.getElementById('custAddress').value.trim();
+        if (fulfilment === 'Delivery' && !addrVal) {
+          errAddress.textContent = 'Please enter your delivery address.';
+          errAddress.hidden = false;
+          ok = false;
+        }
+
+        if (!ok) return;
+
+        var totalAmt = basket.reduce(function (acc, b) { return acc + b.unitPrice * b.qty; }, 0);
+        var lines = [
+          '[Test order from the sample bakery website]',
+          'Hi ' + CONFIG.name + '! I want to order:'
+        ];
+        basket.forEach(function (item, idx) {
+          var lineTitle = item.qty > 1 ? (item.title + ' x ' + item.qty) : item.title;
+          lines.push((idx + 1) + '. ' + lineTitle);
+          lines.push('   ' + formatINR(item.unitPrice * item.qty));
+        });
+        lines.push('Estimated total: ' + formatINR(totalAmt));
+        lines.push('Date: ' + formatReadableDate(dateVal) + ', ' + document.getElementById('custTime').value);
+        lines.push(fulfilment === 'Delivery' ? ('Delivery: ' + addrVal) : 'Pick-up');
+        var noteVal = document.getElementById('custNote').value.trim();
+        if (noteVal) lines.push('Note: ' + noteVal);
+        lines.push('Name: ' + nameVal);
+        lines.push('Please confirm the price and time.');
+
+        try {
+          var hist = JSON.parse(localStorage.getItem('kc_order_history') || '[]');
+          hist.unshift({
+            id: 'KC-' + String(Math.floor(105 + Math.random() * 890)),
+            dateLabel: formatReadableDate(dateVal) + ' · ' + document.getElementById('custTime').value,
+            fulfilment: fulfilment === 'Delivery' ? ('Delivery: ' + addrVal) : 'Pick-up',
+            status: 'waiting',
+            statusLabel: 'Waiting for confirmation',
+            total: totalAmt,
+            items: basket.map(function (item) {
+              var t = item.qty > 1 ? (item.title + ' x ' + item.qty) : item.title;
+              return t + ' — ' + formatINR(item.unitPrice * item.qty);
+            })
+          });
+          localStorage.setItem('kc_order_history', JSON.stringify(hist.slice(0, 15)));
+        } catch (err) {}
+
+        var waUrl = 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent(lines.join('\n'));
+        openWhatsApp(waUrl);
+      });
+
+      // 6. Visit Us (respects CONFIG.homeBaker)
+      function renderVisit() {
+        var container = document.getElementById('visitContent');
+        if (CONFIG.homeBaker) {
+          container.innerHTML = '<div>' +
+            '<div class="visit-rows">' +
+              '<div class="visit-row"><strong>Timings</strong><span>' + CONFIG.timingsText + '</span></div>' +
+              '<div class="visit-row"><strong>Pick-up</strong><span>Pick-up address shared after we confirm</span></div>' +
+              '<div class="visit-row"><strong>Phone</strong><a href="tel:+' + CONFIG.whatsappNumber + '">' + CONFIG.phoneDisplay + '</a></div>' +
+            '</div>' +
+            '<a href="tel:+' + CONFIG.whatsappNumber + '" class="btn btn-secondary">Call</a>' +
+          '</div>';
+        } else {
+          container.innerHTML = '<div>' +
+            '<div class="visit-rows">' +
+              '<div class="visit-row"><strong>Timings</strong><span>' + CONFIG.timingsText + '</span></div>' +
+              '<div class="visit-row"><strong>Address</strong><span>' + CONFIG.address + '</span></div>' +
+              '<div class="visit-row"><strong>Phone</strong><a href="tel:+' + CONFIG.whatsappNumber + '">' + CONFIG.phoneDisplay + '</a></div>' +
+            '</div>' +
+            '<div class="hero-actions">' +
+              '<a href="tel:+' + CONFIG.whatsappNumber + '" class="btn btn-secondary">Call</a>' +
+              '<a href="https://maps.google.com/?q=' + encodeURIComponent(CONFIG.address) + '" target="_blank" rel="noopener" class="btn btn-secondary">Get directions</a>' +
+            '</div>' +
+          '</div>' +
+          '<div class="map-box">' +
+            '<span class="example-tag">Example</span>' +
+            '<svg viewBox="0 0 420 230" role="img" aria-label="Example street map showing shop location">' +
+              '<rect width="420" height="230" fill="#F4EFEA"/>' +
+              '<path d="M0,115 L420,115" stroke="#FFFFFF" stroke-width="18"/>' +
+              '<path d="M190,0 L190,230" stroke="#FFFFFF" stroke-width="14"/>' +
+              '<path d="M0,115 L420,115" stroke="#D5C8BF" stroke-width="1.5" stroke-dasharray="6 4"/>' +
+              '<rect x="210" y="132" width="120" height="44" rx="6" fill="#E4EFD3" stroke="#3B1F1A" stroke-width="1.5"/>' +
+              '<circle cx="190" cy="115" r="10" fill="#F5A300" stroke="#3B1F1A" stroke-width="2.5"/>' +
+              '<text x="208" y="102" font-size="13" font-weight="700" fill="#3B1F1A">' + CONFIG.name + '</text>' +
+              '<text x="16" y="108" font-size="11" fill="#5E3A33">Your road</text>' +
+            '</svg>' +
+          '</div>';
+        }
+      }
+      renderVisit();
+
+      // 7. Questions Accordion
+      var FAQS = [
+        { q: 'How early should I order?', a: 'Please order at least 24 hours ahead for normal cakes, and 3 days ahead for two-tier cakes.' },
+        { q: 'Is it eggless?', a: 'Yes, most menu cakes are eggless and any custom cake can be made eggless. Allergens: milk, wheat, nuts, and egg (when ordered with egg).' },
+        { q: 'How many people does 1 kg serve?', a: 'A 1 kg cake serves 8 to 10 people. A 0.5 kg cake serves 4 to 5 people.' },
+        { q: 'Can you copy a photo?', a: 'We can match colours and overall style, though every cake is handmade so it may look a little different. We do not make cartoon or film characters.' },
+        { q: 'Can I cancel?', a: 'Yes, message us on WhatsApp as early as possible before we confirm and start baking.' },
+        { q: 'How should I store it?', a: 'Keep the cake chilled in the fridge and bring it out 20 minutes before cutting for the best texture.' }
+      ];
+      var faqList = document.getElementById('faqList');
+      faqList.innerHTML = FAQS.map(function (f, i) {
+        return '<div class="faq-item">' +
+          '<button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p-' + i + '">' +
+            '<span>' + f.q + '</span>' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
+          '</button>' +
+          '<div id="faq-p-' + i + '" class="faq-panel" hidden><p>' + f.a + '</p></div>' +
+        '</div>';
+      }).join('');
+
+      faqList.addEventListener('click', function (e) {
+        var btn = e.target.closest('.faq-trigger');
+        if (!btn) return;
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        document.getElementById(btn.getAttribute('aria-controls')).hidden = expanded;
+      });
+    })();
+  </script>
+
+
+  
+
+
+</body></html>
