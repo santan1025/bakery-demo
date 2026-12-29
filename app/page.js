@@ -48,7 +48,7 @@ export default function Home() {
 
       <section className="sec">
         <div className="wrap">
-          <div className="sec-head"><h2>Most ordered this month</h2><Link href="/menu/">See the full menu</Link></div>
+          <div className="sec-head"><h2>Popular cakes</h2><Link href="/menu/">See the full menu</Link></div>
           <div className="grid three">{featured.map((i) => <MenuCard key={i.id} item={i} />)}</div>
         </div>
       </section>
@@ -106,17 +106,18 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec reviews">
+      {(site.reviews.length > 0 || site.reviewsEmpty) && <section className="sec reviews">
         <div className="wrap">
           <h2>What customers say</h2>
           {site.reviewsLabel && <p className="note">{site.reviewsLabel}</p>}
+          {!site.reviews.length && site.reviewsEmpty && <p className="rev-empty">{site.reviewsEmpty}</p>}
           <div className="rev-grid">
             {site.reviews.map((r, i) => (
               <blockquote key={i}><span className="stars" aria-label="5 stars">★★★★★</span><p>{r.text}</p><footer>{r.name}{r.area && `, ${r.area}`}</footer></blockquote>
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
       <section className="sec">
         <div className="wrap faq-grid">

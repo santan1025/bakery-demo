@@ -5,7 +5,7 @@ export default function MenuPage() {
     <section className="sec page">
       <div className="wrap">
         <h1>Menu & prices</h1>
-        <p className="lead">Pick a size, tap Add, then send the whole order to us on WhatsApp.</p>
+        <p className="lead">Pick a size, tap Add, choose your day, then send the whole order to us on WhatsApp.</p>
         <MenuBrowser />
       </div>
     </section>

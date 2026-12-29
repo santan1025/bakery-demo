@@ -6,7 +6,7 @@ Everything about the shop lives in **one file: `site.config.js`**. You should no
 ## What the site includes
 - **Home**: hero, open/closed badge (live, in Indian time), highlights, bestsellers, about, photo strip, reviews, FAQ, map and hours
 - **Menu & prices**: categories, search, eggless filter, size buttons with prices, "Add" to order
-- **Order on WhatsApp**: the order drawer builds a ready-to-send WhatsApp message with items, sizes, quantities, total and a note
+- **Order on WhatsApp**: the order drawer builds a ready-to-send WhatsApp message with items, sizes, quantities, total, pickup or delivery, date, time, address and a note
 - **Gallery**: filter by tag, tap to open full screen, arrow keys and swipe buttons
 - **Contact & custom orders**: form with checks that sends on WhatsApp (or by email if you add a free Web3Forms key), Google map, directions and call buttons
 - A floating WhatsApp button on every page, SEO tags and Google "Bakery" business data, a friendly 404 page
@@ -37,6 +37,7 @@ Everything about the shop lives in **one file: `site.config.js`**. You should no
    - `menuCategories` and `menu` → for each item add `photo: '/photos/truffle.jpg'`. Items without a photo show a drawn cake.
    - `gallery` → `{ caption, tag, photo }` for each photo
    - `reviews` → real reviews only; set `reviewsLabel: ''` (or e.g. 'From Google reviews')
+   - `order` → same-day cut-off, days needed for custom cakes, time slots and the delivery note
    - `faq` and `seo`
 4. **Check it on your computer**: `npm install` (first time only), then `npm run dev` and open http://localhost:3000 on desktop, and on your phone using your computer's IP. Tap through every page, add two items and press "Send order on WhatsApp" to check the number.
 5. **Build**: `npm run build`. This creates the finished site in the `out/` folder.

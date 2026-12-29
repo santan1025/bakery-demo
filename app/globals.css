@@ -23,7 +23,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn:active{transform:none;box-shadow:none}
 .btn.ghost{background:#fff;color:var(--ink)}
 .btn.dark{background:var(--ink);color:#fff}
-.btn.wa{background:#1FAF55;color:#fff}
+.btn.wa{background:#137A3B;color:#fff}
 .btn svg{width:20px;height:20px}
 .btn:disabled{opacity:.6}
 .row-btns{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
@@ -148,7 +148,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .sizes button.on{border-color:var(--ink);background:var(--primary)}
 .price{font-size:1.35rem;font-weight:800}
 .btn.add{min-height:46px;padding:8px 22px;background:var(--primary);color:var(--ink)}
-.btn.add.done{background:#1FAF55;color:#fff}
+.btn.add.done{background:#137A3B;color:#fff}
 
 .filters{position:sticky;top:68px;z-index:10;background:var(--paper);padding:12px 0;margin-bottom:8px;border-bottom:2px solid var(--ink)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;margin-bottom:8px}
@@ -267,7 +267,7 @@ blockquote footer{font-weight:700;opacity:.75}
 .form-msg.err{background:#FDECEA;border-color:#C62828}
 
 /* floating WhatsApp + order bar */
-.wa-fab{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:8px;background:#1FAF55;color:#fff;text-decoration:none;font-weight:700;padding:12px 18px 12px 14px;border-radius:999px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.wa-fab{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:8px;background:#137A3B;color:#fff;text-decoration:none;font-weight:700;padding:12px 18px 12px 14px;border-radius:999px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
 .wa-fab svg{width:26px;height:26px}
 @media(max-width:520px){.wa-fab span{display:none}.wa-fab{padding:13px}}
 .order-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:60;width:min(520px,calc(100% - 24px));display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 22px;border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff;font-size:1.02rem;font-weight:600;cursor:pointer;box-shadow:4px 4px 0 var(--primary)}
@@ -276,10 +276,11 @@ blockquote footer{font-weight:700;opacity:.75}
 /* drawer */
 .scrim{position:fixed;inset:0;background:rgba(30,12,6,.45);z-index:100;opacity:0;pointer-events:none;transition:opacity .2s}
 .scrim.show{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;z-index:101;width:min(430px,100%);background:var(--paper);border-left:2px solid var(--ink);padding:20px;overflow-y:auto;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}
-.drawer.show{transform:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:101;width:min(430px,100%);background:var(--paper);border-left:2px solid var(--ink);padding:20px;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;transform:translateX(105%);transition:transform .25s,visibility .25s;display:flex;flex-direction:column}
+.drawer.show{transform:none;visibility:visible}
+.drawer>*{flex:none}
 .drawer-head{display:flex;justify-content:space-between;align-items:center}
-.drawer-head h3{margin:0;font:1.8rem/1 var(--hfont)}
+.drawer-head h2{margin:0;font:1.8rem/1 var(--hfont)}
 .drawer-head button{width:46px;height:46px;border:2px solid var(--ink);background:#fff;border-radius:50%;cursor:pointer}
 .drawer-empty{padding:30px 0}
 .lines{list-style:none;padding:0;margin:16px 0}
@@ -293,10 +294,27 @@ blockquote footer{font-weight:700;opacity:.75}
 .drawer .btn.wa{width:100%}
 .fine{font-size:.86rem;opacity:.75;margin-top:10px}
 
+/* order form inside the drawer */
+.how{margin-top:4px}
+.how .seg{display:grid;grid-template-columns:1fr 1fr}
+.two.tight{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:359px){.two.tight{grid-template-columns:1fr;gap:0}}
+.drawer .field{margin-bottom:12px}
+.drawer .field small{font-weight:400;opacity:.8}
+.drawer .lead-time{margin:-4px 0 12px}
+.wa-preview{margin:6px 0 4px;border-top:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
+.wa-preview summary{cursor:pointer;font-weight:700;padding:12px 0;text-decoration:underline;text-underline-offset:4px}
+.wa-chat{background:#E9DFD3;border-radius:14px;padding:14px}
+.wa-chat p{margin:0 0 0 auto;width:fit-content;max-width:94%;background:#D9FDD3;color:#111B21;border-radius:12px 12px 2px 12px;padding:10px 12px;font-size:.92rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* demo placeholders */
+.rev-empty{background:var(--soft);border:2px dashed var(--ink);border-radius:22px;padding:24px;max-width:44em;margin:0}
+.map-empty{display:grid;place-items:center;text-align:center;min-height:inherit;margin:0;padding:24px;font-weight:600}
+
 /* footer */
 .foot{background:var(--ink);color:#fff;padding:56px 0 96px}
 .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px}
-.foot h4{color:var(--primary);margin:0 0 10px;font-size:1.05rem}
+.foot h2{font:700 1.05rem/1.4 var(--bfont);color:var(--primary);margin:0 0 10px;font-size:1.05rem}
 .foot p{margin:0 0 6px;opacity:.88}
 .foot a{text-decoration:none}.foot a:hover{text-decoration:underline}
 .foot .logo{margin-bottom:14px;font-size:1.6rem}
@@ -305,3 +323,7 @@ blockquote footer{font-weight:700;opacity:.75}
 @media(max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}.foot-grid>div:first-child{grid-column:1/-1}}
 
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* very large screens: scale everything up instead of leaving it tiny */
+@media(min-width:2400px){body{zoom:1.5}}
+@media(min-width:3400px){body{zoom:2}}

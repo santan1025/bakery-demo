@@ -178,7 +178,7 @@ export default function CakeArt({ art = {}, label = '', bg, fit = 'meet', viewBo
   }
 
   return (
-    <svg viewBox={viewBox} role="img" aria-label={label} className="cake-art" preserveAspectRatio={`xMidYMid ${fit}`}>
+    <svg viewBox={viewBox} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })} className="cake-art" preserveAspectRatio={`xMidYMid ${fit}`}>
       <rect x="-50" y="-50" width="300" height="260" fill={back} />
       <circle cx="100" cy="88" r="70" fill="#fff" opacity=".22" />
       {body}

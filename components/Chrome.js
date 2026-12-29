@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { site, asset, waLink, telLink, openStatus, fmtTime, money } from '@/lib/site';
+import { site, asset, waLink, telLink, openStatus, fmtTime } from '@/lib/site';
 import { useCart } from '@/lib/cart';
 
 const NAV = [
@@ -16,8 +16,8 @@ const NAV = [
 export function Logo() {
   const b = site.business;
   return (
-    <Link href="/" className="logo" aria-label={`${b.name} home`}>
-      {b.logo ? <img src={asset(b.logo)} alt="" /> : <span className="badge">{b.logoText}</span>}
+    <Link href="/" className="logo">
+      {b.logo ? <img src={asset(b.logo)} alt="" /> : <span className="badge" aria-hidden="true">{b.logoText}</span>}
       <span>{b.shortName}</span>
     </Link>
   );
@@ -27,9 +27,9 @@ export function DemoBar() {
   const d = site.demo;
   if (!d?.enabled) return null;
   return (
-    <div className="demo-bar">
+    <aside className="demo-bar" aria-label="About this sample site">
       {d.text} <a href={d.linkUrl} target="_blank" rel="noopener">{d.linkText}</a>
-    </div>
+    </aside>
   );
 }
 
@@ -94,59 +94,6 @@ export function WhatsAppFab() {
   );
 }
 
-export function orderMessage(items, total, extra = '') {
-  const lines = items.map((i) => `• ${i.qty} × ${i.name}${i.size ? ` (${i.size})` : ''} = ${money(i.price * i.qty)}`);
-  return `Hi ${site.business.name}! I'd like to order:\n${lines.join('\n')}\n\nTotal: ${money(total)}${extra ? `\n\n${extra}` : ''}`;
-}
-
-export function CartDrawer() {
-  const { items, setQty, clear, count, total, open, setOpen } = useCart();
-  const [note, setNote] = useState('');
-  useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && setOpen(false);
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [setOpen]);
-  return (
-    <>
-      {count > 0 && !open && (
-        <button className="order-bar" onClick={() => setOpen(true)}>
-          <span>{count} item{count > 1 ? 's' : ''} · {money(total)}</span><b>View order →</b>
-        </button>
-      )}
-      <div className={open ? 'scrim show' : 'scrim'} onClick={() => setOpen(false)} />
-      <aside className={open ? 'drawer show' : 'drawer'} aria-hidden={!open} aria-label="Your order">
-        <div className="drawer-head"><h3>Your order</h3><button onClick={() => setOpen(false)} aria-label="Close">✕</button></div>
-        {items.length === 0 ? (
-          <div className="drawer-empty"><p>Nothing here yet.</p><Link className="btn" href="/menu/" onClick={() => setOpen(false)}>Browse the menu</Link></div>
-        ) : (
-          <>
-            <ul className="lines">
-              {items.map((i) => (
-                <li key={i.key}>
-                  <div><strong>{i.name}</strong>{i.size && <small>{i.size}</small>}<small>{money(i.price)} each</small></div>
-                  <div className="qty">
-                    <button onClick={() => setQty(i.key, i.qty - 1)} aria-label="One less">−</button>
-                    <span>{i.qty}</span>
-                    <button onClick={() => setQty(i.key, i.qty + 1)} aria-label="One more">+</button>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <label className="field">Message on cake, pickup or delivery time (optional)
-              <textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. Happy Birthday Aarav, pickup Saturday 6 PM" />
-            </label>
-            <div className="total"><span>Total</span><strong>{money(total)}</strong></div>
-            <a className="btn wa" href={waLink(orderMessage(items, total, note && `Note: ${note}`))} target="_blank" rel="noopener"><WaIcon /> Send order on WhatsApp</a>
-            <p className="fine">The shop confirms the final price and time on WhatsApp. No payment is taken here.</p>
-            <button className="link" onClick={clear}>Clear order</button>
-          </>
-        )}
-      </aside>
-    </>
-  );
-}
-
 export function Footer() {
   const b = site.business, c = site.contact;
   return (
@@ -157,12 +104,12 @@ export function Footer() {
           <p>{b.description}</p>
         </div>
         <div>
-          <h4>Visit</h4>
+          <h2>Visit</h2>
           {c.addressLines.map((l) => <p key={l}>{l}</p>)}
           <OpenBadge />
         </div>
         <div>
-          <h4>Talk to us</h4>
+          <h2>Talk to us</h2>
           <p><a href={telLink()}>{c.phone}</a></p>
           <p><a href={waLink('Hi!')} target="_blank" rel="noopener">WhatsApp</a></p>
           {c.email && <p><a href={`mailto:${c.email}`}>{c.email}</a></p>}
@@ -170,7 +117,7 @@ export function Footer() {
           {c.facebook && <p><a href={c.facebook} target="_blank" rel="noopener">Facebook</a></p>}
         </div>
         <div>
-          <h4>Pages</h4>
+          <h2>Pages</h2>
           {NAV.map((n) => <p key={n.href}><Link href={n.href}>{n.label}</Link></p>)}
         </div>
       </div>

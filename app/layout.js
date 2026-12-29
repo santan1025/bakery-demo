@@ -1,7 +1,8 @@
 import './globals.css';
 import { site } from '@/lib/site';
 import { CartProvider } from '@/lib/cart';
-import { DemoBar, Header, Footer, WhatsAppFab, CartDrawer } from '@/components/Chrome';
+import { DemoBar, Header, Footer, WhatsAppFab } from '@/components/Chrome';
+import CartDrawer from '@/components/OrderDrawer';
 
 const t = site.theme;
 const fontUrl = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(t.headingFont)}&family=${encodeURIComponent(t.bodyFont)}:wght@400;500;600;700&display=swap`;
