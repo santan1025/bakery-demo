@@ -3112,7 +3112,7 @@
 
       document.querySelectorAll("[data-fabric-3d]").forEach(btn => {
         btn.addEventListener("click", () => {
-          current3DFabric = btn.dataset.fabric3d;
+          current3DFabric = btn.getAttribute("data-fabric-3d");
           document.querySelectorAll("[data-fabric-3d]").forEach(b => b.setAttribute("aria-pressed", "false"));
           btn.setAttribute("aria-pressed", "true");
           const spec = FABRIC_3D_SPECS[current3DFabric];
